@@ -269,6 +269,8 @@
             animSelect.appendChild(opt);
           });
           p.setAnimation(chosen, true);
+          p.play();
+          pauseBtn.textContent = p.paused ? 'Play' : 'Pause';
         }
 
         var skins = (p.skeleton.data.skins || []).map(function (s) { return s.name; });
@@ -345,6 +347,8 @@
     if (currentPlayer && animSelect.value) {
       currentPlayer.setAnimation(animSelect.value, true);
       reapplyCurrentHideSlots();
+      currentPlayer.play();
+      pauseBtn.textContent = 'Pause';
     }
   });
 
@@ -373,9 +377,12 @@
 
   pauseBtn.addEventListener('click', function () {
     if (!currentPlayer) return;
-    paused = !paused;
-    currentPlayer.paused = paused;
-    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    if (currentPlayer.paused) {
+      currentPlayer.play();
+    } else {
+      currentPlayer.pause();
+    }
+    pauseBtn.textContent = currentPlayer.paused ? 'Play' : 'Pause';
   });
 
   speedSelect.addEventListener('change', function () {

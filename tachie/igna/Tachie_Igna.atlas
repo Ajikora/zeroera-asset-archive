@@ -1,0 +1,223 @@
+Tachie_Igna.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Back Hair1
+bounds:2,10,173,313
+offsets:1,0,174,313
+rotate:90
+Back Hair2
+bounds:1704,1398,142,327
+rotate:90
+Back Skirt Hem
+bounds:2,1413,726,633
+offsets:0,14,726,656
+Bag
+bounds:841,956,236,82
+offsets:0,7,236,95
+rotate:90
+Belt
+bounds:317,2,190,194
+offsets:0,0,191,194
+rotate:90
+Belt 2
+bounds:1439,1309,135,63
+Body
+bounds:697,655,117,312
+Bow 1
+bounds:1806,1238,35,34
+Bow 2
+bounds:1087,871,79,49
+offsets:0,0,79,50
+rotate:90
+Bow 3
+bounds:928,782,79,82
+offsets:0,14,107,97
+Face
+bounds:466,424,206,236
+rotate:90
+Front Hair Shadow
+bounds:513,2,201,180
+offsets:0,13,201,193
+rotate:90
+Front Hair1
+bounds:1731,1751,162,80
+offsets:0,0,163,80
+Front Hair13
+bounds:906,1204,108,213
+Front Hair14
+bounds:925,1022,93,180
+Front Hair15
+bounds:1195,1213,98,199
+Front Hair16
+bounds:623,206,220,196
+Front Hair17
+bounds:704,404,172,249
+Front Hair18
+bounds:1016,952,104,62
+offsets:0,0,104,64
+Front Hair19
+bounds:1009,774,95,63
+offsets:0,0,95,67
+rotate:90
+Front Hair2
+bounds:1316,1109,113,108
+rotate:90
+Front Hair20
+bounds:714,976,194,125
+offsets:0,0,194,127
+rotate:90
+Front Hair3
+bounds:1316,1064,43,130
+rotate:90
+Front Hair4
+bounds:759,1194,145,223
+Front Hair5
+bounds:1175,976,75,146
+rotate:90
+Front Hair6
+bounds:1020,1058,159,175
+Glove Rear
+bounds:1576,1247,52,73
+rotate:90
+L Ear
+bounds:1703,1219,53,57
+rotate:90
+L Eyeball
+bounds:862,746,37,40
+L Eyebrow
+bounds:1426,1118,59,21
+offsets:1,0,60,21
+L Eyelid
+bounds:759,1173,19,24
+offsets:0,1,19,25
+rotate:90
+L Finger 1
+bounds:1415,994,62,68
+offsets:0,0,63,69
+L Finger 2
+bounds:925,961,89,59
+offsets:0,0,90,60
+L Finger 3
+bounds:1005,871,80,79
+offsets:0,1,81,80
+L Finger 4
+bounds:1074,787,62,82
+offsets:0,0,63,82
+L Finger 5
+bounds:1651,1231,50,68
+L Foot
+bounds:244,356,148,490
+L Forearm
+bounds:695,6,198,142
+offsets:0,1,198,143
+rotate:90
+L Hand
+bounds:1323,1321,143,114
+offsets:1,0,169,115
+rotate:90
+L Hat
+bounds:1731,1542,315,187
+offsets:4,0,334,187
+L Hat Cord
+bounds:845,235,46,167
+L Hat Rear
+bounds:730,1419,303,407
+L Lanyard
+bounds:1035,1414,48,256
+offsets:0,1,48,257
+rotate:90
+L Lower Eye Line
+bounds:1122,977,51,37
+offsets:1,0,52,37
+L Pants Leg
+bounds:730,1828,218,690
+rotate:90
+L Skirt Hem
+bounds:2,848,429,563
+offsets:1,0,432,574
+L Upper Arm
+bounds:1439,1374,173,263
+offsets:0,0,176,263
+rotate:90
+L Upper Eye Socket
+bounds:433,895,72,25
+offsets:0,0,73,25
+rotate:90
+L Upper Eyelid
+bounds:394,424,46,11
+Lamp
+bounds:1422,1833,213,471
+offsets:13,4,226,486
+rotate:90
+Lamp Shadow
+bounds:1895,1731,151,315
+Lanyard
+bounds:862,788,64,166
+offsets:1,0,65,166
+Lanyard 1
+bounds:1439,1549,290,282
+offsets:0,36,307,318
+Lanyard 2
+bounds:394,437,70,409
+Mouth
+bounds:1530,1234,44,16
+Necklace
+bounds:1419,1230,109,77
+Necklace Shadow
+bounds:1576,1301,114,71
+Nose
+bounds:1762,1243,42,29
+Pants
+bounds:1704,1274,322,122
+offsets:12,116,341,238
+R Collar Shadow
+bounds:1035,1464,279,362
+R Finger1
+bounds:816,658,63,83
+offsets:0,0,63,84
+R Finger2
+bounds:1323,981,81,90
+offsets:0,0,83,92
+rotate:90
+R Finger3
+bounds:1426,1141,92,87
+offsets:0,0,103,87
+R Finger4
+bounds:928,866,75,93
+R Finger5
+bounds:1530,1252,44,55
+R Foot
+bounds:1316,1466,121,360
+R Forearm
+bounds:1181,1053,158,133
+offsets:0,0,159,134
+rotate:90
+R Hand
+bounds:1295,1224,95,122
+offsets:0,2,95,124
+rotate:90
+R Hat Cord
+bounds:714,1172,43,239
+R Hat Cord Shadow
+bounds:816,743,44,211
+offsets:0,1,44,212
+R Pants Leg
+bounds:2,185,240,661
+R Skirt Hem
+bounds:466,632,229,335
+offsets:0,0,229,341
+R Upper Arm
+bounds:416,205,205,217
+Smoke
+bounds:244,194,170,160
+Staff
+bounds:433,969,279,442
+offsets:2,1,282,444
+Strap 1
+bounds:1020,1016,40,153
+offsets:0,1,40,156
+rotate:90
+Strap 3
+bounds:1016,1235,177,177

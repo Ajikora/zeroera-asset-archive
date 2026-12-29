@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ZeroERA Spine 4.2 Local Test Viewer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/spine-player.css" />
+<style>
+  :root {
+    --bg: #181a20;
+    --panel: #232630;
+    --border: #3a3f4d;
+    --text: #e8eaef;
+    --muted: #9aa3b5;
+    --accent: #ff4757;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    padding: 14px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+  }
+  header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    background: rgba(255,255,255,0.08);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .toolbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+  }
+  select, button {
+    background: #15171d;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .hidden { display: none !important; }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .stage-wrap {
+    width: min(94vw, 860px);
+    height: min(72vh, 640px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background-image:
+      linear-gradient(45deg, #2b2f3b 25%, transparent 25%),
+      linear-gradient(-45deg, #2b2f3b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2b2f3b 75%),
+      linear-gradient(-45deg, transparent 75%, #2b2f3b 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    background-color: #20232c;
+  }
+  .stage-wrap.bg-light {
+    background: #f8f9fb;
+  }
+  .stage-wrap.bg-dark {
+    background: #12141a;
+  }
+  #player {
+    width: 100%;
+    height: 100%;
+  }
+  #status {
+    padding: 8px 20px 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>ZeroERA Spine 4.2 Local Test Viewer</h1>
+    <p>Run via local server (browsers block <code>file://</code> fetches for <code>.json</code>, <code>.skel</code>, and <code>.atlas</code>): <code>cd /Users/arcaea/Documents/miraheze-agent-starter/drafts/zeroera-wiki-assets &amp;&amp; python3 -m http.server 8765</code>, then open <code>http://localhost:8765/test_viewer.html</code>.</p>
+  </header>
+
+  <div class="toolbar">
+    <label>Type
+      <select id="typeSelect"></select>
+    </label>
+    <label>Character
+      <select id="charSelect"></select>
+    </label>
+    <label>Animation
+      <select id="animSelect"></select>
+    </label>
+    <label id="skinLabel" class="hidden">Skin
+      <select id="skinSelect"></select>
+    </label>
+    <button id="pauseBtn" class="primary" type="button">Pause</button>
+    <label>Speed
+      <select id="speedSelect">
+        <option value="0.25">0.25x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </label>
+    <label>Background
+      <select id="bgSelect">
+        <option value="checker" selected>Transparent (checker)</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <label>
+      <input id="pmaToggle" type="checkbox" checked />
+      Premultiplied Alpha
+    </label>
+  </div>
+
+  <main>
+    <div id="stageWrap" class="stage-wrap">
+      <div id="player"></div>
+    </div>
+  </main>
+  <div id="status">Loading manifests...</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/iife/spine-player.js"></script>
+<script>
+(function () {
+  var manifests = { chibi: {}, tachie: {} };
+  var currentPlayer = null;
+  var paused = false;
+
+  var typeSelect = document.getElementById('typeSelect');
+  var charSelect = document.getElementById('charSelect');
+  var animSelect = document.getElementById('animSelect');
+  var skinLabel = document.getElementById('skinLabel');
+  var skinSelect = document.getElementById('skinSelect');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var speedSelect = document.getElementById('speedSelect');
+  var bgSelect = document.getElementById('bgSelect');
+  var pmaToggle = document.getElementById('pmaToggle');
+  var stageWrap = document.getElementById('stageWrap');
+  var playerEl = document.getElementById('player');
+  var statusEl = document.getElementById('status');
+
+  function disposeCurrent() {
+    if (currentPlayer && typeof currentPlayer.dispose === 'function') {
+      try { currentPlayer.dispose(); } catch (e) {}
+    }
+    currentPlayer = null;
+    playerEl.innerHTML = '';
+  }
+
+  function pickDefaultAnim(names) {
+    if (!names || !names.length) return '';
+    var preferred = ['idle-down-diagonal', 'idle', 'Idle', 'daiji', 'animation'];
+    for (var i = 0; i < preferred.length; i++) {
+      if (names.indexOf(preferred[i]) !== -1) return preferred[i];
+    }
+    for (var j = 0; j < names.length; j++) {
+      if (names[j].toLowerCase().indexOf('idle') !== -1) return names[j];
+    }
+    return names[0];
+  }
+
+  function populateChars(type) {
+    var data = manifests[type] || {};
+    var slugs = Object.keys(data).sort();
+    charSelect.innerHTML = '';
+    slugs.forEach(function (slug) {
+      var entry = data[slug];
+      var opt = document.createElement('option');
+      opt.value = slug;
+      var suffix = entry.category ? ' [' + entry.category + ']' : (entry.animations ? ' (' + entry.animations.length + ' anims)' : '');
+      opt.textContent = (entry.name || slug) + suffix;
+      charSelect.appendChild(opt);
+    });
+    if (slugs.length) {
+      var entry0 = data[slugs[0]];
+      pmaToggle.checked = entry0.pma !== false;
+      loadRig(type, slugs[0], true);
+    } else {
+      disposeCurrent();
+      statusEl.textContent = 'No rigs listed in ./' + type + '/manifest.json.';
+    }
+  }
+
+  function loadRig(type, slug, syncPma) {
+    var entry = (manifests[type] || {})[slug];
+    if (!entry) return;
+    if (syncPma) {
+      pmaToggle.checked = entry.pma !== false;
+    }
+    disposeCurrent();
+    paused = false;
+    pauseBtn.textContent = 'Pause';
+    animSelect.innerHTML = '';
+    skinLabel.classList.add('hidden');
+    skinSelect.innerHTML = '';
+    statusEl.textContent = 'Loading ' + entry.name + ' (Spine ' + (entry.spine || '4.2') + ')...';
+
+    var base = './' + type + '/' + slug + '/';
+    var opts = {
+      atlasUrl: base + entry.atlas,
+      alpha: true,
+      premultipliedAlpha: pmaToggle.checked,
+      showControls: false,
+      backgroundColor: '#00000000',
+      success: function (p) {
+        var anims = (p.skeleton.data.animations || []).map(function (a) { return a.name; });
+        var chosen = pickDefaultAnim(anims);
+        animSelect.innerHTML = '';
+        if (anims.length) {
+          anims.forEach(function (n) {
+            var opt = document.createElement('option');
+            opt.value = n;
+            opt.textContent = n;
+            if (n === chosen) opt.selected = true;
+            animSelect.appendChild(opt);
+          });
+          p.setAnimation(chosen, true);
+        }
+
+        var skins = (p.skeleton.data.skins || []).map(function (s) { return s.name; });
+        if (skins.length > 1) {
+          skinSelect.innerHTML = '';
+          skins.forEach(function (s) {
+            var opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            skinSelect.appendChild(opt);
+          });
+          skinLabel.classList.remove('hidden');
+        }
+
+        p.animationState.timeScale = parseFloat(speedSelect.value) || 1;
+        statusEl.textContent = entry.name + ' loaded (' + anims.length + ' animation' + (anims.length === 1 ? '' : 's') + ', ' + (entry.skel ? 'binary .skel' : '.json') + ', Spine ' + (entry.spine || '4.2') + ').';
+      },
+      error: function (p, msg) {
+        statusEl.textContent = 'Failed to load ' + entry.name + ': ' + (msg || 'check console');
+      }
+    };
+
+    if (entry.skel) {
+      opts.binaryUrl = base + entry.skel;
+    } else if (entry.json) {
+      opts.jsonUrl = base + entry.json;
+    }
+
+    currentPlayer = new window.spine.SpinePlayer(playerEl, opts);
+  }
+
+  typeSelect.addEventListener('change', function () {
+    populateChars(typeSelect.value);
+  });
+
+  charSelect.addEventListener('change', function () {
+    loadRig(typeSelect.value, charSelect.value, true);
+  });
+
+  animSelect.addEventListener('change', function () {
+    if (currentPlayer && animSelect.value) {
+      currentPlayer.setAnimation(animSelect.value, true);
+    }
+  });
+
+  skinSelect.addEventListener('change', function () {
+    if (currentPlayer && currentPlayer.skeleton && skinSelect.value) {
+      currentPlayer.skeleton.setSkinByName(skinSelect.value);
+      currentPlayer.skeleton.setSlotsToSetupPose();
+    }
+  });
+
+  pauseBtn.addEventListener('click', function () {
+    if (!currentPlayer) return;
+    paused = !paused;
+    currentPlayer.paused = paused;
+    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+  });
+
+  speedSelect.addEventListener('change', function () {
+    if (currentPlayer && currentPlayer.animationState) {
+      currentPlayer.animationState.timeScale = parseFloat(speedSelect.value) || 1;
+    }
+  });
+
+  bgSelect.addEventListener('change', function () {
+    stageWrap.className = 'stage-wrap' + (bgSelect.value === 'light' ? ' bg-light' : bgSelect.value === 'dark' ? ' bg-dark' : '');
+  });
+
+  pmaToggle.addEventListener('change', function () {
+    loadRig(typeSelect.value, charSelect.value, false);
+  });
+
+  Promise.all([
+    fetch('./chibi/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch('./tachie/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (results) {
+    manifests.chibi = results[0] || {};
+    manifests.tachie = results[1] || {};
+    var chibiCount = Object.keys(manifests.chibi).length;
+    var tachieCount = Object.keys(manifests.tachie).length;
+    typeSelect.innerHTML = '';
+    var optC = document.createElement('option');
+    optC.value = 'chibi';
+    optC.textContent = 'Chibi (' + chibiCount + ')';
+    typeSelect.appendChild(optC);
+    var optT = document.createElement('option');
+    optT.value = 'tachie';
+    optT.textContent = 'Full Art / Tachie (' + tachieCount + ')';
+    typeSelect.appendChild(optT);
+
+    if (tachieCount > 0) {
+      typeSelect.value = 'tachie';
+      populateChars('tachie');
+    } else if (chibiCount > 0) {
+      typeSelect.value = 'chibi';
+      populateChars('chibi');
+    } else {
+      statusEl.textContent = 'Could not load manifests. Open this page via python3 -m http.server 8765 rather than file://.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

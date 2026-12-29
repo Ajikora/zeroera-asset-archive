@@ -1,0 +1,246 @@
+Tachie_Rydon.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Back Clothing
+bounds:1002,831,286,241
+Back Hair1
+bounds:1464,843,173,285
+Back Hair2
+bounds:406,545,208,300
+offsets:0,0,208,302
+Back Hair3
+bounds:1340,1320,111,303
+rotate:90
+Back Hair4
+bounds:258,417,146,339
+Back Skirt Hem
+bounds:2,1464,626,582
+Clothing
+bounds:1056,1346,328,282
+offsets:0,0,328,284
+rotate:90
+Face
+bounds:1187,599,199,230
+Front Hair Shadow1
+bounds:723,223,131,179
+Front Hair Shadow2
+bounds:405,31,40,109
+rotate:90
+Front Hair Shadow3
+bounds:1275,336,86,174
+Front Hair Shadow4
+bounds:1559,1134,89,184
+Front Hair1
+bounds:1261,239,68,95
+Front Hair10
+bounds:856,241,67,162
+offsets:0,1,67,163
+Front Hair11
+bounds:647,404,180,158
+rotate:90
+Front Hair12
+bounds:410,73,152,228
+rotate:90
+Front Hair15
+bounds:1857,1124,172,231
+Front Hair18
+bounds:611,227,175,110
+rotate:90
+Front Hair19
+bounds:964,534,84,215
+rotate:90
+Front Hair20
+bounds:1970,1839,74,207
+Front Hair21
+bounds:406,441,102,239
+rotate:90
+Front Hair3
+bounds:2,2,71,33
+Front Hair4
+bounds:1181,512,85,194
+rotate:90
+Front Hair5
+bounds:599,854,85,277
+offsets:0,0,87,277
+rotate:90
+Front Hair7
+bounds:1388,593,100,245
+Front Hair8
+bounds:258,30,145,80
+Front Hair9
+bounds:1377,512,79,123
+offsets:0,1,84,124
+rotate:90
+Hat
+bounds:1340,1433,329,287
+Hat Accessory
+bounds:611,404,35,28
+rotate:90
+L Back Collar
+bounds:1363,332,54,65
+rotate:90
+L Cuff
+bounds:964,620,221,209
+L Cuff Rear
+bounds:942,341,214,191
+offsets:0,0,215,191
+L Eye Highlight
+bounds:1331,240,37,44
+L Eye White
+bounds:1569,472,58,41
+rotate:90
+L Eyebrow
+bounds:616,547,37,22
+offsets:0,1,37,23
+rotate:90
+L Finger 1
+bounds:1446,408,64,102
+L Finger 2
+bounds:1966,1748,89,75
+offsets:0,0,89,76
+rotate:90
+L Finger 3
+bounds:325,762,83,46
+offsets:0,0,83,48
+rotate:90
+L Finger4
+bounds:1272,1320,62,24
+offsets:0,0,62,27
+L Finger5
+bounds:373,799,46,30
+rotate:90
+L Forearm
+bounds:640,30,213,191
+L Hand
+bounds:1502,532,70,107
+rotate:90
+L Hand Ring
+bounds:1159,230,119,100
+offsets:0,1,119,101
+rotate:90
+L Hand Ring Rear
+bounds:1070,234,105,87
+rotate:90
+L Leg
+bounds:1268,1863,183,700
+rotate:90
+L Lower Sleeve Rear
+bounds:410,227,199,212
+L Pants Leg
+bounds:2,37,254,719
+L Shoulder Strap Shadow
+bounds:1645,1362,23,69
+L Skirt Hem
+bounds:325,847,272,615
+offsets:0,0,273,615
+L Strap
+bounds:1650,1149,205,206
+L Strap Rear
+bounds:373,776,31,21
+L Strap-1
+bounds:599,1351,26,111
+L Upper Arm
+bounds:1290,840,172,288
+L Upper Eye Socket
+bounds:75,6,58,29
+L Upper Eyelash
+bounds:373,758,16,6
+rotate:90
+L Upper Eyelid
+bounds:1316,831,23,7
+L Upper Sleeve
+bounds:1490,604,145,237
+L Upper Sleeve Rear
+bounds:516,2,69,46
+rotate:90
+Leaf 1
+bounds:1331,286,48,30
+rotate:90
+Leaf 2
+bounds:1512,473,55,57
+Mouth
+bounds:1290,831,24,7
+Nose
+bounds:640,2,34,26
+Pants
+bounds:616,586,266,190
+offsets:0,0,267,190
+rotate:90
+Pendant
+bounds:925,238,101,143
+rotate:90
+R Back Collar
+bounds:258,112,303,150
+offsets:1,0,304,151
+rotate:90
+R Ear
+bounds:1268,1676,44,67
+offsets:0,5,44,73
+rotate:90
+R Eye Highlight
+bounds:1363,289,41,50
+rotate:90
+R Eyebrow
+bounds:925,346,57,13
+rotate:90
+R Finger 1
+bounds:878,858,74,122
+rotate:90
+R Finger 2
+bounds:807,405,133,160
+R Finger 3
+bounds:1920,1749,44,112
+R Finger 4
+bounds:1512,407,64,46
+rotate:90
+R Finger 5
+bounds:1611,542,44,60
+offsets:0,3,49,63
+R Forearm
+bounds:1272,1130,188,285
+rotate:90
+R Hand Shadow
+bounds:591,3,68,47
+rotate:90
+R Leg
+bounds:1268,1722,139,650
+rotate:90
+R Lower Eyelash
+bounds:1560,407,63,43
+rotate:90
+R Pants Leg
+bounds:2,758,321,704
+R Skirt Hem
+bounds:630,1676,370,636
+offsets:0,24,370,660
+rotate:90
+R Sleeve Rear
+bounds:1002,1074,268,270
+R Sleeve Rear 1
+bounds:599,941,303,408
+R Strap
+bounds:630,1351,323,424
+rotate:90
+R Strap Shadow
+bounds:1158,351,115,159
+R Strap-1
+bounds:1363,388,81,122
+R Upper Cuff
+bounds:808,567,154,285
+R Upper Cuff Rear
+bounds:1370,246,41,41
+offsets:1,0,42,41
+R Upper Eye Socket
+bounds:564,2,69,25
+rotate:90
+R Upper Eyelash
+bounds:1341,831,19,7
+R Upper Eyelid
+bounds:1272,1083,45,10
+rotate:90
+Shoulder Clothing
+bounds:1671,1357,246,363
+Staff
+bounds:904,934,96,415

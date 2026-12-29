@@ -1,0 +1,257 @@
+Tachie_AXE.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Back Hair 2
+bounds:492,2,271,228
+rotate:90
+Face
+bounds:1044,743,179,209
+HairZ1
+bounds:1237,473,180,169
+offsets:0,5,180,174
+rotate:90
+HairZ10
+bounds:908,20,178,116
+HairZ11
+bounds:1556,784,94,138
+offsets:0,0,96,139
+rotate:90
+HairZ3
+bounds:1900,1192,138,52
+offsets:0,0,139,52
+HairZ4
+bounds:1442,1119,143,138
+rotate:90
+HairZ5
+bounds:1996,1641,74,43
+rotate:90
+HairZ6
+bounds:1311,197,160,107
+rotate:90
+HairZ7
+bounds:1223,182,174,86
+rotate:90
+HairZ8
+bounds:1709,1184,189,72
+HairZ9
+bounds:558,570,25,65
+rotate:90
+L Belt
+bounds:371,3,74,97
+offsets:0,0,75,97
+rotate:90
+L Ear
+bounds:1420,243,26,39
+L Eyeball
+bounds:1558,997,26,34
+rotate:90
+L Eyebrow
+bounds:1977,1835,53,17
+rotate:90
+L Eyelid
+bounds:1696,805,45,33
+L Finger 1
+bounds:1424,384,61,100
+L Finger 2
+bounds:1662,689,64,93
+offsets:4,0,68,93
+L Forearm
+bounds:1433,882,123,141
+L Knee Armor
+bounds:1594,992,130,131
+offsets:0,0,131,131
+L Leg Strap
+bounds:492,275,132,293
+L Lower Sleeve
+bounds:866,358,202,239
+L Pants Hem
+bounds:1261,20,160,79
+offsets:0,0,161,79
+rotate:90
+L Pants Leg
+bounds:1766,1258,169,375
+L Shoe
+bounds:2,48,260,520
+L Sleeve Accessory 1
+bounds:1582,1125,125,145
+L Sleeve Accessory 3
+bounds:2,2,65,44
+L Sleeve Accessory 4
+bounds:470,46,31,20
+rotate:90
+L Sleeve Accessory Shadow
+bounds:1853,1120,59,62
+L Strap
+bounds:1114,983,113,244
+offsets:0,0,128,244
+L Strap Rear
+bounds:1408,486,86,91
+L Upper Eye Socket
+bounds:1424,359,46,23
+L Upper Eyelid
+bounds:1225,634,19,10
+rotate:90
+L_belt_1
+bounds:1500,1272,264,325
+L_belt_2
+bounds:264,79,226,489
+offsets:0,11,226,500
+L_belt_3
+bounds:1256,359,166,112
+L_coat
+bounds:1321,1825,221,654
+offsets:181,193,402,847
+rotate:90
+L_sleeve‌_1
+bounds:834,1602,485,444
+L_sleeve‌_4
+bounds:1703,907,62,83
+Mouth
+bounds:1703,873,59,32
+offsets:0,0,59,33
+Neck Accessory 1
+bounds:1070,443,165,183
+Nose
+bounds:1420,327,38,30
+Pants
+bounds:722,33,279,184
+rotate:90
+Pants 1
+bounds:1937,1246,186,94
+rotate:90
+R Backpack
+bounds:1535,686,96,125
+rotate:90
+R Belt
+bounds:1433,793,87,121
+rotate:90
+R Ear
+bounds:1914,1123,48,67
+R Eye Highlight 1
+bounds:866,314,35,42
+R Eyebrow
+bounds:626,279,67,33
+R Finger 1
+bounds:1964,1143,66,47
+offsets:1,1,67,48
+R Finger 2
+bounds:1496,492,72,85
+R Finger 3
+bounds:1043,638,31,83
+R Finger 4
+bounds:1996,1717,39,50
+offsets:0,3,39,53
+rotate:90
+R Finger 5
+bounds:1399,16,38,28
+offsets:0,3,38,31
+R Hand
+bounds:1417,685,116,106
+R Lower Eyelid
+bounds:1342,2,55,42
+R Pants Hem
+bounds:1070,358,184,83
+offsets:0,0,184,86
+R Pants Leg
+bounds:828,723,214,229
+offsets:26,0,240,229
+R Pants Leg Strap
+bounds:1691,1635,188,303
+rotate:90
+R Shoe
+bounds:558,597,268,593
+offsets:13,0,281,593
+R Shoulder Accessory
+bounds:1230,834,189,201
+offsets:0,0,190,203
+rotate:90
+R Sleeve Accessory
+bounds:1558,880,143,110
+R Strap Rear
+bounds:834,954,278,273
+R Thigh
+bounds:1233,1119,143,207
+offsets:14,0,157,207
+rotate:90
+R Upper Eye Socket
+bounds:1696,840,57,31
+R Upper Eyelid
+bounds:1420,284,41,25
+rotate:90
+R Waist Clothing Rear
+bounds:828,599,213,122
+R Waist Strap
+bounds:1233,1264,265,333
+offsets:0,0,267,333
+R_Cuff_1
+bounds:1088,19,171,151
+R_Cuff_2
+bounds:626,314,238,281
+R_Shoulder_Strap_2
+bounds:1114,954,27,114
+rotate:90
+R_Strap_1
+bounds:1321,1599,368,224
+offsets:0,15,368,239
+R_belt_1
+bounds:1937,1434,103,199
+offsets:0,0,109,200
+R_belt_2
+bounds:908,138,166,218
+offsets:0,0,189,219
+R_sleeve‌_1
+bounds:834,1229,397,371
+offsets:0,0,398,371
+R_sleeve‌_5
+bounds:1076,172,145,184
+offsets:0,0,163,184
+Tomahawk Guitar
+bounds:2,1192,830,854
+offsets:0,1,831,856
+coat_back
+bounds:2,570,554,620
+offsets:0,48,558,668
+hair1
+bounds:69,16,99,30
+hair10
+bounds:1417,579,104,107
+rotate:90
+hair11
+bounds:1767,925,71,79
+hair12
+bounds:1342,46,149,100
+rotate:90
+hair13
+bounds:1225,655,177,190
+rotate:90
+hair15
+bounds:1422,1025,92,170
+rotate:90
+hair16
+bounds:1709,1133,49,142
+rotate:90
+hair18
+bounds:1229,1025,92,191
+offsets:1,0,93,194
+rotate:90
+hair2
+bounds:1691,1605,73,28
+hair20
+bounds:264,2,105,75
+hair24
+bounds:722,7,67,24
+hair3
+bounds:1726,1006,110,125
+hair7
+bounds:791,9,66,22
+hair9
+bounds:170,7,71,39
+shadow1
+bounds:1076,628,113,147
+rotate:90
+shadow2
+bounds:1996,1758,50,130
+shadow3
+bounds:1977,1890,51,156

@@ -1,0 +1,608 @@
+Tachie_Coviello.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+11
+bounds:1829,2029,13,17
+offsets:1,0,14,17
+Back collar
+bounds:209,1957,89,21
+offsets:1,1,90,22
+rotate:90
+Back hair1
+bounds:743,963,83,195
+offsets:0,0,83,209
+rotate:270
+Back hair2
+bounds:1141,766,61,169
+offsets:0,0,85,194
+Back hair3
+bounds:431,799,64,114
+Back hair4
+bounds:508,831,84,187
+offsets:0,1,93,188
+Back hair5
+bounds:1665,766,66,179
+Back hair6
+bounds:217,992,77,202
+offsets:0,2,77,204
+rotate:90
+Back hair7
+bounds:1134,1245,146,206
+offsets:0,0,146,210
+rotate:270
+Back skirt hem1
+bounds:1171,1528,217,384
+rotate:90
+Back skirt hem2
+bounds:1542,839,91,88
+Back skirt hem3
+bounds:1979,822,67,137
+Back skirt hem4
+bounds:701,1876,170,646
+offsets:8,0,178,646
+rotate:270
+Back skirt hem5
+bounds:2,1620,92,426
+Back skirt hem6
+bounds:1511,1244,132,272
+offsets:0,5,196,277
+rotate:270
+Back skirt hem7
+bounds:159,1703,343,583
+rotate:270
+Back strap 1
+bounds:178,740,194,153
+Back strap 2
+bounds:1745,760,301,268
+Back strap 3
+bounds:1314,769,104,246
+offsets:4,0,108,246
+rotate:90
+Back strap 4
+bounds:1500,785,152,77
+offsets:0,1,156,79
+Back strap 5
+bounds:198,1670,87,35
+offsets:0,49,137,84
+Back strap 6
+bounds:496,735,244,185
+offsets:0,50,312,235
+rotate:180
+Braid bow 1
+bounds:1730,2028,15,18
+Braid bow2
+bounds:560,1693,42,38
+Braid bow3
+bounds:925,1668,35,39
+Braid1
+bounds:731,1862,33,48
+Braid10
+bounds:2026,1980,11,43
+Braid11
+bounds:17,1315,82,51
+Braid2
+bounds:346,1560,27,60
+Braid3
+bounds:377,742,106,116
+offsets:0,0,107,116
+Braid4
+bounds:1557,1621,83,27
+offsets:0,0,83,28
+Braid5
+bounds:141,763,165,154
+Braid6
+bounds:737,861,184,120
+Braid7
+bounds:378,1110,35,78
+Braid8
+bounds:2,1984,14,62
+Braid9
+bounds:1916,750,39,121
+Clothing 1
+bounds:1662,1766,237,280
+rotate:180
+Clothing 2
+bounds:1385,1086,79,222
+rotate:90
+Clothing shadow
+bounds:992,1062,148,232
+rotate:90
+Collar bow 1
+bounds:146,1897,34,149
+Collar bow 10
+bounds:292,810,88,98
+offsets:0,1,88,99
+Collar bow 11
+bounds:1870,1482,90,94
+offsets:2,0,93,95
+Collar bow 12
+bounds:576,2028,18,18
+Collar bow 13
+bounds:1553,2033,9,13
+Collar bow 14
+bounds:1844,2034,8,12
+offsets:1,0,9,12
+Collar bow 15
+bounds:1410,2004,53,42
+offsets:1,1,54,43
+Collar bow 16
+bounds:1522,1423,50,50
+Collar bow 2
+bounds:131,1897,13,149
+offsets:0,0,14,156
+Collar bow 3
+bounds:1753,2009,52,37
+Collar hanging ornament1
+bounds:2,779,89,53
+Collar hanging ornament2
+bounds:846,2020,86,26
+Collar hanging ornament3
+bounds:121,2037,7,9
+offsets:1,0,8,9
+Collar hanging ornament4
+bounds:1160,2037,9,9
+offsets:0,1,9,10
+F_L_Ears
+bounds:2,1107,38,65
+offsets:0,1,39,67
+F_Leye
+bounds:933,2029,59,17
+offsets:2,1,61,24
+F_R_Ears
+bounds:413,959,42,57
+offsets:1,10,44,68
+F_R_eye
+bounds:517,2030,57,16
+offsets:1,1,58,18
+Face
+bounds:608,1410,176,220
+rotate:90
+Front hair eyeshadow 1
+bounds:1701,1018,109,167
+rotate:90
+Front hair eyeshadow 2
+bounds:819,813,72,87
+offsets:0,63,95,154
+Front hair eyeshadow 3
+bounds:974,1300,101,110
+offsets:0,3,101,113
+Front hair1
+bounds:1754,792,37,128
+Front hair10
+bounds:796,755,29,116
+offsets:1,0,30,116
+Front hair11
+bounds:354,834,100,166
+Front hair12
+bounds:368,767,59,89
+offsets:0,3,59,92
+Front hair13
+bounds:92,803,92,85
+offsets:0,3,92,88
+Front hair14
+bounds:1155,1437,76,39
+Front hair15
+bounds:1171,803,137,132
+Front hair16
+bounds:1795,1638,84,110
+offsets:4,0,88,110
+Front hair2
+bounds:1138,961,72,181
+offsets:0,4,72,185
+rotate:90
+Front hair3
+bounds:1624,1820,49,159
+Front hair4
+bounds:95,1886,38,160
+Front hair5
+bounds:1390,798,140,203
+Front hair6
+bounds:342,1627,97,236
+rotate:270
+Front hair7
+bounds:1989,1659,57,178
+Front hair8
+bounds:1689,898,160,203
+rotate:90
+Hair ornament 1
+bounds:852,1537,23,39
+Hair ornament 2
+bounds:197,1857,33,54
+offsets:0,1,33,55
+Hair ornament 3
+bounds:232,2016,20,30
+offsets:0,1,20,32
+Hair ornament 4
+bounds:1037,2031,25,15
+Hair ornament shadow1
+bounds:144,2016,20,30
+offsets:49,0,69,30
+Hair ornament shadow2
+bounds:1611,1866,25,47
+Hair ornament shadow3
+bounds:469,2033,26,13
+Hair ornament shadow4
+bounds:640,2023,18,23
+offsets:0,1,18,25
+Hat 1
+bounds:17,862,135,110
+offsets:1,0,136,110
+Hat 2
+bounds:997,803,99,58
+Hat 3
+bounds:1910,1282,133,95
+Hat 4
+bounds:797,1104,196,154
+offsets:0,0,196,155
+Hat 5
+bounds:1072,840,345,129
+Hat 6
+bounds:2026,2025,18,21
+offsets:0,0,19,21
+Hat 7
+bounds:1387,1697,29,51
+offsets:0,0,30,51
+Hat 8
+bounds:1465,2017,29,29
+offsets:2,0,32,29
+Hat 9
+bounds:658,813,97,49
+Hat back side
+bounds:1035,1145,350,144
+rotate:180
+Hat heart
+bounds:1417,1688,48,54
+offsets:0,1,49,56
+Hat strap
+bounds:2,774,182,105
+offsets:3,0,190,105
+Hat strap accessory
+bounds:601,2022,37,24
+Left collar
+bounds:1087,1291,45,54
+Left collar accessory
+bounds:340,1622,22,51
+Left cuff lace
+bounds:401,903,155,116
+offsets:0,0,155,122
+Left cuff lace back side
+bounds:1068,996,155,105
+offsets:0,3,155,108
+Left eye eyeshadow
+bounds:200,2023,7,23
+offsets:1,1,8,25
+Left eye highlight
+bounds:774,2036,11,10
+offsets:2,0,13,10
+Left eye socket
+bounds:189,1231,63,51
+Left eye white
+bounds:1939,1797,46,39
+Left eyebrow
+bounds:993,2032,42,14
+offsets:0,1,42,16
+Left eyelid
+bounds:56,1989,17,38
+Left finger 1
+bounds:1703,1707,92,64
+Left finger 2
+bounds:1869,1573,51,64
+offsets:1,0,52,64
+Left finger 3
+bounds:487,1048,55,68
+Left finger 4
+bounds:78,1721,49,74
+offsets:3,0,52,74
+Left foot
+bounds:100,1284,103,230
+offsets:26,2,131,233
+rotate:90
+Left foot lace
+bounds:2,950,162,97
+Left foot lace back side
+bounds:923,865,117,69
+Left hand
+bounds:1968,1425,78,80
+Left lower eyeliner
+bounds:1114,2034,32,12
+Left lower sleeve
+bounds:1822,1491,224,310
+Left neckline clothing
+bounds:97,1708,100,184
+offsets:0,0,100,193
+rotate:180
+Left neckline clothing 2
+bounds:2,1355,168,277
+offsets:0,2,168,279
+rotate:90
+Left pant leg
+bounds:957,1625,239,278
+Left pant leg button
+bounds:497,2032,12,14
+Left pant leg opening
+bounds:1767,971,148,49
+offsets:0,25,148,74
+Left pupil
+bounds:254,2031,9,15
+offsets:0,1,10,16
+Left shoulder lace 1
+bounds:197,1073,159,178
+offsets:3,0,162,178
+rotate:90
+Left skirt hem hanging ornament
+bounds:930,936,63,140
+offsets:1,22,65,163
+rotate:90
+Left skirt hem1
+bounds:800,1344,220,206
+rotate:270
+Left skirt hem2
+bounds:332,1347,190,284
+rotate:90
+Left skirt hem3
+bounds:706,1035,125,209
+rotate:90
+Left skirt hem4
+bounds:1175,1824,222,501
+rotate:90
+Left skirt hem5
+bounds:482,1281,151,320
+rotate:90
+Left skirt hem7
+bounds:285,1422,239,336
+rotate:90
+Left skirt hem8
+bounds:1634,1114,147,233
+rotate:90
+Left skirt hem9
+bounds:606,1155,154,199
+rotate:90
+Left sleeve shadow
+bounds:1330,1317,177,196
+rotate:90
+Left sleeve strap2
+bounds:771,1216,76,50
+offsets:1,1,77,51
+Left sleeve strap3
+bounds:915,808,80,55
+offsets:1,0,85,55
+Left suspender
+bounds:1724,810,41,123
+Left upper arm shadow
+bounds:1355,997,87,119
+offsets:1,1,88,121
+rotate:90
+Left upper eye socket
+bounds:1184,1895,61,29
+Left upper eyelid
+bounds:1771,1995,43,20
+Left upper sleeve back side
+bounds:1320,881,70,114
+Left waist strap 1
+bounds:1564,1170,62,88
+offsets:0,3,62,91
+Left waist strap2
+bounds:454,771,176,289
+rotate:270
+Left waist strap3
+bounds:1924,735,85,161
+Mask1
+bounds:415,1111,165,198
+rotate:270
+Mask2
+bounds:932,1848,45,48
+Moon and star hanging ornament1
+bounds:1148,2036,10,10
+offsets:0,1,10,11
+Moon and star hanging ornament2
+bounds:1072,854,67,87
+offsets:1,0,69,87
+Moon and star hanging ornament3
+bounds:577,1219,27,72
+offsets:1,1,29,73
+Moon and star hanging ornament4
+bounds:162,1891,34,46
+offsets:0,1,34,48
+Moon and star hanging ornament5
+bounds:1559,770,92,109
+rotate:90
+Moon and star hanging ornament6
+bounds:505,822,91,138
+offsets:0,0,94,143
+rotate:90
+Mouth
+bounds:1064,2029,48,17
+Neck
+bounds:1392,888,71,107
+Right arm strap
+bounds:1349,1990,59,56
+Right collar
+bounds:461,1328,46,53
+Right collar accessory
+bounds:195,1812,21,51
+Right cuff lace
+bounds:1607,1144,134,110
+Right eye eyeshadow
+bounds:91,2016,11,24
+offsets:0,1,12,25
+Right eye highlight
+bounds:446,2036,12,10
+offsets:4,0,16,10
+Right eye pattern
+bounds:2037,2000,9,17
+offsets:1,1,11,19
+Right eye white
+bounds:663,2015,49,31
+Right eyebrow
+bounds:16,2036,42,10
+offsets:1,0,44,11
+Right eyelid
+bounds:1807,2017,20,29
+offsets:1,0,22,29
+Right finger1
+bounds:1572,1823,53,28
+Right finger2
+bounds:858,1674,65,38
+Right finger3
+bounds:714,2016,65,30
+Right finger4
+bounds:781,2018,63,28
+Right finger5
+bounds:2013,1600,33,62
+Right foot
+bounds:1901,1838,123,208
+Right forearm
+bounds:2,1564,61,54
+offsets:0,0,61,55
+Right glove
+bounds:286,1659,56,54
+Right hand
+bounds:166,895,80,101
+Right leg strap
+bounds:181,1912,29,134
+Right leg straps
+bounds:1868,1083,151,112
+Right lower eyelid
+bounds:1329,1976,39,13
+Right lower leg lace
+bounds:1247,1417,112,56
+offsets:0,1,113,58
+Right lower sleeve
+bounds:318,1181,192,172
+offsets:0,0,196,172
+rotate:270
+Right neckline clothing
+bounds:1824,989,92,184
+rotate:270
+Right neckline clothing 2
+bounds:1008,1345,146,277
+rotate:90
+Right pant leg
+bounds:55,1513,204,291
+rotate:270
+Right pant leg opening
+bounds:1025,1590,145,41
+Right pant leg opening back side
+bounds:168,1389,143,44
+Right pupil
+bounds:61,2032,10,14
+offsets:0,1,11,16
+Right shoulder lace 1
+bounds:737,825,80,127
+Right shoulder lace 2
+bounds:556,1003,149,150
+offsets:0,0,150,150
+Right skirt hem hanging ornament
+bounds:1635,864,52,143
+offsets:1,15,60,158
+Right skirt hem red1
+bounds:736,1229,131,298
+rotate:270
+Right skirt hem red2
+bounds:17,1021,159,202
+rotate:270
+Right skirt hem red3
+bounds:938,999,127,111
+offsets:0,1,127,112
+rotate:180
+Right skirt hem1
+bounds:2,1165,172,207
+rotate:270
+Right skirt hem10
+bounds:1572,1314,177,238
+offsets:0,10,177,248
+rotate:270
+Right skirt hem11
+bounds:1799,1192,196,241
+rotate:270
+Right skirt hem2
+bounds:248,888,98,103
+Right skirt hem3
+bounds:1466,1577,268,405
+rotate:270
+Right skirt hem4
+bounds:590,920,120,161
+rotate:90
+Right skirt hem5
+bounds:1782,817,144,129
+Right skirt hem6
+bounds:335,1000,137,193
+rotate:270
+Right skirt hem7
+bounds:1476,916,145,155
+offsets:0,0,145,157
+rotate:90
+Right skirt hem8
+bounds:1742,1358,145,304
+offsets:0,0,148,304
+rotate:90
+Right skirt hem9
+bounds:1666,2026,14,20
+Right sleeve lace back side
+bounds:1548,993,154,118
+offsets:0,3,154,121
+Right upper arm shadow
+bounds:1225,1035,108,128
+offsets:1,0,110,128
+rotate:90
+Right upper eye socket
+bounds:1496,2027,58,19
+Right upper eyelid
+bounds:404,2036,40,10
+Right upper sleeve
+bounds:1335,1167,151,235
+offsets:0,0,157,235
+rotate:90
+Right upper sleeve back side
+bounds:362,1588,64,92
+Right waist accessory
+bounds:816,1542,34,36
+Waist cinch
+bounds:741,1709,226,174
+bu_10
+bounds:1466,1475,138,404
+offsets:7,0,145,404
+rotate:90
+bu_11
+bounds:1201,1737,100,310
+offsets:8,0,108,310
+rotate:270
+bu_5
+bounds:580,1565,172,436
+offsets:0,0,173,436
+rotate:90
+bu_6
+bounds:990,1470,114,424
+rotate:90
+pifu01
+bounds:861,2022,37,15
+offsets:0,1,38,16
+pifu02
+bounds:17,2011,45,23
+
+Tachie_Coviello_Cloth.png
+size:512,512
+filter:Linear,Linear
+pma:true
+scale:0.5
+bu_9
+bounds:215,133,97,309
+bu_8
+bounds:110,186,117,256
+bu_7
+bounds:359,315,63,127
+bu_3
+bounds:2,17,114,425
+bu_2
+bounds:101,32,141,253
+rotate:90
+Left knee
+bounds:294,313,72,129
+rotate:180
+Left leg accessory
+bounds:2,366,38,76
+Right leg accessory
+bounds:417,369,25,73
+rotate:180

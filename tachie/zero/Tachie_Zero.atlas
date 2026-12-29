@@ -1,0 +1,383 @@
+Tachie_Zero.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Back Coat
+bounds:2,1255,657,791
+rotate:180
+Back Hair1
+bounds:1493,1157,167,297
+rotate:90
+Back Hair10
+bounds:536,895,133,69
+offsets:3,0,136,69
+Back Hair11
+bounds:146,1938,108,26
+rotate:90
+Back Hair2
+bounds:970,1168,85,126
+rotate:90
+Back Hair3
+bounds:1603,1034,183,224
+rotate:270
+Back Hair4
+bounds:466,857,139,119
+Back Hair5
+bounds:1740,1032,78,139
+rotate:90
+Back Hair6
+bounds:1382,940,184,157
+Back Hair7
+bounds:1113,992,157,244
+rotate:90
+Back Hair8
+bounds:1864,1492,182,308
+rotate:180
+Back Hair9
+bounds:1581,1315,178,160
+Backpack Accessory
+bounds:1757,1263,213,289
+rotate:90
+Braid Shadow
+bounds:1724,1399,47,47
+Braid1
+bounds:1261,1856,52,190
+Braid6
+bounds:1142,869,94,88
+Collar Clothing 1
+bounds:1312,1236,114,53
+Collar Clothing Rear
+bounds:287,1276,110,47
+Face
+bounds:1097,1119,200,218
+rotate:90
+Front Hair Shadow1
+bounds:47,1892,31,154
+offsets:8,0,39,154
+Front Hair Shadow10
+bounds:129,2042,6,4
+Front Hair Shadow11
+bounds:709,1833,51,136
+Front Hair Shadow12
+bounds:1297,1862,27,95
+Front Hair Shadow13
+bounds:122,1929,28,117
+Front Hair Shadow14
+bounds:598,1181,57,84
+Front Hair Shadow15
+bounds:653,2018,39,28
+offsets:0,0,57,55
+Front Hair Shadow16
+bounds:848,2029,33,17
+offsets:0,0,73,53
+Front Hair Shadow2
+bounds:1242,2021,29,25
+offsets:25,0,54,96
+Front Hair Shadow3
+bounds:1032,2035,21,11
+offsets:36,0,57,76
+Front Hair Shadow4
+bounds:1083,1475,32,106
+Front Hair Shadow5
+bounds:788,1980,29,66
+offsets:0,0,30,66
+Front Hair Shadow6
+bounds:1631,1749,46,125
+Front Hair Shadow7
+bounds:1833,1548,30,111
+Front Hair Shadow9
+bounds:1436,1418,49,94
+Goggles
+bounds:895,1072,216,107
+Goggles Shadow1
+bounds:1610,1651,101,60
+Goggles Shadow2
+bounds:1311,1176,106,58
+Goggles Shadow3
+bounds:540,2004,38,42
+Hair1
+bounds:1804,1951,23,58
+Hair10
+bounds:1174,897,110,163
+rotate:90
+Hair11
+bounds:1283,1955,47,51
+Hair12
+bounds:1584,904,33,93
+Hair13
+bounds:8,1536,66,129
+Hair14
+bounds:1516,864,67,133
+Hair15
+bounds:750,1920,41,52
+Hair16
+bounds:297,924,114,168
+rotate:90
+Hair19
+bounds:77,906,84,159
+rotate:90
+Hair2
+bounds:1578,1041,35,113
+Hair20
+bounds:903,1616,99,195
+Hair21
+bounds:1589,1603,60,49
+Hair22
+bounds:735,949,134,59
+Hair3
+bounds:595,1745,76,141
+Hair4
+bounds:612,1014,45,125
+rotate:90
+Hair6
+bounds:15,1971,15,75
+Hair8
+bounds:1776,1892,72,154
+Hair9
+bounds:1494,1884,20,79
+offsets:0,1,21,81
+Inner Clothing Lanyard1
+bounds:2,1887,14,159
+Inner Clothing Lanyard2
+bounds:17,1890,36,156
+L Button 1
+bounds:374,1090,211,257
+rotate:90
+L Calf
+bounds:2,1154,227,371
+rotate:270
+L Clothing
+bounds:901,1939,62,57
+L Collar
+bounds:571,1597,151,449
+rotate:180
+L Cuff
+bounds:888,1928,137,118
+L Cuff Rear
+bounds:582,903,123,103
+L Eye Highlight 1
+bounds:1413,1566,36,39
+L Eye White
+bounds:362,2001,62,45
+L Eyebrow
+bounds:1418,1556,74,27
+L Eyelid
+bounds:1763,2021,22,25
+L Finger 1
+bounds:1917,1478,48,34
+L Finger2
+bounds:979,2016,54,30
+L Finger3
+bounds:1474,2017,58,29
+L Finger4
+bounds:1825,1988,64,58
+L Finger5
+bounds:1743,1083,99,50
+L Forearm
+bounds:1468,1507,77,81
+L Hand
+bounds:702,1967,90,79
+L Leg Shadow
+bounds:1842,958,204,191
+offsets:5,13,237,204
+L Outerwear
+bounds:657,1217,358,829
+L Outerwear Accessory 2
+bounds:1789,900,111,115
+L Outerwear Clothing Strap
+bounds:472,965,198,237
+rotate:90
+L Outerwear Loop
+bounds:156,2018,24,28
+L Outerwear Rear 1
+bounds:1807,1661,156,385
+L Outerwear Rear 2
+bounds:142,1040,136,269
+rotate:90
+L Outerwear Strap1
+bounds:1259,913,136,58
+L Outerwear Strap2
+bounds:86,1903,24,143
+L Pants
+bounds:1828,1103,218,176
+L Shoe
+bounds:7,1646,145,246
+L Shoe Rear
+bounds:510,1949,95,79
+L Side Hair1
+bounds:1623,881,98,177
+rotate:90
+L Side Hair2
+bounds:1131,921,40,80
+L Side Hair3
+bounds:726,1770,29,70
+L Side Hair4
+bounds:578,1761,37,53
+L Side Hair5
+bounds:1482,1240,34,51
+L Side Hair6
+bounds:133,1181,59,59
+L Sleeve
+bounds:809,1197,223,229
+rotate:90
+L Sleeve Strap
+bounds:2,1791,26,53
+L Sleeve Strap Rear
+bounds:1049,1555,43,35
+L Strap
+bounds:4,1846,48,98
+L Strap Rear
+bounds:1941,1816,105,70
+L Strap Shadow
+bounds:108,1927,19,119
+L Thigh
+bounds:1421,1589,240,457
+L Upper Eye Socket
+bounds:1579,1359,70,39
+L Upper Sleeve
+bounds:1486,1385,253,255
+rotate:270
+Lanyard 2
+bounds:685,856,117,346
+rotate:90
+Lanyard Shadow
+bounds:690,866,90,231
+rotate:90
+Mouth
+bounds:2009,1958,37,39
+Neck
+bounds:433,1964,75,82
+Nose Highlight
+bounds:337,2024,21,22
+Pants
+bounds:1117,1419,336,162
+offsets:12,0,348,175
+R  Outerwear Strap
+bounds:146,927,197,182
+rotate:270
+R Arm
+bounds:340,978,135,198
+offsets:0,0,137,198
+rotate:90
+R Calf
+bounds:1158,1290,143,418
+offsets:14,0,163,418
+rotate:90
+R Collar
+bounds:1352,999,292,387
+rotate:90
+R Collar Accessory 1
+bounds:1516,1078,61,77
+R Collar Accessory 2
+bounds:117,1883,51,79
+R Collar Strap 1
+bounds:860,913,132,113
+R Collar Strap 2
+bounds:2,945,198,109
+R Collar Strap Rear 1
+bounds:1982,1276,64,52
+R Collar Strap Rear 2
+bounds:1696,1331,64,61
+R CollarClasp
+bounds:690,2030,15,16
+R CollarLanyard
+bounds:949,1892,70,56
+R Cuff Rear
+bounds:887,1281,273,333
+R Eye Highlight2
+bounds:1618,1718,37,42
+R Eye White
+bounds:1982,1998,61,48
+R Eyebrow
+bounds:377,1981,36,20
+R Eyelid
+bounds:881,2019,18,27
+R Finger1
+bounds:1504,1964,61,82
+R Finger2
+bounds:1286,1760,37,95
+R Finger3
+bounds:641,1562,31,91
+R Finger4
+bounds:604,1672,27,83
+R Finger5
+bounds:2,1592,27,68
+R Hand
+bounds:1851,1460,64,69
+R Leg Shadow
+bounds:948,977,166,130
+offsets:18,0,226,130
+R Leg Strap 1
+bounds:1805,1920,31,67
+R Leg Strap 2
+bounds:1887,911,108,46
+R Outerwear
+bounds:1650,1422,188,624
+offsets:0,26,209,650
+R Pants
+bounds:710,1060,185,158
+R Shoe
+bounds:2,1012,143,244
+offsets:7,0,150,244
+R Shoulder Clothing
+bounds:989,1582,319,464
+offsets:0,0,319,474
+rotate:180
+R Side Hair1
+bounds:977,928,112,225
+offsets:0,0,114,225
+rotate:90
+R Side Hair2
+bounds:2,1460,47,74
+R Side Hair3
+bounds:850,1426,50,70
+R Strap
+bounds:1965,1884,39,76
+R Strap Shadow
+bounds:74,1897,11,149
+rotate:180
+R Thigh
+bounds:1306,1576,200,470
+offsets:0,0,206,470
+rotate:180
+R Upper Eye Socket
+bounds:1264,1415,66,33
+Shadow
+bounds:649,964,124,291
+rotate:90
+Strap Shadow
+bounds:176,2016,14,30
+Suspenders Ring 1
+bounds:1656,2017,34,29
+Suspenders Ring 2
+bounds:1308,2018,15,28
+Suspenders Ring 3
+bounds:1980,1450,66,73
+Suspenders Ring 4
+bounds:1665,1706,36,44
+Suspenders Ring 5
+bounds:660,1199,58,75
+Suspenders Ring 6
+bounds:510,2030,28,16
+Suspenders Ring 7
+bounds:27,2012,11,34
+Suspenders Shadow
+bounds:1297,892,168,278
+Suspenders1
+bounds:1620,921,191,300
+rotate:270
+Suspenders2
+bounds:2,1261,43,38
+offsets:0,1,43,39
+Suspenders3
+bounds:1930,1904,114,142
+Zipper 3
+bounds:634,1653,39,90
+offsets:0,9,48,99
+yanpi_L
+bounds:1939,1289,64,32
+offsets:0,0,77,62
+yanpi_R
+bounds:1367,1404,63,28
+offsets:0,0,64,58

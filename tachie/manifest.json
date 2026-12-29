@@ -1,0 +1,292 @@
+{
+  "andoni": {
+    "atlas": "Tachie_Andoni.atlas",
+    "category": "Playable Base",
+    "name": "Andoni",
+    "pma": true,
+    "skel": "Tachie_Andoni_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Andoni.png"
+    ]
+  },
+  "axe": {
+    "atlas": "Tachie_AXE.atlas",
+    "category": "Playable Base",
+    "name": "Axe",
+    "pma": true,
+    "skel": "Tachie_AXE_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_AXE.png"
+    ]
+  },
+  "axe-skin": {
+    "atlas": "Tachie_AXESub1.atlas",
+    "category": "Skin / Outfit",
+    "name": "Axe (Outfit)",
+    "pma": true,
+    "skel": "Tachie_AXESub1_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_AXESub1.png"
+    ]
+  },
+  "coviello": {
+    "atlas": "Tachie_Coviello.atlas",
+    "category": "Playable Base",
+    "name": "Coviello",
+    "pma": true,
+    "skel": "Tachie_Coviello_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Coviello.png",
+      "Tachie_Coviello_Cloth.png"
+    ]
+  },
+  "fang": {
+    "atlas": "Tachie_Fang.atlas",
+    "category": "Playable Base",
+    "name": "Fang",
+    "pma": true,
+    "skel": "Tachie_Fang_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Fang.png"
+    ]
+  },
+  "fang-skin": {
+    "atlas": "Tachie_FangSub1.atlas",
+    "category": "Skin / Outfit",
+    "name": "Fang (Outfit)",
+    "pma": true,
+    "skel": "Tachie_FangSub1_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_FangSub1.png"
+    ]
+  },
+  "heming": {
+    "atlas": "Tachie_Heming.atlas",
+    "category": "Playable Base",
+    "name": "Heming",
+    "pma": true,
+    "skel": "Tachie_Heming_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Heming.png"
+    ]
+  },
+  "igna": {
+    "atlas": "Tachie_Igna.atlas",
+    "category": "Playable Base",
+    "name": "Igna",
+    "pma": true,
+    "skel": "Tachie_Igna_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Igna.png"
+    ]
+  },
+  "joshua": {
+    "atlas": "Tachie_Joshua.atlas",
+    "category": "Playable Base",
+    "name": "Joshua",
+    "pma": true,
+    "skel": "Tachie_Joshua_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Joshua.png"
+    ]
+  },
+  "kpw-3": {
+    "atlas": "Tachie_KPW-3.atlas",
+    "category": "Playable Base",
+    "name": "KPW-3",
+    "pma": true,
+    "skel": "Tachie_KPW-3_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_KPW-3.png"
+    ]
+  },
+  "laimont": {
+    "atlas": "Tachie_Laimont.atlas",
+    "category": "Playable Base",
+    "name": "Laimont",
+    "pma": true,
+    "skel": "Tachie_Laimont_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Laimont.png"
+    ]
+  },
+  "liufeng": {
+    "atlas": "Tachie_Liufeng.atlas",
+    "category": "Playable Base",
+    "name": "Liufeng",
+    "pma": true,
+    "skel": "Tachie_Liufeng_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Liufeng.png"
+    ]
+  },
+  "mikololo": {
+    "atlas": "Tachie_Mikololo.atlas",
+    "category": "Playable Base",
+    "name": "Mikololo",
+    "pma": true,
+    "skel": "Tachie_Mikololo_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Mikololo.png",
+      "Tachie_Mikololo_Cloth.png"
+    ]
+  },
+  "oday": {
+    "atlas": "Tachie_Oday.atlas",
+    "category": "Playable Base",
+    "name": "Oday",
+    "pma": true,
+    "skel": "Tachie_Oday_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Oday.png"
+    ]
+  },
+  "opray": {
+    "atlas": "Tachie_Opray.atlas",
+    "category": "Playable Base",
+    "name": "Opray",
+    "pma": true,
+    "skel": "Tachie_Opray_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Opray.png"
+    ]
+  },
+  "piece": {
+    "atlas": "Tachie_Piece.atlas",
+    "category": "Playable Base",
+    "name": "Piece",
+    "pma": true,
+    "skel": "Tachie_Piece_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Piece.png"
+    ]
+  },
+  "ricochet": {
+    "atlas": "Tachie_Ricochet.atlas",
+    "category": "Playable Base",
+    "name": "Ricochet",
+    "pma": true,
+    "skel": "Tachie_Ricochet_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Ricochet.png"
+    ]
+  },
+  "rtw-5": {
+    "atlas": "Tachie_RTW-5.atlas",
+    "category": "Playable Base",
+    "name": "RTW-5",
+    "pma": true,
+    "skel": "Tachie_RTW-5_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_RTW-5.png"
+    ]
+  },
+  "rydon": {
+    "atlas": "Tachie_Rydon.atlas",
+    "category": "Playable Base",
+    "name": "Rydon",
+    "pma": true,
+    "skel": "Tachie_Rydon_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Rydon.png"
+    ]
+  },
+  "rydon-skin": {
+    "atlas": "Tachie_RydonSub1.atlas",
+    "category": "Skin / Outfit",
+    "name": "Rydon (Outfit)",
+    "pma": true,
+    "skel": "Tachie_RydonSub1_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_RydonSub1.png"
+    ]
+  },
+  "serval": {
+    "atlas": "Tachie_Serval.atlas",
+    "category": "Playable Base",
+    "name": "Serval",
+    "pma": true,
+    "skel": "Tachie_Serval_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Serval.png"
+    ]
+  },
+  "serval-illustration": {
+    "atlas": "Serval.atlas",
+    "category": "Illustration",
+    "name": "Serval (Illustration)",
+    "pma": true,
+    "skel": "Serval.skel",
+    "spine": "4.2.43",
+    "textures": [
+      "Serval.png"
+    ]
+  },
+  "severin": {
+    "atlas": "Tachie_Severin.atlas",
+    "category": "Playable Base",
+    "name": "Severin",
+    "pma": true,
+    "skel": "Tachie_Severin_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Severin.png"
+    ]
+  },
+  "severin-skin": {
+    "atlas": "Tachie_SeverinSub1.atlas",
+    "category": "Skin / Outfit",
+    "name": "Severin (Outfit)",
+    "pma": true,
+    "skel": "Tachie_SeverinSub1_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_SeverinSub1.png",
+      "Tachie_SeverinSub1_Cloth.png"
+    ]
+  },
+  "tyr": {
+    "atlas": "Tyr.atlas",
+    "category": "Illustration",
+    "name": "Tyr",
+    "pma": true,
+    "skel": "Tyr.skel",
+    "spine": "4.2.43",
+    "textures": [
+      "Tyr.png",
+      "Tyr_2.png"
+    ]
+  },
+  "zero": {
+    "atlas": "Tachie_Zero.atlas",
+    "category": "Playable Base",
+    "name": "Zero",
+    "pma": true,
+    "skel": "Tachie_Zero_SkeletonData.skel",
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Zero.png"
+    ]
+  }
+}

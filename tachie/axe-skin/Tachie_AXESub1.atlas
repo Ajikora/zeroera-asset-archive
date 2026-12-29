@@ -1,0 +1,355 @@
+Tachie_AXESub1.png
+size:4096,4096
+filter:Linear,Linear
+pma:true
+scale:0.3
+Back collar accessory
+bounds:4010,3135,38,23
+Back hair1
+bounds:2818,2091,140,62
+offsets:1,0,141,63
+Back hair2
+bounds:994,1366,151,195
+Back hair3
+bounds:2819,2381,138,150
+Back hair4
+bounds:1800,1330,136,153
+Back hair5
+bounds:1165,1273,221,203
+offsets:0,15,221,218
+Back hair6
+bounds:3130,1361,219,184
+Back hair7
+bounds:969,1777,165,150
+Background liquid strands
+bounds:593,798,605,733
+Background rock pile2
+bounds:1806,1938,779,925
+offsets:66,0,845,1036
+Background_2
+bounds:89,2865,2868,1229
+Base 1
+bounds:2587,1544,525,727
+rotate:90
+Base 2
+bounds:1741,859,717,285
+offsets:0,15,717,300
+Body_2
+bounds:898,981,551,368
+offsets:0,0,551,404
+Character hand liquid1
+bounds:1678,1256,178,165
+Character hand liquid2
+bounds:4010,3411,70,164
+offsets:6,0,76,164
+Character hand liquid3
+bounds:3729,1567,365,119
+offsets:13,5,381,155
+Character leg liquid back side1
+bounds:3425,1008,595,669
+offsets:0,0,637,669
+rotate:90
+Character leg liquid back side2
+bounds:1741,1580,623,356
+Character leg liquid1
+bounds:2783,901,131,294
+Character leg liquid2
+bounds:3390,1174,107,239
+Character leg liquid3
+bounds:112,820,354,579
+offsets:0,27,354,606
+rotate:90
+Character leg liquid4
+bounds:2940,751,720,311
+Character leg liquid5
+bounds:1317,723,810,865
+offsets:0,0,810,880
+rotate:270
+Collar accessory1
+bounds:3699,2254,120,43
+Collar accessory2
+bounds:2,3127,67,66
+Collar accessory3
+bounds:51,3365,36,41
+Double eyelid
+bounds:33,4067,27,3
+rotate:90
+Double eyelid_2
+bounds:77,3670,10,23
+Eyeball
+bounds:51,3234,36,41
+Eyeball-1
+bounds:60,3956,27,27
+Face
+bounds:3699,2030,194,218
+offsets:21,0,215,218
+Face shadow
+bounds:74,3988,13,11
+Foreground liquid shadow
+bounds:2068,1740,483,196
+Foreground rocks1
+bounds:2,1120,589,411
+offsets:0,0,592,414
+Foreground rocks2
+bounds:2959,3130,848,964
+offsets:0,1,848,965
+Foreground rocks3
+bounds:3809,3138,199,437
+offsets:0,1,200,438
+Foreground rocks4
+bounds:2,1533,965,394
+offsets:2,267,967,661
+Foreground rocks5
+bounds:3843,2221,241,256
+offsets:0,0,243,257
+Front hair 1
+bounds:23,3989,105,26
+rotate:90
+Front hair 10
+bounds:2587,2317,93,153
+Front hair 11
+bounds:2,3602,13,49
+Front hair 12
+bounds:2874,2519,83,37
+Front hair 13
+bounds:3699,2299,115,159
+Front hair 14
+bounds:2,3965,21,129
+Front hair 15
+bounds:10,3447,77,159
+Front hair 16
+bounds:2,3585,66,146
+Front hair 17
+bounds:2703,2784,82,79
+offsets:0,4,82,83
+Front hair 2
+bounds:3864,2483,56,43
+Front hair 3
+bounds:3973,2175,104,44
+Front hair 4
+bounds:2110,1224,130,131
+Front hair 5
+bounds:4029,2488,65,21
+Front hair 6
+bounds:2011,1161,136,115
+Front hair 7
+bounds:1291,1156,247,143
+Front hair 8
+bounds:2064,1181,171,128
+Front hair 9
+bounds:4056,3519,38,11
+Front hair shadow1
+bounds:4064,3093,30,63
+offsets:1,0,31,63
+Front hair shadow2
+bounds:2902,2610,55,38
+Front hair shadow3
+bounds:2,3516,27,56
+Front hair shadow4
+bounds:21,4028,16,66
+Front hair shadow5
+bounds:2,3732,17,47
+Front hair shadow6
+bounds:2,3838,15,41
+Front hair shadow7
+bounds:79,4054,8,40
+Highlight
+bounds:25,4088,5,6
+Highlight_2
+bounds:7,4086,6,8
+Left ear
+bounds:2,2962,48,74
+Left eyebrow
+bounds:3795,2738,48,57
+Left finger1
+bounds:4010,3337,79,79
+Left finger2
+bounds:4010,3154,75,76
+offsets:0,0,75,80
+Left finger3
+bounds:6,3354,81,106
+offsets:1,0,89,106
+Left finger4
+bounds:51,3049,36,36
+Left finger5
+bounds:4058,3531,36,45
+Left foot
+bounds:2235,1151,155,300
+Left forearm
+bounds:3,3838,84,133
+offsets:9,0,93,133
+Left hand
+bounds:3699,2693,92,136
+offsets:0,0,108,136
+Left lower eyelid
+bounds:4010,3404,30,23
+Left lower leg
+bounds:1395,1242,403,259
+Left pant leg
+bounds:2676,2117,282,284
+Left pant leg back side
+bounds:2587,2111,182,174
+Left shoulder accessory
+bounds:3990,2750,88,79
+Left thigh
+bounds:2765,2476,192,387
+Left upper arm
+bounds:2167,1738,252,112
+offsets:0,1,252,233
+Left upper eyelid
+bounds:3699,2637,56,54
+Liquid
+bounds:969,1422,1279,505
+offsets:2,0,1281,505
+Liquid front _2
+bounds:2881,1011,569,345
+Liquid monster
+bounds:3316,1405,775,777
+offsets:0,59,855,909
+rotate:90
+Liquid monster back side
+bounds:2224,1020,808,570
+offsets:0,0,808,650
+Liquid monster left ear
+bounds:3316,1855,167,213
+offsets:7,0,174,220
+Liquid monster right ear
+bounds:1905,1389,144,110
+offsets:0,0,167,122
+Lower eyelid
+bounds:4061,3184,30,25
+Lower eyelid_2
+bounds:2,3666,10,28
+Lower eyeliner
+bounds:47,4011,14,14
+Lower eyeliner_2
+bounds:60,3464,27,17
+Lower lip
+bounds:2892,2558,65,50
+Lower lip line
+bounds:2764,2442,55,42
+Lower teeth
+bounds:3699,2659,41,34
+Mask
+bounds:2769,2828,44,35
+Mask_2
+bounds:2,3304,44,48
+Midground liquid
+bounds:2959,2070,1058,738
+offsets:0,1,1059,740
+rotate:90
+Midground rock pile1
+bounds:2,1929,1802,934
+offsets:0,0,1837,934
+Midground rocks
+bounds:3699,2831,357,297
+Neck
+bounds:2,3732,81,104
+Nose tip
+bounds:56,4086,9,8
+Oral cavity
+bounds:4035,2704,59,45
+Pupil 1
+bounds:15,4089,4,5
+Pupil 2
+bounds:77,4023,11,12
+Pupil1
+bounds:4086,4088,5,6
+Pupil2
+bounds:73,3606,15,18
+Right arm accessory1
+bounds:47,2932,40,38
+Right arm accessory2
+bounds:3711,1476,200,114
+offsets:0,0,213,124
+Right arm band1
+bounds:2,3024,79,116
+Right arm band2
+bounds:4,3475,23,47
+Right arm band3
+bounds:2,2869,70,96
+Right arm band4
+bounds:4010,3528,22,47
+Right arm strap shadow
+bounds:2,3574,30,30
+Right arm strap1
+bounds:3376,1995,122,73
+Right arm strap2
+bounds:2632,2081,149,59
+Right arm strap4
+bounds:63,3682,18,49
+Right arm strap5
+bounds:48,4026,15,68
+Right background rock pile shadow
+bounds:3809,3577,275,517
+offsets:1,0,277,518
+Right ear
+bounds:4058,3058,32,34
+Right eyebrow
+bounds:65,4036,58,12
+rotate:90
+Right finger 1
+bounds:3791,2784,60,45
+Right finger 2
+bounds:3889,2159,93,60
+Right finger 3
+bounds:10,3267,77,91
+Right finger 4
+bounds:4010,3232,53,110
+Right finger5
+bounds:35,3975,53,49
+Right forearm
+bounds:1515,1823,198,104
+offsets:0,0,258,104
+Right hand
+bounds:3014,1395,111,147
+Right hand accessory
+bounds:2,3158,85,107
+Right lower eyelid
+bounds:66,3620,22,21
+Right lower leg
+bounds:3793,764,301,403
+Right pants
+bounds:3888,969,206,227
+Right pants back side
+bounds:3332,1246,93,217
+Right shoe
+bounds:3699,2459,374,370
+offsets:29,0,403,370
+Right shoulder accessory
+bounds:2212,1643,151,102
+offsets:0,0,152,105
+Right shoulder accessory back side
+bounds:45,3085,41,44
+Right thigh
+bounds:2587,2362,177,501
+Right upper arm
+bounds:2362,1591,223,152
+offsets:0,0,231,152
+Right upper arm shadow
+bounds:3744,2006,155,64
+Right upper eyelid
+bounds:4049,2691,45,27
+Shadow
+bounds:47,2984,39,37
+Shoulder strap
+bounds:4057,3211,37,126
+Slime
+bounds:2762,2742,38,45
+Tongue
+bounds:4057,2816,37,33
+Upper eye socket
+bounds:8,3297,41,19
+offsets:0,2,41,21
+Upper eye socket-1
+bounds:4048,2508,46,44
+Upper eyeshadow
+bounds:2,3435,30,10
+Upper eyeshadow_2
+bounds:68,3637,20,28
+Upper lip
+bounds:2913,2641,45,36
+Upper lip_2
+bounds:2913,2554,43,32
+Upper teeth
+bounds:4049,2525,45,35

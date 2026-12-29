@@ -1,0 +1,275 @@
+Bast.png
+	size: 2048, 2048
+	filter: Linear, Linear
+	pma: true
+	scale: 0.6
+B_arm_l
+	bounds: 1084, 745, 112, 130
+	offsets: 10, 19, 122, 149
+B_arm_r
+	bounds: 453, 1598, 106, 125
+	offsets: 1, 0, 107, 133
+B_bangdai
+	bounds: 1327, 744, 167, 97
+B_belt_1
+	bounds: 1397, 663, 205, 220
+B_belt_2
+	bounds: 931, 789, 156, 44
+B_body
+	bounds: 1078, 1147, 148, 197
+	offsets: 0, 13, 148, 210
+B_cloth
+	bounds: 151, 911, 148, 234
+	offsets: 0, 0, 148, 239
+B_cloth_up
+	bounds: 1757, 984, 194, 158
+B_doupeng
+	bounds: 1618, 1321, 386, 362
+B_ear_l
+	bounds: 333, 881, 136, 191
+	offsets: 0, 5, 146, 196
+B_ear_r
+	bounds: 349, 1616, 143, 212
+B_face
+	bounds: 9, 1646, 338, 352
+B_foot_l
+	bounds: 679, 994, 116, 210
+B_foot_r
+	bounds: 301, 1028, 116, 210
+B_hair_bf_r
+	bounds: 1693, 1674, 74, 200
+B_hair_bg
+	bounds: 601, 1589, 553, 457
+B_hair_bu
+	bounds: 80, 1368, 390, 280
+B_hair_top
+	bounds: 389, 775, 88, 104
+hair_top
+	bounds: 389, 775, 88, 104
+B_hand_l
+	bounds: 1423, 985, 80, 79
+	offsets: 0, 0, 80, 80
+B_hand_r
+	bounds: 1463, 925, 68, 90
+B_hand_r02
+	bounds: 1926, 1062, 80, 80
+B_jiantong
+	bounds: 1145, 875, 181, 163
+B_leg_l
+	bounds: 1931, 886, 115, 159
+	offsets: 0, 0, 115, 167
+B_leg_r
+	bounds: 1531, 899, 115, 164
+	offsets: 0, 0, 115, 172
+B_neck
+	bounds: 537, 1151, 59, 45
+	offsets: 0, 1, 59, 47
+B_qunbai_b
+	bounds: 349, 1747, 201, 251
+B_qunbai_l
+	bounds: 396, 979, 172, 217
+B_qunbai_r
+	bounds: 1741, 754, 113, 237
+B_tail
+	bounds: 1219, 851, 268, 244
+	offsets: 0, 13, 268, 257
+B_uparm_l
+	bounds: 709, 1219, 85, 132
+	offsets: 0, 5, 85, 142
+B_uparm_r
+	bounds: 1653, 749, 87, 135
+B_yaodai
+	bounds: 1490, 819, 181, 80
+B_yaodai_02
+	bounds: 1084, 1578, 139, 108
+arm_l
+	bounds: 227, 920, 106, 123
+	offsets: 1, 1, 107, 133
+arm_r
+	bounds: 2, 748, 110, 129
+	offsets: 12, 19, 122, 148
+arm_up_l
+	bounds: 1959, 1330, 87, 135
+arm_up_r
+	bounds: 8, 1561, 85, 137
+	offsets: 0, 1, 85, 142
+arm_zs_l
+	bounds: 1667, 1689, 45, 68
+backhair
+	bounds: 601, 1351, 376, 268
+bangdai
+	bounds: 212, 769, 199, 127
+	offsets: 0, 1, 199, 128
+belt_1
+	bounds: 1002, 1408, 202, 221
+belt_2
+	bounds: 528, 759, 160, 43
+bingjiao bu2
+	bounds: 1859, 810, 71, 172
+	offsets: 5, 1, 76, 175
+biyan1
+	bounds: 1078, 1372, 110, 34
+biyan2
+	bounds: 1394, 1520, 97, 28
+body
+	bounds: 1602, 1051, 143, 213
+cloth_up
+	bounds: 1491, 1497, 194, 145
+cloth_up_l
+	bounds: 349, 1826, 31, 68
+	offsets: 0, 0, 32, 68
+doupeng
+	bounds: 1650, 1684, 386, 362
+ear_l
+	bounds: 17, 847, 135, 189
+	offsets: 0, 7, 146, 196
+ear_r
+	bounds: 2, 968, 143, 212
+ear_top_l
+	bounds: 1155, 1765, 37, 67
+ear_top_r
+	bounds: 1992, 1690, 54, 70
+elash_l
+	bounds: 477, 954, 97, 49
+elash_r
+	bounds: 1539, 767, 118, 56
+ewhite_l
+	bounds: 611, 1394, 79, 65
+	offsets: 0, 0, 80, 65
+ewhite_r
+	bounds: 1037, 1082, 90, 70
+eye_highlight_l
+	bounds: 856, 2024, 21, 22
+eye_highlight_r
+	bounds: 1083, 2024, 20, 22
+eyeball_l
+	bounds: 303, 1639, 58, 65
+	offsets: 1, 0, 59, 65
+eyeball_r
+	bounds: 1986, 1491, 60, 73
+eyebrow_l
+	bounds: 1095, 1680, 72, 26
+eyebrow_l(2)
+	bounds: 1194, 2029, 68, 17
+eyebrow_r
+	bounds: 279, 1352, 94, 32
+eyebrow_r(2)
+	bounds: 601, 2030, 80, 16
+face
+	bounds: 1413, 1262, 334, 231
+	offsets: 3, 0, 338, 352
+face yy
+	bounds: 106, 1232, 309, 162
+	offsets: 0, 17, 312, 179
+fx_fire_01
+	bounds: 1336, 1092, 139, 181
+fx_fire_02
+	bounds: 1748, 1138, 139, 181
+fx_fire_03
+	bounds: 1907, 1144, 139, 181
+fx_fire_04
+	bounds: 796, 1176, 139, 181
+fx_fire_05
+	bounds: 557, 1198, 139, 181
+fx_fire_06
+	bounds: 416, 1198, 139, 181
+fx_fire_07
+	bounds: 937, 1227, 139, 181
+fx_fire_08
+	bounds: 470, 1381, 139, 181
+gong
+	bounds: 1123, 1006, 364, 785
+hair_bf_l
+	bounds: 601, 1621, 75, 194
+hair_bf_r
+	bounds: 554, 936, 115, 260
+hair_bu1
+	bounds: 814, 698, 146, 198
+	offsets: 0, 0, 147, 198
+hair_hou
+	bounds: 1153, 1597, 553, 449
+hair_lh
+	bounds: 142, 827, 232, 83
+hair_lh_l
+	bounds: 1301, 810, 106, 179
+	offsets: 0, 0, 110, 179
+hair_lh_r
+	bounds: 1006, 885, 133, 180
+	offsets: 0, 0, 137, 181
+hand_l
+	bounds: 1715, 1046, 68, 90
+hand_l02
+	bounds: 764, 943, 67, 72
+	offsets: 0, 0, 67, 76
+hand_r
+	bounds: 1113, 1966, 80, 80
+highlight_l
+	bounds: 1356, 2024, 83, 22
+highlight_r
+	bounds: 97, 802, 119, 31
+hip
+	bounds: 911, 827, 173, 103
+	offsets: 16, 0, 189, 103
+jian
+	bounds: 9, 2000, 550, 46
+jiantong
+	bounds: 787, 854, 181, 163
+leg_l
+	bounds: 1477, 1051, 116, 210
+leg_r
+	bounds: 921, 1016, 116, 209
+	offsets: 0, 0, 116, 210
+mouth
+	bounds: 683, 2039, 40, 7
+nose
+	bounds: 1441, 2023, 26, 23
+pants_l
+	bounds: 1647, 877, 115, 172
+pants_r
+	bounds: 794, 1015, 115, 159
+	offsets: 0, 0, 115, 167
+qunbai_l
+	bounds: 2, 1312, 125, 237
+qunbai_r
+	bounds: 2, 1075, 182, 215
+shuang_l
+	bounds: 821, 2029, 32, 17
+shuang_l(2)
+	bounds: 1293, 2037, 36, 9
+shuang_r
+	bounds: 965, 2028, 33, 18
+shuang_r(2)
+	bounds: 725, 2037, 38, 9
+skull
+	bounds: 455, 757, 140, 130
+tail
+	bounds: 550, 1585, 59, 461
+tail_2
+	bounds: 439, 823, 284, 122
+	offsets: 9, 52, 293, 224
+xian
+	bounds: 2, 1384, 6, 662
+	offsets: 1, 13, 8, 694
+yao_gs_l
+	bounds: 1930, 721, 83, 164
+yao_gs_r
+	bounds: 978, 1419, 92, 136
+yao_l
+	bounds: 1796, 778, 62, 65
+yao_m
+	bounds: 601, 1965, 54, 63
+yao_r
+	bounds: 1369, 1548, 100, 64
+yaobao
+	bounds: 193, 1135, 110, 95
+yaodai_01
+	bounds: 667, 791, 134, 204
+yaodai_02
+	bounds: 592, 738, 179, 123
+zhuangshi
+	bounds: 965, 749, 160, 52
+	offsets: 2, 0, 162, 52
+zhuangshi_gs
+	bounds: 349, 1933, 26, 65
+zisebu
+	bounds: 1224, 713, 98, 182

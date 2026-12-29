@@ -1,0 +1,43 @@
+Falcon.png
+	size: 2048, 2048
+	filter: Linear, Linear
+	pma: true
+	scale: 0.6
+body_ly_b
+	bounds: 1017, 1855, 227, 191
+	offsets: 1, 0, 230, 191
+body_ly_z
+	bounds: 172, 1855, 229, 191
+	offsets: 0, 0, 230, 191
+head_ly_b
+	bounds: 1866, 1907, 166, 139
+head_ly_z
+	bounds: 399, 1907, 166, 139
+leg_l_ly_b
+	bounds: 1178, 1741, 103, 137
+	offsets: 1, 0, 104, 137
+leg_r_ly_z
+	bounds: 1178, 1741, 103, 137
+	offsets: 1, 0, 104, 137
+leg_l_ly_z
+	bounds: 756, 1758, 103, 137
+	offsets: 0, 0, 104, 137
+leg_r_ly_b
+	bounds: 352, 1742, 104, 137
+neck_ly_b
+	bounds: 1874, 1779, 172, 164
+	offsets: 0, 17, 172, 181
+tail_ly_b
+	bounds: 1614, 1817, 220, 137
+tail_ly_z
+	bounds: 1648, 1909, 220, 137
+weibo_ly_z
+	bounds: 1244, 1885, 172, 161
+wing_l_ly_b
+	bounds: 419, 1585, 403, 461
+wing_l_ly_z
+	bounds: 819, 1612, 429, 434
+wing_r_ly_b
+	bounds: 2, 1588, 429, 458
+wing_r_ly_z
+	bounds: 1245, 1585, 403, 461

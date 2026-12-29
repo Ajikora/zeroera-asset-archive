@@ -1,0 +1,58 @@
+{
+  "bast": {
+    "name": "Bast",
+    "spine": "4.2.43",
+    "json": "Bast.json",
+    "atlas": "Bast.atlas",
+    "textures": [
+      "Bast.png"
+    ],
+    "fallback": "Bast_Chibi.png",
+    "animations": [
+      "attack_down",
+      "attack_up",
+      "die-down-diagonal",
+      "die-up-diagonal",
+      "idle-down-diagonal",
+      "idle-up-diagonal",
+      "reday_down",
+      "reday_up",
+      "revive-down-diagonal",
+      "revive-up-diagonal",
+      "run-down-diagonal",
+      "run-up-diagonal",
+      "skill-down-diagonal-1",
+      "skill-down-diagonal-2",
+      "skill-down-diagonal-3",
+      "skill-up-diagonal-1",
+      "skill-up-diagonal-2",
+      "skill-up-diagonal-3",
+      "skill_01_down",
+      "skill_01_up",
+      "skill_02_down",
+      "skill_02_up",
+      "walk-down-diagonal",
+      "walk-up-diagonal"
+    ]
+  },
+  "falcon": {
+    "name": "Falcon",
+    "spine": "4.2.40",
+    "json": "Falcon.json",
+    "atlas": "Falcon.atlas",
+    "textures": [
+      "Falcon.png"
+    ],
+    "fallback": "Falcon_Chibi.png",
+    "animations": [
+      "fly-down-diagonal",
+      "fly-up-diagonal",
+      "idle-down-diagonal",
+      "idle-up-diagonal",
+      "revive-down-diagonal",
+      "revive-up-diagonal",
+      "skill-down-diagonal-1",
+      "skill-up-diagonal-1"
+    ]
+  }
+}

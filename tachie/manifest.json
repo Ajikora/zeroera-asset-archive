@@ -293,39 +293,14 @@
   "tyr": {
     "atlas": "Tyr.atlas",
     "category": "Illustration",
-    "expressions": {
-      "Closed (Default)": {
-        "hide": [
-          "tier_33",
-          "tier_34"
-        ],
-        "show": [
-          "tier_35"
-        ]
-      },
-      "Half-Open": {
-        "hide": [
-          "tier_33",
-          "tier_35"
-        ],
-        "show": [
-          "tier_34"
-        ]
-      },
-      "Open Smile": {
-        "hide": [
-          "tier_34",
-          "tier_35"
-        ],
-        "show": [
-          "tier_33"
-        ]
-      }
-    },
     "format": "skel",
     "hideSlots": [
       "tier_33",
-      "tier_34"
+      "tier_34",
+      "tier_69",
+      "tier_70",
+      "tier_120",
+      "tier_123"
     ],
     "name": "Tyr",
     "pma": true,

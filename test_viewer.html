@@ -283,12 +283,15 @@
           skinLabel.classList.remove('hidden');
         }
 
-        if (entry.hideSlots && entry.hideSlots.length) {
-          entry.hideSlots.forEach(function (name) {
-            var sl = p.skeleton.findSlot(name);
-            if (sl) sl.setAttachment(null);
-          });
+        function applyHideSlots(p) {
+          if (entry.hideSlots && entry.hideSlots.length) {
+            entry.hideSlots.forEach(function (name) {
+              var sl = p.skeleton.findSlot(name);
+              if (sl) sl.setAttachment(null);
+            });
+          }
         }
+        applyHideSlots(p);
 
         if (entry.expressions) {
           var exprNames = Object.keys(entry.expressions);
@@ -329,9 +332,19 @@
     loadRig(typeSelect.value, charSelect.value, true);
   });
 
+  function reapplyCurrentHideSlots() {
+    var entry = (manifests[typeSelect.value] || {})[charSelect.value];
+    if (!currentPlayer || !currentPlayer.skeleton || !entry || !entry.hideSlots) return;
+    entry.hideSlots.forEach(function (name) {
+      var sl = currentPlayer.skeleton.findSlot(name);
+      if (sl) sl.setAttachment(null);
+    });
+  }
+
   animSelect.addEventListener('change', function () {
     if (currentPlayer && animSelect.value) {
       currentPlayer.setAnimation(animSelect.value, true);
+      reapplyCurrentHideSlots();
     }
   });
 
@@ -339,6 +352,7 @@
     if (currentPlayer && currentPlayer.skeleton && skinSelect.value) {
       currentPlayer.skeleton.setSkinByName(skinSelect.value);
       currentPlayer.skeleton.setSlotsToSetupPose();
+      reapplyCurrentHideSlots();
     }
   });
 

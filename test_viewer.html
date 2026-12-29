@@ -136,6 +136,9 @@
     <label id="skinLabel" class="hidden">Skin
       <select id="skinSelect"></select>
     </label>
+    <label id="exprLabel" class="hidden">Expression
+      <select id="exprSelect"></select>
+    </label>
     <button id="pauseBtn" class="primary" type="button">Pause</button>
     <label>Speed
       <select id="speedSelect">
@@ -178,6 +181,8 @@
   var animSelect = document.getElementById('animSelect');
   var skinLabel = document.getElementById('skinLabel');
   var skinSelect = document.getElementById('skinSelect');
+  var exprLabel = document.getElementById('exprLabel');
+  var exprSelect = document.getElementById('exprSelect');
   var pauseBtn = document.getElementById('pauseBtn');
   var speedSelect = document.getElementById('speedSelect');
   var bgSelect = document.getElementById('bgSelect');
@@ -240,6 +245,8 @@
     animSelect.innerHTML = '';
     skinLabel.classList.add('hidden');
     skinSelect.innerHTML = '';
+    exprLabel.classList.add('hidden');
+    exprSelect.innerHTML = '';
     statusEl.textContent = 'Loading ' + entry.name + ' (Spine ' + (entry.spine || '4.2') + ')...';
 
     var base = './' + type + '/' + slug + '/';
@@ -274,6 +281,27 @@
             skinSelect.appendChild(opt);
           });
           skinLabel.classList.remove('hidden');
+        }
+
+        if (entry.hideSlots && entry.hideSlots.length) {
+          entry.hideSlots.forEach(function (name) {
+            var sl = p.skeleton.findSlot(name);
+            if (sl) sl.setAttachment(null);
+          });
+        }
+
+        if (entry.expressions) {
+          var exprNames = Object.keys(entry.expressions);
+          if (exprNames.length) {
+            exprSelect.innerHTML = '';
+            exprNames.forEach(function (label) {
+              var opt = document.createElement('option');
+              opt.value = label;
+              opt.textContent = label;
+              exprSelect.appendChild(opt);
+            });
+            exprLabel.classList.remove('hidden');
+          }
         }
 
         p.animationState.timeScale = parseFloat(speedSelect.value) || 1;
@@ -312,6 +340,21 @@
       currentPlayer.skeleton.setSkinByName(skinSelect.value);
       currentPlayer.skeleton.setSlotsToSetupPose();
     }
+  });
+
+  exprSelect.addEventListener('change', function () {
+    var entry = (manifests[typeSelect.value] || {})[charSelect.value];
+    if (!currentPlayer || !currentPlayer.skeleton || !entry || !entry.expressions) return;
+    var cfg = entry.expressions[exprSelect.value];
+    if (!cfg) return;
+    (cfg.show || []).forEach(function (name) {
+      var sl = currentPlayer.skeleton.findSlot(name);
+      if (sl) currentPlayer.skeleton.setAttachment(name, sl.data.attachmentName || name);
+    });
+    (cfg.hide || []).forEach(function (name) {
+      var sl = currentPlayer.skeleton.findSlot(name);
+      if (sl) sl.setAttachment(null);
+    });
   });
 
   pauseBtn.addEventListener('click', function () {

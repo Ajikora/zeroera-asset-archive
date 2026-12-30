@@ -1,0 +1,423 @@
+Tachie_ServalSub1.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Back Cape_2
+bounds:1575,1177,471,525
+offsets:0,4,471,529
+Back Hood
+bounds:1680,1711,134,96
+Background Leaf2
+bounds:1230,972,447,411
+rotate:180
+Background Leaf3
+bounds:1320,1734,65,48
+Background Leaf4
+bounds:535,829,366,259
+Background Leaf5
+bounds:1320,1511,534,535
+Background Leaf6
+bounds:1269,508,238,177
+rotate:180
+Background Leaf7
+bounds:834,733,271,254
+offsets:0,63,271,317
+Background1
+bounds:929,1086,485,534
+offsets:0,24,485,558
+rotate:90
+Backpack1
+bounds:1359,233,219,274
+rotate:270
+Backpack2
+bounds:1933,731,113,133
+Bird1
+bounds:1599,1395,45,39
+Bird2
+bounds:1320,1784,87,96
+Bird3
+bounds:962,629,90,102
+Choker
+bounds:1011,1459,56,51
+offsets:1,0,58,51
+Choker Accessory
+bounds:1695,2018,21,28
+Clothing
+bounds:146,530,186,262
+offsets:0,0,187,262
+rotate:90
+Collar Accessory
+bounds:1185,1326,140,64
+Collar Accessory Strap
+bounds:1681,1281,48,40
+Collar Lanyard
+bounds:1592,1642,39,67
+offsets:23,2,77,92
+Collar Pendant10
+bounds:712,468,61,104
+offsets:0,0,61,106
+Collar Pendant6
+bounds:617,645,39,81
+Face
+bounds:1444,1337,154,173
+Foreground Bird1
+bounds:1233,431,296,84
+Foreground Bird10
+bounds:1484,430,360,127
+offsets:0,0,360,139
+rotate:180
+Foreground Bird11
+bounds:1400,542,287,305
+rotate:90
+Foreground Bird12
+bounds:1067,1124,229,252
+offsets:5,7,234,276
+rotate:270
+Foreground Bird2
+bounds:1193,390,254,80
+Foreground Bird3
+bounds:950,323,154,151
+offsets:0,0,161,151
+rotate:90
+Foreground Bird4
+bounds:1934,2027,47,19
+Foreground Bird5
+bounds:1551,2021,48,25
+Foreground Bird6
+bounds:1766,1920,22,11
+Foreground Bird7
+bounds:1479,2034,22,12
+Foreground Bird8
+bounds:1417,1898,16,12
+Foreground Bird9
+bounds:1766,2038,9,8
+Foreground Leaf 10
+bounds:1850,2026,7,20
+Foreground Leaf 11
+bounds:475,431,245,154
+offsets:0,181,245,335
+Foreground Leaf 12
+bounds:2,737,99,71
+Foreground Leaf 13
+bounds:102,774,99,34
+Foreground Leaf 14
+bounds:617,673,214,283
+rotate:90
+Foreground Leaf 15
+bounds:1814,1663,232,281
+Foreground Leaf 1_2
+bounds:1664,671,222,191
+Foreground Leaf 2
+bounds:2,452,178,212
+offsets:0,0,178,213
+Foreground Leaf 3
+bounds:2025,1579,19,40
+Foreground Leaf 4
+bounds:1987,1290,32,65
+Foreground Leaf 5
+bounds:1632,1691,15,31
+Foreground Leaf 6
+bounds:598,1051,51,37
+Foreground Leaf 7
+bounds:1305,1266,16,29
+Foreground Leaf 8
+bounds:1503,2033,6,13
+Foreground Leaf 9
+bounds:2031,2016,12,30
+Front Hair Shadow1
+bounds:1326,1866,27,24
+Front Hair Shadow2
+bounds:929,1119,27,90
+Front Hair Shadow3
+bounds:1367,807,37,67
+Front Hair Shadow4
+bounds:1613,931,46,66
+Front Hair Shadow5
+bounds:991,847,49,57
+Front Hair Shadow_2
+bounds:123,323,210,129
+Front Hair1
+bounds:1943,1184,56,41
+Front Hair12
+bounds:1524,731,72,138
+rotate:90
+Front Hair13
+bounds:796,918,82,58
+Front Hair14
+bounds:1987,942,45,130
+Front Hair16
+bounds:655,281,62,144
+Front Hair17
+bounds:1957,1621,89,40
+Front Hair18
+bounds:1620,2033,25,13
+Front Hair19
+bounds:1888,785,37,77
+Front Hair2
+bounds:1383,1457,89,53
+Front Hair20
+bounds:1377,836,54,68
+Front Hair21
+bounds:1705,1667,39,58
+Front Hair22
+bounds:1257,694,109,50
+offsets:5,0,114,50
+Front Hair23
+bounds:1566,332,150,74
+offsets:1,0,151,74
+Front Hair25
+bounds:1603,977,59,148
+Front Hair26
+bounds:1888,731,66,79
+Front Hair27
+bounds:1995,1292,51,119
+Front Hair28
+bounds:1773,1884,32,52
+Front Hair3
+bounds:1547,1025,54,63
+Front Hair4
+bounds:1125,1556,51,27
+Front Hair5
+bounds:945,1362,25,76
+Front Hair6
+bounds:1108,782,44,55
+Gem Pendant
+bounds:1649,1709,33,58
+Gem_2
+bounds:181,425,104,175
+rotate:90
+Gem_3
+bounds:1564,1509,27,37
+offsets:4,0,36,37
+Hat
+bounds:645,367,270,165
+Hat Back Forehead_2
+bounds:1400,787,262,234
+offsets:0,9,262,243
+Hood Collar Strap
+bounds:1601,2034,17,12
+L Arm Strap Rear
+bounds:1422,1413,33,58
+L Arm Strap2
+bounds:1989,881,57,65
+L Back Hair_2
+bounds:1975,1063,71,189
+L Calf
+bounds:1713,1551,311,177
+L Ear Inner
+bounds:991,871,81,78
+L Ear Outer
+bounds:1260,1292,82,59
+L Eye White
+bounds:1524,2021,30,25
+offsets:0,0,31,25
+L Eyeball
+bounds:1799,1847,25,26
+L Eyelid
+bounds:1914,2036,13,10
+L Face Marking1
+bounds:1777,2042,9,4
+L Face Marking2
+bounds:1990,2014,8,11
+L Finger 1
+bounds:1154,1239,42,54
+offsets:0,0,44,54
+L Finger 2
+bounds:1463,1282,44,63
+offsets:0,0,46,63
+L Finger 3
+bounds:535,865,29,63
+offsets:4,0,33,70
+L Finger 4
+bounds:1769,1528,48,63
+offsets:0,0,55,63
+L Finger 5
+bounds:1222,995,87,38
+offsets:0,0,87,47
+L Foot
+bounds:1853,1940,106,147
+offsets:0,13,106,160
+rotate:90
+L Forearm
+bounds:440,354,112,77
+L Hand
+bounds:554,350,109,79
+offsets:0,0,137,117
+L Hand Fuzz
+bounds:1805,1863,56,80
+offsets:0,0,74,140
+L Hand Fuzz Shadow
+bounds:1196,1285,32,58
+offsets:0,0,32,60
+L Hood Collar 1
+bounds:951,1409,56,70
+L Lower Eyelash
+bounds:1556,2034,15,12
+L Thigh
+bounds:663,574,296,128
+L Upper Arm
+bounds:1615,385,73,233
+offsets:0,0,82,233
+rotate:90
+L Upper Eye Socket
+bounds:2017,1653,29,23
+L Upper Eyelid
+bounds:1586,2031,13,10
+L Upper Eyeshadow
+bounds:1859,1911,13,19
+Leaf
+bounds:1084,1163,42,58
+Leaf by Foot
+bounds:929,1395,29,58
+Light Spot 1
+bounds:952,479,131,201
+rotate:90
+Light2
+bounds:1664,864,311,321
+rotate:90
+Light3
+bounds:410,586,205,149
+Light4
+bounds:2,810,262,278
+Light_2
+bounds:266,845,267,243
+Mouth_2
+bounds:1718,2040,12,6
+Neck
+bounds:535,1003,69,85
+Nose Highlight 3
+bounds:1490,2012,9,15
+Nose Shadow
+bounds:1865,1930,16,17
+Pants
+bounds:766,435,184,142
+offsets:0,5,191,147
+R Back Hair
+bounds:1495,1938,43,108
+R Ear Accessory1
+bounds:1718,2025,27,21
+R Ear Accessory2
+bounds:2007,1820,32,43
+R Ear Accessory3
+bounds:1519,1927,30,26
+R Ear Inner
+bounds:1174,1117,100,117
+rotate:90
+R Ear Outer
+bounds:1595,627,102,103
+R Eye Highlight 1
+bounds:2018,1719,28,33
+R Eye White
+bounds:1470,1913,40,35
+R Eyebrow
+bounds:1404,1754,38,22
+R Eyelid
+bounds:1983,2025,7,21
+R Face Marking1
+bounds:1856,1946,17,21
+R Finger 1
+bounds:1661,1327,40,79
+R Finger2
+bounds:1191,1055,37,64
+R Finger3
+bounds:1274,1542,34,41
+offsets:12,0,46,41
+R Finger4
+bounds:917,1049,44,81
+R Finger5
+bounds:1759,1723,53,35
+R Foot
+bounds:342,363,132,175
+offsets:0,12,143,187
+rotate:180
+R Forearm
+bounds:2,330,137,124
+rotate:90
+R Hand
+bounds:1707,565,86,104
+offsets:2,0,88,104
+R Hand Fuzz
+bounds:1142,328,85,87
+offsets:0,47,85,134
+R Hood Collar
+bounds:1911,524,135,120
+R Leg Strap
+bounds:1789,517,211,257
+rotate:270
+R Lower Eye Line
+bounds:1437,1901,32,18
+R Pants Strap 1
+bounds:1389,1759,44,49
+R Pants Strap 2
+bounds:1647,2016,46,30
+R Thigh
+bounds:1054,601,243,181
+R Upper Arm
+bounds:929,1469,195,114
+rotate:180
+R Upper Eye Socket
+bounds:1370,1883,46,31
+R Upper Eyelid
+bounds:1359,1746,29,20
+R Upper Eyeshadow
+bounds:929,1562,46,21
+Shoulder
+bounds:1320,1890,185,156
+Tail Front
+bounds:993,393,242,206
+offsets:0,4,242,210
+rotate:180
+Tail Rear
+bounds:15,580,584,283
+offsets:2,0,586,283
+Tree
+bounds:929,1585,389,461
+Waist
+bounds:1845,396,162,119
+Waist Clothing Rear
+bounds:266,800,160,43
+Waist Knife
+bounds:1548,1411,126,99
+Waist Lanyard1
+bounds:2020,832,26,63
+Waist Lanyard10
+bounds:929,1338,26,55
+offsets:3,0,29,62
+Waist Lanyard2
+bounds:1916,802,22,59
+Waist Lanyard3
+bounds:1161,770,27,60
+Waist Lanyard4
+bounds:1292,1148,23,62
+Waist Lanyard5
+bounds:1987,1101,22,58
+Waist Lanyard6
+bounds:590,757,25,60
+Waist Lanyard7
+bounds:990,935,18,53
+Waist Lanyard8
+bounds:899,1037,19,51
+Waist Lanyard9
+bounds:2023,1416,23,57
+offsets:0,0,23,58
+Waist Pendant 1
+bounds:1679,1179,79,111
+Waist Pendant 2
+bounds:1988,1860,54,78
+Waist Pendant Ear 1
+bounds:1747,2032,17,14
+Waist Pendant Ear 2
+bounds:1659,2002,12,17
+offsets:1,0,14,17
+Waist Pendant Strap
+bounds:1991,1926,49,120
+beijing
+bounds:2,1090,925,956
+leaf-11
+bounds:887,740,562,365
+rotate:180
+yanpi_L
+bounds:1348,1477,37,33
+yanpi_R
+bounds:1981,1263,48,41

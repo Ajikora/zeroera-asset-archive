@@ -1,0 +1,451 @@
+Tachie_OdaySub1.png
+size:2048,2048
+filter:Linear,Linear
+pma:true
+scale:0.5
+Ahoge 1
+bounds:1928,428,62,20
+Ahoge 2
+bounds:1390,190,31,56
+rotate:90
+Background Clock
+bounds:2,884,505,555
+Base Color
+bounds:1210,799,253,139
+offsets:0,19,253,214
+Body
+bounds:1695,764,159,163
+offsets:5,0,164,163
+Book1
+bounds:676,1380,471,230
+Book2
+bounds:1202,1796,572,250
+offsets:0,0,572,267
+Castle
+bounds:2,459,488,423
+Clock 1
+bounds:1027,717,192,70
+Clock 2
+bounds:468,184,76,273
+Collar Cape Rear
+bounds:1722,298,70,40
+Collar Clock 12
+bounds:1638,244,39,34
+rotate:90
+Collar Clock 1_2
+bounds:1638,209,33,34
+rotate:90
+Collar Fuzz
+bounds:1186,454,193,92
+Collar Fuzz Rear
+bounds:1428,691,192,89
+Collar Rear
+bounds:1221,714,205,83
+Collar Strap 1
+bounds:1465,782,228,145
+Collar Strap 1_2
+bounds:726,58,16,25
+rotate:90
+Collar Strap 2
+bounds:2023,1152,23,32
+Collar Strap2
+bounds:639,898,22,38
+Collar Strap3
+bounds:1787,547,132,107
+rotate:90
+Face
+bounds:766,58,100,114
+Flash 2
+bounds:1776,1740,255,306
+Flash 3
+bounds:1760,1570,168,268
+rotate:90
+Flash_2
+bounds:676,1612,524,434
+Fragment 1
+bounds:509,936,503,97
+rotate:90
+Fragment 2
+bounds:1518,255,45,59
+offsets:2,0,47,59
+Fragment 3
+bounds:1937,839,109,33
+offsets:7,0,116,33
+Fragment 4
+bounds:1882,1056,94,94
+offsets:0,0,94,97
+Fragment 5
+bounds:1572,1399,190,186
+rotate:90
+Front Hair 10
+bounds:697,2,54,112
+rotate:90
+Front Hair 11
+bounds:1966,934,73,55
+Front Hair 12
+bounds:1866,695,93,67
+Front Hair 7
+bounds:1305,200,44,114
+Front Hair 8
+bounds:883,256,60,141
+rotate:90
+Front Hair 9
+bounds:1978,1059,68,91
+Front Hair Shadow 1
+bounds:611,200,27,63
+offsets:2,9,29,72
+rotate:90
+Front Hair Shadow 2
+bounds:1468,253,48,61
+Front Hair Shadow 3
+bounds:1722,340,78,39
+Front Hair Shadow 4
+bounds:1987,1249,34,58
+rotate:90
+Front Hair1
+bounds:1351,234,37,80
+Front Hair2
+bounds:1882,991,63,94
+offsets:1,0,64,94
+rotate:90
+Front Hair3
+bounds:608,938,47,70
+Front Hair4
+bounds:1896,567,48,126
+Front Hair5
+bounds:1831,934,55,133
+rotate:90
+Front Hair6
+bounds:1896,430,30,135
+Grass 1
+bounds:1024,331,177,132
+rotate:90
+Grass 2
+bounds:468,2,180,155
+rotate:90
+Hat 1
+bounds:960,1011,367,268
+rotate:90
+Hat 2
+bounds:663,718,231,290
+Hat Chain
+bounds:1390,223,81,26
+Hat Clock
+bounds:1880,1239,92,105
+rotate:90
+Hat Lace
+bounds:1149,1404,421,185
+offsets:0,9,421,194
+Hat Rear
+bounds:1202,1591,556,203
+offsets:0,16,556,219
+Hat Strap 1
+bounds:1584,310,62,78
+rotate:90
+Hat Strap 10
+bounds:1674,224,36,33
+Hat Strap 11
+bounds:546,184,63,43
+Hat Strap 12
+bounds:1390,251,76,64
+Hat Strap 9
+bounds:837,175,67,30
+rotate:90
+Hat Strap2
+bounds:853,278,189,28
+rotate:90
+Hat Strap3
+bounds:1577,534,155,79
+rotate:90
+Hat Strap4
+bounds:1473,221,47,30
+offsets:0,0,54,30
+Hat Strap5
+bounds:601,884,36,50
+Hat Strap6
+bounds:1768,929,69,61
+rotate:90
+Hat Strap7
+bounds:1186,548,196,164
+offsets:0,0,196,166
+Hat Strap8
+bounds:1916,1333,75,110
+rotate:90
+Hem
+bounds:1937,874,58,109
+rotate:90
+L Back Cape
+bounds:608,1010,350,368
+L Back Cape Tassel
+bounds:1322,369,83,57
+rotate:90
+L Back Hair 1
+bounds:1810,391,84,154
+L Back Hair 2
+bounds:2011,557,51,35
+rotate:90
+L Calf
+bounds:1384,541,148,191
+rotate:90
+L Collar
+bounds:509,884,90,50
+L Collar Cape
+bounds:1389,317,102,55
+L Collar Cape 2
+bounds:1565,274,69,34
+offsets:0,0,69,35
+L Cuff Fuzz
+bounds:1664,297,75,56
+rotate:90
+L Ear
+bounds:1987,1285,59,46
+L Eye Highlight 2
+bounds:2,2,11,8
+L Eye White
+bounds:1636,285,26,23
+L Eyeball
+bounds:2024,1547,21,22
+rotate:90
+L Eyebrow
+bounds:1158,454,20,21
+rotate:90
+L Eyelid
+bounds:1465,929,12,9
+L Horn 1
+bounds:625,2,70,72
+L Pants
+bounds:318,5,148,130
+L Pants Rear
+bounds:1878,1152,85,112
+offsets:0,0,88,112
+rotate:90
+L Shoe Collar 1
+bounds:2011,610,35,55
+L Shoe Collar 2
+bounds:1856,764,100,70
+offsets:10,0,110,70
+L Shoe Rear
+bounds:1384,691,21,42
+rotate:90
+L Shoe Strap 1
+bounds:625,174,44,24
+L Shoe Strap 2
+bounds:676,244,223,175
+offsets:23,0,246,175
+rotate:90
+L Sleeve
+bounds:1572,374,136,158
+L Thigh
+bounds:872,499,217,144
+rotate:90
+L Upper Eye Socket
+bounds:853,249,27,28
+rotate:90
+Mouth
+bounds:1794,304,29,24
+Nose Highlight
+bounds:1553,1130,12,13
+Pants Back Clothing
+bounds:883,318,179,139
+rotate:90
+R Back Cape
+bounds:2,137,320,464
+offsets:38,65,707,597
+rotate:90
+R Back Cape1
+bounds:1230,1113,321,289
+R Back Hair
+bounds:1856,836,79,96
+R Back Hair 1
+bounds:676,174,159,68
+R Calf
+bounds:1710,381,162,98
+rotate:90
+R Collar
+bounds:1690,681,174,81
+offsets:11,0,185,81
+R Collar Cape
+bounds:625,76,139,96
+R Collar Cape 2
+bounds:1946,562,103,63
+rotate:90
+R Collar Strap 1
+bounds:546,229,236,128
+rotate:90
+R Collar Strap1
+bounds:1760,1350,154,58
+R Collar Strap2
+bounds:1810,365,35,24
+R Collar Strap2_2
+bounds:2,12,314,123
+offsets:0,0,731,179
+R Collar Strap3
+bounds:1768,1000,144,73
+offsets:0,0,148,73
+rotate:90
+R Collar Strap4
+bounds:1149,1383,79,19
+offsets:0,7,79,26
+R Cuff
+bounds:1622,691,89,66
+rotate:90
+R Cuff Fuzz
+bounds:1752,1239,126,109
+R Cuff Fuzz Rear
+bounds:1896,386,42,29
+offsets:1,0,43,29
+rotate:90
+R Cuff Rear
+bounds:1493,316,89,56
+R Ear
+bounds:1322,316,65,51
+R Eye Highlight2
+bounds:872,486,11,9
+rotate:90
+R Eye White
+bounds:1158,476,32,26
+rotate:90
+R Eyebrow
+bounds:1210,978,31,18
+rotate:90
+R Eyelid
+bounds:1760,1787,7,14
+rotate:90
+R Face Highlight
+bounds:1522,230,23,41
+rotate:90
+R Finger 1
+bounds:1992,1186,61,52
+rotate:90
+R Finger 2
+bounds:811,2,54,46
+rotate:90
+R Finger 3
+bounds:1992,416,27,49
+offsets:0,0,28,49
+rotate:90
+R Hand_2
+bounds:1978,993,56,64
+R Horn 1
+bounds:1958,764,73,71
+rotate:90
+R Pants
+bounds:1381,374,189,165
+R Pants Leg Rear
+bounds:1026,210,119,129
+rotate:90
+R Pupil
+bounds:2024,1520,21,25
+R Shoe
+bounds:1230,940,335,171
+R Shoe Collar 1
+bounds:1565,243,71,29
+R Shoe Collar 2
+bounds:1752,1146,124,91
+R Shoe Rear
+bounds:1993,445,110,47
+rotate:90
+R Shoe Strap 5
+bounds:1473,180,39,43
+rotate:90
+R Sleeve
+bounds:1157,201,113,146
+rotate:90
+R Thigh
+bounds:663,469,207,247
+R Upper Eye Socket
+bounds:1448,185,36,23
+rotate:90
+R Waist Clock Strap 2
+bounds:1843,991,37,153
+R Waist Clock Strap 3
+bounds:896,731,129,277
+offsets:0,12,149,289
+Scarf Pendant10
+bounds:1674,188,34,36
+rotate:90
+Scarf Pendant11
+bounds:2010,381,33,33
+Scarf Pendant12
+bounds:1802,330,33,33
+Scarf Pendant13
+bounds:1992,1152,29,32
+Scarf Pendant14
+bounds:1605,212,29,31
+rotate:90
+Scarf Pendant2
+bounds:2036,1046,11,10
+rotate:90
+Scarf Pendant3
+bounds:1973,416,11,10
+Scarf Pendant4
+bounds:2036,1021,10,10
+Scarf Pendant5
+bounds:2036,1033,10,11
+Scarf Pendant6
+bounds:1658,534,9,9
+Scarf Pendant7
+bounds:1831,991,7,7
+Scarf Pendant8
+bounds:896,722,7,7
+Scarf Pendant9
+bounds:1973,380,34,35
+rotate:90
+Scarf Pendant_2
+bounds:1674,259,36,36
+Sheep1
+bounds:1928,450,110,63
+rotate:90
+Sheep10
+bounds:1149,1591,19,41
+rotate:90
+Sheep11
+bounds:697,58,16,27
+offsets:0,0,17,27
+rotate:90
+Sheep2
+bounds:608,1380,59,55
+rotate:90
+Sheep3
+bounds:1567,929,214,199
+rotate:90
+Sheep4
+bounds:1351,207,25,37
+rotate:90
+Sheep5
+bounds:2024,1490,18,28
+Sheep7
+bounds:1961,667,95,67
+rotate:90
+Sheep8
+bounds:1027,789,220,181
+rotate:90
+Sheep9
+bounds:1210,947,18,29
+Sheepv6
+bounds:1565,216,25,38
+rotate:90
+Staff2
+bounds:2,1441,672,605
+Streamline 1
+bounds:1553,1145,252,197
+rotate:90
+Streamline 2
+bounds:1158,316,162,136
+Streamline3
+bounds:492,467,169,415
+offsets:0,0,179,415
+Tree
+bounds:1760,1410,158,262
+rotate:90
+Waist Watch
+bounds:1658,545,127,134
+Waist Watch Strap
+bounds:1018,510,166,205
+offsets:0,11,171,216
+yanpi_L
+bounds:1847,360,29,34
+offsets:0,1,29,35
+rotate:90
+yanpi_R
+bounds:1927,384,44,42

@@ -1,0 +1,57 @@
+{
+  "favorcg-axe-01": {
+    "files": [
+      "FavorCG_AXE_01.atlas",
+      "FavorCG_AXE_01.png"
+    ]
+  },
+  "favorcg-fang-01": {
+    "files": [
+      "FavorCG_Fang_01.atlas",
+      "FavorCG_Fang_01.png",
+      "FavorCG_Fang_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-mikololo-01": {
+    "files": [
+      "FavorCG_Mikololo_01.atlas",
+      "FavorCG_Mikololo_01.png",
+      "FavorCG_Mikololo_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-ricochet-01": {
+    "files": [
+      "FavorCG_Ricochet_01.atlas",
+      "FavorCG_Ricochet_01.png",
+      "FavorCG_Ricochet_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-sacador-01": {
+    "files": [
+      "FavorCG_Sacador_01.atlas",
+      "FavorCG_Sacador_01.png",
+      "FavorCG_Sacador_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-scorpion-01": {
+    "files": [
+      "FavorCG_Scorpion_01.atlas",
+      "FavorCG_Scorpion_01.png",
+      "FavorCG_Scorpion_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-severin-01": {
+    "files": [
+      "FavorCG_Severin_01.atlas",
+      "FavorCG_Severin_01.png",
+      "FavorCG_Severin_01_SkeletonData.json"
+    ]
+  },
+  "favorcg-zero-01": {
+    "files": [
+      "FavorCG_Zero_01.atlas",
+      "FavorCG_Zero_01.png",
+      "FavorCG_Zero_01_SkeletonData.json"
+    ]
+  }
+}

@@ -1,0 +1,864 @@
+Tachie_SacadorSub1.png
+size:4096,4096
+filter:Linear,Linear
+pma:true
+scale:0.4
+01
+bounds:894,555,18,13
+offsets:1,1,19,15
+02
+bounds:1059,762,17,15
+offsets:1,1,18,17
+03
+bounds:881,368,33,17
+offsets:1,1,35,19
+rotate:90
+04
+bounds:2923,3396,16,13
+offsets:1,0,18,14
+05
+bounds:862,310,15,25
+offsets:1,1,16,26
+06
+bounds:4080,3823,15,14
+offsets:1,1,16,16
+rotate:90
+07
+bounds:288,197,20,17
+offsets:1,1,22,18
+rotate:90
+08
+bounds:3476,3542,17,16
+offsets:1,1,19,18
+09
+bounds:598,2,26,32
+offsets:1,1,28,34
+10
+bounds:3071,3406,20,25
+offsets:0,1,21,26
+rotate:90
+10001
+bounds:3365,3622,70,80
+offsets:1,1,72,82
+rotate:90
+10002
+bounds:900,426,21,19
+offsets:1,0,22,19
+rotate:90
+10003
+bounds:509,78,9,10
+offsets:3,1,12,12
+rotate:90
+111
+bounds:1055,826,22,28
+offsets:1,1,24,30
+112
+bounds:1004,976,36,60
+offsets:1,3,38,65
+113
+bounds:3503,3558,17,19
+offsets:0,1,18,21
+rotate:90
+115
+bounds:749,771,10,12
+offsets:1,7,11,19
+rotate:90
+116
+bounds:2810,3304,11,11
+offsets:0,1,12,12
+117
+bounds:3090,3606,9,9
+offsets:1,1,12,12
+118
+bounds:116,2,10,9
+offsets:1,1,12,11
+119
+bounds:2977,3396,12,13
+offsets:1,1,14,14
+12
+bounds:3322,3418,29,37
+offsets:1,3,31,41
+120
+bounds:98,2,16,9
+offsets:1,1,18,10
+121
+bounds:454,1719,36,43
+offsets:0,1,37,44
+rotate:90
+122
+bounds:777,238,27,34
+offsets:1,1,29,36
+rotate:90
+123
+bounds:3350,3468,37,36
+offsets:1,1,40,39
+13
+bounds:2941,3396,16,13
+offsets:1,1,18,15
+1333
+bounds:3389,3429,29,37
+offsets:1,1,31,39
+14
+bounds:3455,3560,15,23
+offsets:1,1,16,25
+rotate:90
+15
+bounds:3480,3560,15,21
+offsets:0,0,16,22
+rotate:90
+16
+bounds:2883,3397,12,18
+offsets:1,1,14,20
+rotate:90
+201
+bounds:3182,3412,20,17
+offsets:1,1,22,19
+rotate:90
+202
+bounds:1166,1422,41,34
+offsets:1,0,43,34
+rotate:90
+203
+bounds:1035,708,23,23
+offsets:1,1,25,25
+204
+bounds:188,2,9,9
+offsets:1,1,10,11
+205
+bounds:4080,3808,14,13
+offsets:1,1,16,15
+206
+bounds:607,207,15,15
+offsets:1,0,16,16
+207
+bounds:128,2,10,9
+offsets:1,1,11,11
+256
+bounds:200,181,30,12
+offsets:1,0,31,12
+257
+bounds:725,1131,14,11
+offsets:1,0,16,12
+rotate:90
+258
+bounds:3153,3411,27,21
+offsets:1,1,29,23
+259
+bounds:4080,3840,14,28
+offsets:1,1,16,30
+3
+bounds:1059,741,12,19
+offsets:1,1,14,20
+301
+bounds:900,449,19,24
+offsets:1,1,21,26
+302
+bounds:1154,1511,25,61
+offsets:1,0,27,62
+303
+bounds:2810,3291,11,11
+offsets:1,0,13,12
+304
+bounds:2222,3542,7,8
+offsets:1,1,9,10
+305
+bounds:607,158,15,10
+offsets:1,1,17,12
+rotate:90
+306
+bounds:3389,3468,36,37
+offsets:2,2,39,40
+rotate:90
+307
+bounds:199,2,9,9
+offsets:1,1,11,11
+308
+bounds:793,306,25,35
+offsets:1,2,27,38
+309
+bounds:839,555,53,83
+offsets:1,0,54,89
+41
+bounds:1035,733,42,22
+offsets:1,0,45,24
+rotate:90
+42
+bounds:1042,984,49,65
+offsets:1,1,50,67
+43
+bounds:3307,3406,13,18
+offsets:0,1,14,20
+44
+bounds:751,565,73,86
+rotate:90
+4401
+bounds:2825,3387,10,10
+offsets:1,1,12,12
+45
+bounds:2991,3405,21,39
+offsets:1,2,23,42
+rotate:90
+46
+bounds:1045,1953,7,10
+offsets:1,1,9,12
+47
+bounds:3580,3634,8,8
+offsets:1,1,10,10
+48
+bounds:1057,793,20,31
+offsets:1,2,22,34
+49
+bounds:477,56,30,31
+offsets:1,1,32,33
+501
+bounds:2810,3278,11,11
+offsets:1,1,13,13
+502
+bounds:290,1018,18,20
+offsets:1,1,20,22
+503
+bounds:1166,1380,33,40
+offsets:1,1,35,42
+504
+bounds:1052,883,25,30
+offsets:1,1,27,32
+505
+bounds:607,192,15,13
+offsets:0,1,16,14
+506
+bounds:3661,3645,30,44
+offsets:1,1,32,46
+rotate:90
+507
+bounds:923,764,60,110
+offsets:1,1,62,112
+rotate:90
+508
+bounds:708,562,41,69
+offsets:0,0,41,70
+509
+bounds:4080,3793,14,13
+offsets:1,0,16,13
+601
+bounds:607,143,13,13
+offsets:1,1,14,15
+602
+bounds:3455,3542,16,19
+offsets:3,3,20,22
+rotate:90
+603
+bounds:3575,3624,8,8
+offsets:1,1,10,10
+604
+bounds:4080,3717,8,14
+offsets:1,1,10,16
+rotate:90
+605
+bounds:2702,3388,7,8
+offsets:1,1,9,9
+rotate:90
+606
+bounds:3283,3401,22,23
+offsets:1,1,24,25
+607
+bounds:140,2,10,9
+offsets:1,0,12,10
+701
+bounds:4076,3870,15,18
+offsets:1,2,17,21
+rotate:90
+702
+bounds:3445,3530,8,11
+offsets:1,1,10,12
+703
+bounds:3201,3404,20,27
+offsets:1,1,22,29
+rotate:90
+704
+bounds:1849,3536,25,14
+offsets:0,1,26,15
+705
+bounds:2959,3396,16,13
+offsets:1,1,18,15
+706
+bounds:4080,3779,12,14
+offsets:3,1,16,18
+rotate:90
+707
+bounds:1015,1160,59,63
+offsets:1,1,60,65
+rotate:90
+801
+bounds:501,699,10,12
+offsets:1,1,12,14
+rotate:90
+802
+bounds:1080,1160,15,12
+offsets:0,1,15,14
+803
+bounds:152,2,10,9
+offsets:1,1,12,11
+804
+bounds:3398,3415,12,12
+offsets:3,10,16,23
+805
+bounds:164,2,10,9
+offsets:1,1,12,11
+901
+bounds:2811,3387,10,12
+offsets:1,1,12,14
+rotate:90
+902
+bounds:4080,3766,11,14
+offsets:1,1,13,16
+rotate:90
+903
+bounds:607,175,12,15
+offsets:1,1,14,16
+904
+bounds:2824,3375,10,10
+offsets:1,1,12,12
+905
+bounds:1052,856,30,25
+offsets:1,1,32,27
+Accessory Shadow
+bounds:894,570,24,68
+Accessory1
+bounds:764,343,54,35
+Accessory10
+bounds:3207,3781,19,9
+Accessory11
+bounds:3212,3500,54,127
+rotate:90
+Accessory12
+bounds:3201,3500,9,24
+Accessory13
+bounds:698,761,20,8
+rotate:90
+Accessory14
+bounds:3445,3543,8,20
+Accessory15
+bounds:3428,3471,21,33
+Accessory16
+bounds:900,368,13,11
+Accessory17
+bounds:2810,3373,12,12
+Accessory18
+bounds:769,267,19,48
+Accessory19
+bounds:1162,1465,44,22
+rotate:90
+Accessory2
+bounds:1175,1311,30,25
+Accessory20
+bounds:790,267,25,37
+Accessory21
+bounds:4076,3887,34,17
+rotate:90
+Accessory22
+bounds:837,475,74,78
+Accessory3
+bounds:3322,3406,10,18
+rotate:90
+Accessory4
+bounds:2810,3359,12,12
+offsets:0,0,12,13
+Accessory5
+bounds:3230,3403,21,25
+rotate:90
+Accessory6
+bounds:1035,777,47,20
+rotate:90
+Accessory7
+bounds:72,2,9,24
+rotate:90
+Accessory8
+bounds:1084,1364,14,6
+offsets:0,0,14,9
+Accessory9
+bounds:3530,3634,48,58
+Air1
+bounds:178,180,20,13
+offsets:1,0,22,14
+Back Collar
+bounds:515,313,207,87
+Back Hem
+bounds:820,368,59,33
+Back Ribbon1
+bounds:501,758,195,217
+Back Ribbon2
+bounds:290,405,292,224
+offsets:0,0,294,227
+rotate:90
+Bead1
+bounds:2810,3345,12,12
+Bead2
+bounds:2810,3331,12,12
+Bead3
+bounds:607,128,13,13
+Bead4
+bounds:4080,3707,14,8
+Belt 1
+bounds:380,44,47,173
+Belt 2
+bounds:1622,3392,253,142
+Belt3
+bounds:786,1468,210,103
+Body1
+bounds:509,56,35,20
+offsets:13,0,48,36
+Body2
+bounds:999,709,53,34
+offsets:33,37,86,71
+rotate:90
+Body3
+bounds:749,701,128,68
+Body4
+bounds:769,2302,376,486
+Body5
+bounds:2445,3391,136,108
+rotate:90
+Book 1
+bounds:3205,3631,158,61
+offsets:2,2,160,63
+Book 2
+bounds:1877,3393,232,157
+offsets:1,1,236,159
+Book 3
+bounds:310,1336,187,362
+offsets:3,1,224,398
+Book Page 1
+bounds:2555,3397,177,139
+Book Page 2
+bounds:505,977,231,151
+Book Page3
+bounds:307,2,70,40
+Book Page4
+bounds:429,2,115,52
+Book Page5
+bounds:516,402,158,206
+rotate:90
+Book1
+bounds:3902,3850,244,172
+offsets:1,0,245,175
+rotate:90
+Book2
+bounds:805,1313,153,203
+offsets:0,0,155,203
+rotate:90
+Braid1
+bounds:2828,3537,70,172
+Braid2
+bounds:1090,3536,757,558
+Braid3
+bounds:178,195,108,120
+Braid4
+bounds:2,2294,765,494
+offsets:9,0,774,494
+Buckle
+bounds:523,78,42,92
+rotate:90
+Buildings
+bounds:2,2790,1083,651
+offsets:0,0,1107,744
+Collar Accessory 1
+bounds:523,122,100,82
+rotate:90
+Collar Accessory 2
+bounds:724,317,24,67
+rotate:90
+Cover
+bounds:834,977,181,88
+rotate:90
+Distant Views
+bounds:2,3443,1086,651
+offsets:29,5,1139,656
+Earring1
+bounds:3322,3457,26,41
+Earring2
+bounds:1020,826,28,33
+rotate:90
+Earring3
+bounds:454,1700,17,40
+rotate:90
+Earring4
+bounds:2702,3241,7,44
+rotate:90
+Earring5
+bounds:882,336,24,30
+Earring6
+bounds:2519,3703,6,32
+rotate:90
+Earring7
+bounds:1051,915,16,30
+rotate:90
+Earring8
+bounds:3124,3410,22,27
+offsets:2,0,24,27
+rotate:90
+Face
+bounds:516,562,190,194
+Feather 16
+bounds:765,771,37,156
+rotate:90
+Feather 17
+bounds:879,706,41,63
+Feather1
+bounds:3566,3698,88,44
+Feather10
+bounds:1010,1364,72,99
+Feather11
+bounds:763,479,84,72
+rotate:90
+Feather12
+bounds:429,56,46,161
+Feather13
+bounds:3212,3556,73,126
+rotate:90
+Feather14
+bounds:477,89,44,129
+Feather15
+bounds:453,220,55,92
+offsets:0,2,55,94
+Feather18
+bounds:3341,3506,57,102
+offsets:1,0,58,102
+rotate:90
+Feather19
+bounds:3527,3578,46,54
+Feather2
+bounds:2883,3411,106,119
+Feather3
+bounds:708,633,39,148
+Feather4
+bounds:3724,3739,168,136
+Feather5
+bounds:922,714,48,75
+rotate:90
+Feather6
+bounds:2702,3250,106,136
+Feather7
+bounds:2593,3238,157,107
+rotate:90
+Feather8
+bounds:698,783,65,192
+Feather9
+bounds:1032,1465,44,128
+rotate:90
+Finger Accessory
+bounds:3257,3401,23,24
+rotate:90
+Finger1
+bounds:3634,3643,53,25
+rotate:90
+Finger2
+bounds:3724,3710,93,27
+offsets:1,1,94,28
+Finger3
+bounds:724,451,109,37
+rotate:90
+Finger4
+bounds:998,1468,103,32
+rotate:90
+Finger5
+bounds:725,232,50,32
+Garment1
+bounds:783,1934,260,366
+Garment2
+bounds:310,1013,193,321
+offsets:0,0,217,321
+Hair1
+bounds:2734,3388,75,148
+Hair10
+bounds:1004,1038,120,29
+rotate:90
+Hair11
+bounds:3455,3577,56,70
+rotate:90
+Hair12
+bounds:2,13,228,165
+Hair13
+bounds:786,1573,239,194
+offsets:0,0,242,194
+Hair14
+bounds:3101,3526,109,89
+Hair15
+bounds:290,314,223,89
+Hair16
+bounds:924,976,78,182
+Hair17
+bounds:307,44,71,173
+Hair18
+bounds:1032,1511,61,120
+rotate:90
+Hair19
+bounds:379,2,40,39
+rotate:90
+Hair2
+bounds:1010,1313,91,49
+Hair20
+bounds:765,810,104,165
+Hair21
+bounds:3201,3426,72,119
+rotate:90
+Hair22
+bounds:1035,1051,49,107
+Hair23
+bounds:3229,3781,94,251
+rotate:90
+Hair24
+bounds:3095,3434,90,104
+rotate:90
+Hair25
+bounds:2900,3606,105,188
+rotate:90
+Hair3
+bounds:288,219,93,163
+rotate:90
+Hair4
+bounds:2811,3399,136,70
+rotate:90
+Hair444
+bounds:2111,3333,109,217
+Hair5
+bounds:923,826,95,148
+Hair6
+bounds:2900,3532,72,199
+rotate:90
+Hair7
+bounds:3472,3694,48,92
+rotate:90
+Hair8
+bounds:3440,3696,83,30
+rotate:90
+Hair9
+bounds:3482,3744,240,131
+Hem
+bounds:618,232,105,79
+offsets:0,0,106,79
+Hem1
+bounds:1849,3702,668,392
+Hem2
+bounds:725,1147,195,78
+rotate:90
+Hem3
+bounds:2425,3239,166,150
+Hem4
+bounds:2,1040,658,306
+offsets:0,0,671,306
+rotate:90
+Hem5
+bounds:3229,3877,671,217
+Hem6
+bounds:2,180,482,174
+rotate:90
+Hem7
+bounds:454,1757,535,327
+rotate:90
+L Arm Ring 1
+bounds:3447,3635,81,57
+L Arm Ring2
+bounds:1103,1318,70,52
+offsets:0,0,73,52
+L Arm Ring3
+bounds:3819,3705,66,32
+L Back Clothing1
+bounds:1090,3445,89,265
+rotate:90
+L Back Clothing2
+bounds:499,1344,122,304
+rotate:90
+L Eye White
+bounds:1020,856,57,30
+rotate:90
+L Eyeball
+bounds:3353,3429,34,37
+L Eyebrow
+bounds:2,2,68,9
+L Eyelid
+bounds:900,403,21,21
+L Forearm
+bounds:1054,1754,122,209
+offsets:0,0,204,209
+L Hand
+bounds:820,403,78,70
+L Hand Ring
+bounds:3580,3644,52,52
+L Lower Eyelash
+bounds:3661,3677,52,24
+L Lower Eyeshadow
+bounds:501,711,45,12
+rotate:90
+L Thigh
+bounds:783,1769,269,163
+offsets:0,0,302,163
+L Upper Arm
+bounds:1045,1965,121,335
+L Upper Eye Socket
+bounds:4076,4024,70,18
+offsets:4,0,74,18
+rotate:90
+L Upper Eyelash 1
+bounds:1027,1754,21,13
+L Upper Eyelash2
+bounds:879,312,22,26
+rotate:90
+L Upper Eyelash3
+bounds:3353,3416,11,13
+rotate:90
+L Upper Eyelash4
+bounds:176,2,10,9
+L Upper Eyelash5
+bounds:1057,779,20,12
+L Upper Eyelash6
+bounds:3368,3415,13,12
+L Upper Eyelid
+bounds:546,2,48,7
+L Wing 01
+bounds:232,11,182,73
+rotate:90
+L Wing 02
+bounds:3894,3711,184,137
+Mouth
+bounds:1080,1192,27,10
+rotate:90
+Neck
+bounds:3090,3617,113,94
+Palm
+bounds:1015,1221,90,75
+offsets:3,0,93,78
+rotate:90
+R Arm
+bounds:738,977,168,94
+rotate:90
+R Calf
+bounds:290,699,312,209
+rotate:90
+R Eye White
+bounds:598,36,40,30
+rotate:90
+R Eyeball
+bounds:3098,3406,24,26
+R Eyebrow
+bounds:4076,3923,40,16
+rotate:90
+R Eyelid
+bounds:900,381,19,20
+R Lower Eyelash
+bounds:3032,3406,37,20
+R Lower Eyeshadow
+bounds:805,1147,25,11
+R Thigh
+bounds:1849,3552,380,148
+R Upper Eye Socket
+bounds:4076,3965,57,16
+rotate:90
+R Upper Eyelash1
+bounds:3894,3860,15,6
+rotate:90
+R Upper Eyelash2
+bounds:2810,3317,12,12
+R Upper Eyelash3
+bounds:3383,3415,13,12
+R Upper Eyelash4
+bounds:2903,3397,18,12
+R Upper Eyelash5
+bounds:1080,1174,12,16
+R Upper Eyelash6
+bounds:769,2294,6,10
+rotate:90
+R Upper Eyelash7
+bounds:4080,3753,11,14
+rotate:90
+R Upper Eyelid
+bounds:420,7,35,7
+rotate:90
+R Wing 03
+bounds:871,810,165,50
+offsets:0,1,165,51
+rotate:90
+R Wing04
+bounds:749,640,133,59
+Scarf 1
+bounds:2231,3529,320,171
+offsets:0,0,322,171
+Scarf 2
+bounds:1357,3404,130,263
+offsets:5,0,135,263
+rotate:90
+Scarf 3
+bounds:178,317,110,345
+Scarf Rear
+bounds:510,224,87,106
+rotate:90
+Shoulder
+bounds:505,1130,218,212
+Strap
+bounds:2222,3391,221,136
+Stray Hair1
+bounds:725,266,42,49
+Stray Hair10
+bounds:2897,3713,308,77
+Stray Hair2
+bounds:1051,933,34,49
+Stray Hair3
+bounds:724,343,38,106
+Stray Hair4
+bounds:2519,3711,376,79
+Stray Hair5
+bounds:1027,1574,178,158
+rotate:90
+Stray Hair6
+bounds:2519,3792,708,302
+Stray Hair7
+bounds:820,337,60,29
+Stray Hair8
+bounds:2222,3244,145,201
+rotate:90
+Stray Hair9
+bounds:546,11,50,65
+Tassel 1
+bounds:1175,1338,28,40
+Tassel2
+bounds:3340,3565,113,55
+Tassel3
+bounds:1084,1372,91,80
+offsets:2,0,93,80
+rotate:90
+Tassel4
+bounds:4080,3727,12,24
+Thumb
+bounds:3656,3703,66,39
+Under Hem1
+bounds:2553,3538,273,171
+Under Hem2
+bounds:2,664,374,286
+rotate:90
+Under Hem3
+bounds:3207,3694,85,231
+rotate:90
+Under Hem4
+bounds:805,1160,151,208
+rotate:90
+Wing 1
+bounds:3472,3750,29,8
+offsets:1,1,42,35
+rotate:90
+Wing 2
+bounds:820,309,26,40
+offsets:9,0,37,40
+rotate:90
+Wing 3
+bounds:1020,915,29,59
+Wing 4
+bounds:884,640,64,32
+rotate:90
+Wing 5
+bounds:2991,3428,102,102
+Wing 6
+bounds:764,380,54,97
+Wing 7
+bounds:499,1468,287,285
+rotate:90
+Wing 8
+bounds:2,1700,450,592

@@ -1,9 +1,17 @@
 # zeroera-wiki-assets
 
-Spine 4.2 animation assets for zeroera.wiki.
+Static assets hosted for [zeroera.wiki](https://zeroera.wiki) (Scarlet Tide: ZeroERA Wiki).
 
-- `chibi/`: Combat chibi Spine rigs (JSON + atlas + texture)
-- `chibi-skeletons/`: Raw chibi skeleton data files (`.skel`) where matching texture atlases were not present in the build
-- `tachie/`: Animated character full art / Tachie Spine rigs (atlas + texture + JSON or binary `.skel`)
-- `tachie-archive/`: Additional Tachie, outfit, and NPC Spine atlas/texture/skeleton bundles
-- `favorcg/`: Affinity / Favor CG Spine bundles (static single-mesh rigs)
+## Folders
+
+- `audio/`: Converted 96 kbps mono MP3 voice clips (`HeroVoices/` and `NPCVoices/`).
+- `chibi/`: Spine chibi viewer files.
+- `chibi-idle/`: Untouched animated chibi idle WebP files.
+- `chibi-skeletons/`: Raw chibi skeleton files.
+- `events/`: Event, Abyss, Tower Defense, Deck Defense, and Laimont's Kitchen key art and icons.
+- `favorcg/`: Affinity/Favor CG Spine bundles.
+- `fullart-skins/`: Textless alternate full-art character PNGs.
+- `gifts/`: Gift item icons.
+- `story-bg/`: Story background and scene CG WebP files.
+- `tachie/`: Spine standing-art viewer bundles.
+- `tachie-archive/`: Archived standing-art Spine bundles.

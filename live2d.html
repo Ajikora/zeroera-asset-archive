@@ -206,6 +206,7 @@
 
       var model = null;
       var currentName = "";
+      var idlePending = false;
 
       function fit() {
         if (!model) return;
@@ -222,14 +223,36 @@
       }
 
       function playIdle() {
-        if (!model) return;
+        if (!model || idlePending) return;
+        idlePending = true;
         try {
-          model.motion("Idle").catch(function () {});
-        } catch (e) {}
+          var prio = window.PIXI && window.PIXI.live2d && window.PIXI.live2d.MotionPriority
+            ? window.PIXI.live2d.MotionPriority.FORCE
+            : 3;
+          var p = model.motion("Idle", 0, prio);
+          if (p && typeof p.then === "function") {
+            p.then(function () { idlePending = false; }, function () { idlePending = false; });
+          } else {
+            idlePending = false;
+          }
+        } catch (e) {
+          idlePending = false;
+        }
+      }
+
+      if (app.ticker) {
+        app.ticker.add(function () {
+          if (!model || idlePending) return;
+          var mgr = model.internalModel && model.internalModel.motionManager;
+          if (mgr && typeof mgr.isFinished === "function" && mgr.isFinished()) {
+            playIdle();
+          }
+        });
       }
 
       async function loadModel(name) {
         currentName = name;
+        idlePending = false;
         history.replaceState(null, "", "?m=" + encodeURIComponent(name));
         statusEl.textContent = "Loading " + (LABELS[name] || name) + "...";
         if (model) {
@@ -245,6 +268,12 @@
           app.stage.addChild(m);
           fit();
           playIdle();
+          var mm = model.internalModel && model.internalModel.motionManager;
+          if (mm && typeof mm.on === "function") {
+            mm.on("motionFinish", function () {
+              playIdle();
+            });
+          }
           statusEl.textContent = (LABELS[name] || name) + " loaded (Live2D Cubism 4). Drag cursor over the stage to look around.";
         } catch (err) {
           console.error(err);

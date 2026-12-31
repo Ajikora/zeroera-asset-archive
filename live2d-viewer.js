@@ -140,11 +140,23 @@
       model.y = h / 2 - (b.y + b.height / 2) * scale;
     }
 
+    var idlePending = false;
     function playIdle() {
-      if (!model) return;
+      if (!model || idlePending) return;
+      idlePending = true;
       try {
-        model.motion("Idle").catch(function () {});
-      } catch (e) {}
+        var prio = global.PIXI && global.PIXI.live2d && global.PIXI.live2d.MotionPriority
+          ? global.PIXI.live2d.MotionPriority.FORCE
+          : 3;
+        var p = model.motion("Idle", 0, prio);
+        if (p && typeof p.then === "function") {
+          p.then(function () { idlePending = false; }, function () { idlePending = false; });
+        } else {
+          idlePending = false;
+        }
+      } catch (e) {
+        idlePending = false;
+      }
     }
 
     return ensureLive2DRuntime(baseUrl)
@@ -165,6 +177,23 @@
         app.stage.addChild(m);
         fitModel();
         playIdle();
+
+        var mm = model.internalModel && model.internalModel.motionManager;
+        if (mm && typeof mm.on === "function") {
+          mm.on("motionFinish", function () {
+            playIdle();
+          });
+        }
+        if (app.ticker) {
+          app.ticker.add(function () {
+            if (!model || idlePending) return;
+            var mgr = model.internalModel && model.internalModel.motionManager;
+            if (mgr && typeof mgr.isFinished === "function" && mgr.isFinished()) {
+              playIdle();
+            }
+          });
+        }
+
         status.textContent = modelName + " (Cubism 4)";
 
         motionBtn.addEventListener("click", playIdle);

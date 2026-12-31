@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate assets.json manifest for the ZeroERA Wiki Asset Lookup (GitHub Pages)."""
+"""Generate assets.json manifest for the ZeroERA Wiki Asset Lookup (GBFAL-style)."""
 
 import json
 import os
+import re
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +43,40 @@ CATEGORY_LABELS = {
     "tachie-archive": "Tachie Archive",
 }
 
+# Canonical character definitions: id -> (Display Name, Wiki Page, aliases to match in paths)
+CHARACTER_DEFS = [
+    ("zero", "Zero", "Zero", ["zero", "zerosub1", "tachie2-zero"]),
+    ("serval", "Serval", "Serval", ["serval", "servalsub1", "serval-skin", "serval-illustration"]),
+    ("severin", "Severin", "Severin", ["severin", "severin-skin"]),
+    ("axe", "Axe", "Axe", ["axe", "axesub1", "axe-skin"]),
+    ("fang", "Fang", "Fang", ["fang", "fangsub1", "fang-skin", "fang_gumingshi"]),
+    ("andoni", "Andoni", "Andoni", ["andoni", "andonisub1", "andoni-skin"]),
+    ("coviello", "Coviello", "Coviello", ["coviello"]),
+    ("heming", "Heming", "Heming", ["heming", "hemingsub1"]),
+    ("igna", "Igna", "Igna", ["igna", "ignasub1"]),
+    ("joshua", "Joshua", "Joshua", ["joshua", "joshuasub1"]),
+    ("kpw-3", "KPW-3", "KPW-3", ["kpw-3", "kpw-3sub1"]),
+    ("laimont", "Laimont", "Laimont", ["laimont", "laimontsub1", "laimont-skin"]),
+    ("liufeng", "Liufeng", "Liufeng", ["liufeng", "liufengsub1"]),
+    ("mikololo", "Mikololo", "Mikololo", ["mikololo", "mikololoshop"]),
+    ("oday", "Oday", "Oday", ["oday", "odaysub1", "oday-skin"]),
+    ("opray", "Opray", "Opray", ["opray", "opraysub1"]),
+    ("paracel", "Paracel", "Paracel", ["paracel", "scorpion", "scorpionsub1", "paracel-skin"]),
+    ("piece", "Piece", "Piece", ["piece", "piecesub1", "piece-skin"]),
+    ("ricochet", "Ricochet", "Ricochet", ["ricochet", "ricochetsub1"]),
+    ("rtw-5", "RTW-5", "RTW-5", ["rtw-5", "rtw-5sub1"]),
+    ("rydon", "Rydon", "Rydon", ["rydon", "rydonsub1", "rydon-skin"]),
+    ("sacador", "Sacador", "Sacador", ["sacador", "sacadorsub1", "sacador-skin"]),
+    ("tyr", "Tyr", "Tyr", ["tyr"]),
+    ("cangqi", "Cangqi", "Cangqi", ["cangqi"]),
+]
+
+# Build lookup map from token -> char_id
+TOKEN_TO_CHAR = {}
+for cid, _, _, aliases in CHARACTER_DEFS:
+    for a in aliases:
+        TOKEN_TO_CHAR[a.lower()] = cid
+
 
 def classify_ext(ext: str) -> str:
     ext = ext.lower()
@@ -56,6 +91,47 @@ def classify_ext(ext: str) -> str:
     return "other"
 
 
+def detect_character(rel_path: str) -> str:
+    """Match a repo-relative path to a canonical character id, or '' if general."""
+    parts = rel_path.replace("\\", "/").split("/")
+    cat = parts[0]
+    fname_base = os.path.splitext(parts[-1])[0].lower()
+
+    # Check folder segments first (most reliable)
+    for seg in parts[1:-1]:
+        seg_l = seg.lower()
+        if seg_l in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[seg_l]
+        # favorcg-axe-01 -> axe
+        m = re.match(r"^favorcg-([a-z0-9-]+)-\d+$", seg_l)
+        if m and m.group(1) in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[m.group(1)]
+
+    # Check filename patterns for flat folders (fullart-skins, chibi-idle, fight-head, skin-display, chibi-skeletons)
+    if cat in ("fullart-skins", "chibi-idle", "chibi-skeletons", "sprites", "events"):
+        # Fight_Role_Head_AXE_1 -> axe
+        m = re.match(r"^fight_role_head_([a-z0-9-]+)_\d+$", fname_base)
+        if m and m.group(1) in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[m.group(1)]
+        # SDeckHead_Igna -> igna
+        m = re.match(r"^sdeckhead_([a-z0-9-]+)$", fname_base)
+        if m and m.group(1) in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[m.group(1)]
+        # Prefix match: AXESub1_FullArt-T, Serval_idle, etc.
+        prefix = fname_base.split("_")[0]
+        if prefix in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[prefix]
+        # Strip trailing sub1
+        if prefix.endswith("sub1") and prefix[:-4] in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[prefix[:-4]]
+        # Skin display or skeleton filenames containing character name
+        for tok, cid in sorted(TOKEN_TO_CHAR.items(), key=lambda x: -len(x[0])):
+            if len(tok) >= 3 and re.search(rf"(^|[_\-]){re.escape(tok)}($|[_\-\d])", fname_base):
+                return cid
+
+    return ""
+
+
 def build():
     items = []
     spine_bundles = {}
@@ -64,7 +140,6 @@ def build():
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         rel_dir = os.path.relpath(dirpath, ROOT)
 
-        # Track Spine bundles (folders with .atlas + .skel/.json)
         if rel_dir != ".":
             atlas = next((f for f in sorted(filenames) if f.lower().endswith(".atlas")), None)
             skel = next((f for f in sorted(filenames) if f.lower().endswith((".skel", ".json"))), None)
@@ -90,6 +165,7 @@ def build():
             _, ext = os.path.splitext(fname)
             ext_lower = ext.lower()
             size = os.path.getsize(full_path)
+            char_id = detect_character(rel_path)
 
             entry = {
                 "p": rel_path,
@@ -100,11 +176,47 @@ def build():
                 "e": ext_lower.lstrip("."),
                 "b": size,
             }
+            if char_id:
+                entry["ch"] = char_id
             if subpath in spine_bundles:
                 entry["sp"] = spine_bundles[subpath]
             items.append(entry)
 
-    # Compute category counts
+    # Build character index metadata
+    char_map = {}
+    for cid, name, wiki, _ in CHARACTER_DEFS:
+        char_map[cid] = {
+            "id": cid,
+            "name": name,
+            "wiki": wiki,
+            "portrait": "",
+            "chibi": "",
+            "count": 0,
+            "audioCount": 0,
+            "hasSpine": False,
+            "hasTidemark": False,
+        }
+
+    for it in items:
+        cid = it.get("ch")
+        if not cid or cid not in char_map:
+            continue
+        cm = char_map[cid]
+        cm["count"] += 1
+        if it["t"] == "audio":
+            cm["audioCount"] += 1
+        if it["p"].startswith("sprites/fight-head/") and not cm["portrait"]:
+            cm["portrait"] = it["p"]
+        if it["c"] == "chibi-idle" and "sub1" not in it["n"].lower() and not cm["chibi"]:
+            cm["chibi"] = it["p"]
+        if it["c"] == "tachie" and "sp" in it:
+            cm["hasSpine"] = True
+        if it["c"] == "fullart-skins":
+            cm["hasTidemark"] = True
+
+    characters = [cm for cm in char_map.values() if cm["count"] > 0]
+
+    # Category counts
     cat_counts = {}
     for it in items:
         cat_counts[it["c"]] = cat_counts.get(it["c"], 0) + 1
@@ -126,6 +238,7 @@ def build():
         "branch": "main",
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total": len(items),
+        "characters": characters,
         "categories": categories,
         "items": items,
     }
@@ -134,9 +247,9 @@ def build():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, separators=(",", ":"), ensure_ascii=False)
 
-    print(f"Wrote {out_path} ({len(items)} assets across {len(categories)} categories, {os.path.getsize(out_path):,} bytes)")
-    for c in categories:
-        print(f"  - {c['id']:18s} ({c['label']}): {c['count']}")
+    print(f"Wrote {out_path} ({len(items)} assets, {len(characters)} characters, {os.path.getsize(out_path):,} bytes)")
+    for cm in characters:
+        print(f"  {cm['name']:10s} | total={cm['count']:3d} | audio={cm['audioCount']:2d} | portrait={bool(cm['portrait'])} | chibi={bool(cm['chibi'])}")
 
 
 if __name__ == "__main__":

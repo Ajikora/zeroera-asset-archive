@@ -1,499 +1,951 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroERA Wiki Asset Lookup</title>
+  <title>ZeroERA Asset Lookup (ZEAL)</title>
+  <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #eef0f4;
       --surface: #ffffff;
-      --surface-alt: #eef1f5;
-      --border: #dce1e8;
-      --text: #1b1f27;
-      --muted: #5f697a;
-      --accent: #e63946;
-      --accent-hover: #c92a37;
-      --accent-soft: rgba(230, 57, 70, 0.12);
-      --checker-a: #e8ecf1;
-      --checker-b: #f7f9fb;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      --radius: 12px;
+      --surface-2: #f6f7fa;
+      --border: #d4dae3;
+      --border-strong: #b8c2d1;
+      --text: #1b2230;
+      --muted: #5d677a;
+      --coral: #ff4252;
+      --coral-dark: #d92b3b;
+      --coral-soft: rgba(255, 66, 82, 0.12);
+      --navy: #1f2b3d;
+      --navy-text: #ffffff;
+      --tile-bg: #171b24;
+      --checker-a: #dde2ea;
+      --checker-b: #f1f4f8;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     [data-theme="dark"] {
-      --bg: #0f1218;
-      --surface: #171c25;
-      --surface-alt: #202735;
-      --border: #2b3446;
-      --text: #edf1f7;
-      --muted: #9aa5b8;
-      --accent: #ff4d5a;
-      --accent-hover: #ff6b76;
-      --accent-soft: rgba(255, 77, 90, 0.16);
-      --checker-a: #1a202c;
-      --checker-b: #232b3a;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --bg: #12141a;
+      --surface: #1a1e28;
+      --surface-2: #222836;
+      --border: #2f3749;
+      --border-strong: #434f68;
+      --text: #eef1f6;
+      --muted: #98a4b9;
+      --coral: #ff4d5d;
+      --coral-dark: #e03445;
+      --coral-soft: rgba(255, 77, 93, 0.18);
+      --navy: #273247;
+      --navy-text: #f3f6fb;
+      --tile-bg: #0f1218;
+      --checker-a: #1c222e;
+      --checker-b: #252c3b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.4;
+      padding-bottom: 84px;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--coral); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
+    /* Atmospheric Scarlet Tide Banner Header */
+    .hero-banner {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(22, 28, 40, 0.68) 0%, rgba(22, 28, 40, 0.86) 100%),
+        url("./story-bg/AVG_SCENE_023.webp") center 35% / cover no-repeat;
+      border-bottom: 3px solid var(--coral);
+      color: #ffffff;
+      padding: 12px 16px 14px;
     }
 
-    .topbar-inner {
-      max-width: 1440px;
+    .hero-inner {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: auto;
-    }
-
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
       display: grid;
-      place-items: center;
-      letter-spacing: -0.5px;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .corner-mascot {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      background: #1a202c;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .brand h1 {
+    .corner-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .corner-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--coral);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.8px;
+      padding: 1px 0;
+      line-height: 1.1;
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+
+    .hero-title {
       margin: 0;
-      font-size: 17px;
-      font-weight: 750;
-      letter-spacing: -0.2px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
+    .hero-title .hl {
+      color: #ff5967;
     }
 
-    .header-links {
+    .hero-tools {
+      margin-top: 7px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      justify-content: center;
       flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .btn {
+    .tool-chip {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 19, 28, 0.78);
+      color: #f3f6fb;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      text-decoration: none;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .tool-chip:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
       text-decoration: none;
     }
 
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #fff;
-    }
-
-    /* Controls container */
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px 18px 48px;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 280px;
-      min-width: 220px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 34px 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 16px;
-      cursor: pointer;
-      display: none;
-      padding: 2px 6px;
-    }
-
-    .search-clear.visible { display: block; }
-
-    .seg-group {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background 0.14s, color 0.14s;
-    }
-
-    .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .select-input {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Category pills */
-    .cat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .cat-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.14s;
-    }
-
-    .cat-pill:hover {
-      border-color: var(--accent);
-    }
-
-    .cat-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .cat-pill .count {
-      font-size: 11px;
-      opacity: 0.78;
-      background: rgba(127, 127, 127, 0.16);
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    .cat-pill.active .count {
-      background: rgba(255, 255, 255, 0.22);
-      opacity: 1;
-    }
-
-    /* Status bar */
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+    .hero-right {
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.14s, border-color 0.14s;
+      align-items: flex-end;
+      gap: 5px;
     }
 
-    .card:hover {
-      border-color: var(--accent);
+    .version-pill {
+      background: rgba(12, 16, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #d6dde8;
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .version-pill strong {
+      color: #ffffff;
+    }
+
+    /* Main Wrapper */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 14px 36px;
+    }
+
+    /* Centered GBFAL-style Search Row */
+    .search-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 2px auto 14px;
+      max-width: 560px;
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 2px var(--coral-soft);
+    }
+
+    .icon-sq-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-sq-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* Sprite-backed Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 5px;
+      padding: 5px 13px 5px 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.14s, transform 0.12s, background 0.14s;
+    }
+
+    .nav-tab img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--coral);
       transform: translateY(-1px);
     }
 
-    .thumb {
-      height: 175px;
+    .nav-tab.active {
+      border-color: var(--coral);
+      background: var(--coral);
+      color: #ffffff;
+    }
+
+    .nav-tab .tab-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    /* Section Bars (matching ZeroERA Wiki headers) */
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-bar {
+      background: var(--coral);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-bar.navy {
+      background: var(--navy);
+      color: var(--navy-text);
+    }
+
+    .section-body {
+      padding: 10px;
+    }
+
+    /* Dense Portrait Index Grid (GBFAL signature density) */
+    .char-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 5px;
+    }
+
+    .char-tile {
       position: relative;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--tile-bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.12s, transform 0.12s;
+    }
+
+    .char-tile:hover {
+      border-color: var(--coral);
+      transform: translateY(-1px);
+    }
+
+    .char-tile.active {
+      border: 2px solid var(--coral);
+    }
+
+    .char-tile-img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2a3245 0%, #131720 100%);
+    }
+
+    .char-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .char-tile-img.contain img {
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .char-tile-name {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 3px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .char-tile-badges {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .tiny-dot {
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(12, 16, 24, 0.82);
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .tiny-dot.spine {
+      background: var(--coral);
+    }
+
+    /* Collection Shortcut Tiles */
+    .coll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+    }
+
+    .coll-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .coll-tile:hover {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    .coll-tile img {
+      width: 42px;
+      height: 42px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: var(--tile-bg);
+      flex-shrink: 0;
+    }
+
+    .coll-tile-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .coll-tile-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Character Dossier Header (with GBFAL circular flanking prev/next) */
+    .dossier-head {
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .flank-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: var(--tile-bg);
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.14s, transform 0.14s;
+      justify-self: center;
+    }
+
+    .flank-btn:hover {
+      border-color: var(--coral);
+      transform: scale(1.06);
+    }
+
+    .flank-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dossier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .dossier-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dossier-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      border: 2px solid var(--coral);
+      object-fit: cover;
+      background: var(--tile-bg);
+    }
+
+    .dossier-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .dossier-tags {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag-chip.accent {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      text-decoration: none;
+    }
+
+    .action-btn.primary {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--coral-dark);
+      color: #fff;
+    }
+
+    /* High-Density Edge-to-Edge Asset Tiles (No SaaS footer clutter) */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 6px;
+    }
+
+    .tile-grid.large {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    .tile-grid.compact {
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    }
+
+    .asset-tile {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--tile-bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.12s;
+    }
+
+    .asset-tile:hover {
+      border-color: var(--coral);
+    }
+
+    .tile-strip {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .tile-strip.coral {
+      background: var(--coral);
+      color: #ffffff;
+    }
+
+    .tile-media {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
       background-image:
         linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
         linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
         linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
       background-color: var(--checker-b);
-      cursor: pointer;
     }
 
-    .thumb img {
-      max-width: 94%;
-      max-height: 94%;
+    .tile-grid.large .tile-media {
+      height: 220px;
+    }
+
+    .tile-grid.compact .tile-media {
+      height: 120px;
+    }
+
+    .tile-media img {
+      max-width: 96%;
+      max-height: 96%;
       object-fit: contain;
       display: block;
     }
 
-    .thumb.non-img {
-      background: var(--surface-alt);
-      cursor: default;
-      padding: 12px;
-      flex-direction: column;
+    .tile-media video {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .tile-hover-copy {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(15, 19, 28, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      opacity: 0;
+      transition: opacity 0.12s;
+      cursor: pointer;
+    }
+
+    .asset-tile:hover .tile-hover-copy {
+      opacity: 1;
+    }
+
+    .tile-hover-copy:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+
+    /* Spine Bundle Row */
+    .spine-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 8px;
     }
 
-    .thumb video {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 6px;
-    }
-
-    .thumb audio {
-      width: 100%;
-      max-width: 240px;
-      height: 36px;
-    }
-
-    .ext-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(15, 18, 24, 0.78);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .spine-icon {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 10px 16px;
-      border-radius: 10px;
-      letter-spacing: 0.5px;
-    }
-
-    .card-body {
-      padding: 10px 12px 12px;
+    .spine-bundle {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface-2);
+      padding: 9px 11px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spine-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--tile-bg);
+      object-fit: contain;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .spine-info {
       flex: 1;
+      min-width: 0;
     }
 
-    .card-title {
+    .spine-name {
       font-size: 13px;
-      font-weight: 650;
-      word-break: break-word;
-      line-height: 1.3;
+      font-weight: 800;
     }
 
-    .card-meta {
-      font-size: 11.5px;
+    .spine-files {
+      font-size: 11px;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .card-actions {
-      margin-top: auto;
-      padding-top: 6px;
+    .spine-btns {
+      margin-top: 6px;
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
     }
 
-    .mini-btn {
-      flex: 1 1 auto;
+    /* Jukebox & Audio Lists */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 6px;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 4px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: border-color 0.12s, color 0.12s, background 0.12s;
+      border-radius: 4px;
+      background: var(--surface-2);
+      font-size: 12px;
     }
 
-    .mini-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .audio-row.playing {
+      border-color: var(--coral);
+      background: var(--coral-soft);
     }
 
-    .mini-btn.spine-btn {
-      background: var(--accent-soft);
-      border-color: transparent;
-      color: var(--accent);
-      flex-basis: 100%;
-    }
-
-    .mini-btn.spine-btn:hover {
-      background: var(--accent);
+    .play-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--coral);
       color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
     }
 
-    /* Pagination */
-    .load-more-wrap {
-      text-align: center;
-      margin-top: 24px;
+    .audio-name {
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
+    .audio-size {
+      font-size: 10.5px;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      flex-shrink: 0;
     }
 
-    /* Lightbox */
+    .tiny-copy {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tiny-copy:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* Gallery Toolbar */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .select-box {
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Empty State with Chibi Mascot */
+    .mascot-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .mascot-empty img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    /* Sticky Jukebox Bar */
+    .jukebox-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--navy);
+      color: #ffffff;
+      border-top: 2px solid var(--coral);
+      padding: 7px 14px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .jukebox-bar.visible {
+      display: flex;
+    }
+
+    .jb-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+
+    .jb-meta {
+      min-width: 120px;
+      max-width: 240px;
+      overflow: hidden;
+    }
+
+    .jb-title {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jb-sub {
+      font-size: 10.5px;
+      color: #b7c3d8;
+    }
+
+    .jukebox-bar audio {
+      flex: 1;
+      height: 34px;
+      min-width: 180px;
+    }
+
+    /* Asset Lightbox Modal (GBFAP-style bg swatches) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 10, 15, 0.82);
+      background: rgba(8, 10, 16, 0.84);
       z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 960px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      max-width: 980px;
       width: 100%;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-head {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -501,7 +953,7 @@
     }
 
     .modal-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       word-break: break-all;
     }
@@ -515,6 +967,9 @@
       justify-content: center;
       padding: 16px;
       overflow: auto;
+    }
+
+    .modal-stage.bg-check {
       background-image:
         linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
         linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
@@ -524,6 +979,10 @@
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
       background-color: var(--checker-b);
     }
+    .modal-stage.bg-dark { background: #0e1015; }
+    .modal-stage.bg-light { background: #ffffff; }
+    .modal-stage.bg-green { background: #00d936; }
+    .modal-stage.bg-blue { background: #0095ff; }
 
     .modal-stage img, .modal-stage video {
       max-width: 100%;
@@ -532,39 +991,50 @@
     }
 
     .modal-foot {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .modal-actions {
+    .swatch-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      align-items: center;
+      gap: 5px;
     }
 
-    /* Toast */
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: var(--coral);
+    }
+
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
-      color: #fff;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      bottom: 66px;
+      right: 18px;
+      background: var(--coral);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(6px);
       pointer-events: none;
-      transition: opacity 0.18s, transform 0.18s;
+      transition: opacity 0.16s, transform 0.16s;
       z-index: 200;
     }
 
@@ -572,80 +1042,126 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .hero-inner {
+        grid-template-columns: auto 1fr;
+      }
+      .hero-right {
+        display: none;
+      }
+      .dossier-head {
+        grid-template-columns: 1fr;
+      }
+      .flank-btn {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">ZE</div>
-        <div>
-          <h1>ZeroERA Asset Lookup</h1>
-          <div class="brand-sub" id="manifestMeta">Loading manifest...</div>
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <div class="corner-mascot" id="homeCorner" title="Back to Index">
+        <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="ZEAL" />
+        <div class="corner-tag">ZEAL</div>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">
+          <span class="hl">Z</span>ero<span class="hl">E</span>RA
+          <span class="hl">A</span>sset
+          <span class="hl">L</span>ookup
+        </h1>
+        <div class="hero-tools">
+          <button class="tool-chip" id="themeBtn" type="button">Dark Mode</button>
+          <button class="tool-chip" id="randomBtn" type="button">Random</button>
+          <a class="tool-chip" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
+          <a class="tool-chip" href="https://github.com/Ajikora/zeroera-wiki-assets" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <div class="header-links">
-        <a class="btn" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
-        <a class="btn" href="https://github.com/Ajikora/zeroera-wiki-assets" target="_blank" rel="noopener">GitHub Repo</a>
-        <button class="btn" id="themeToggle" type="button">Light Mode</button>
+
+      <div class="hero-right">
+        <div class="version-pill" id="versionPill">
+          <strong>ZEAL v2.0</strong><br />
+          Loading manifest...
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="controls-row">
-      <div class="search-wrap">
-        <input id="searchInput" class="search-input" type="search" placeholder="Search by character, filename, folder, or extension (e.g. serval, sub1, mp3)..." autocomplete="off" />
-        <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
-      </div>
-
-      <div class="seg-group" id="typeGroup" role="group" aria-label="Filter by media type">
-        <button class="seg-btn active" data-type="all" type="button">All</button>
-        <button class="seg-btn" data-type="image" type="button">Images</button>
-        <button class="seg-btn" data-type="audio" type="button">Audio</button>
-        <button class="seg-btn" data-type="video" type="button">Video</button>
-        <button class="seg-btn" data-type="spine" type="button">Spine</button>
-      </div>
-
-      <select id="subcatSelect" class="select-input" style="display:none;" aria-label="Filter by subfolder">
-        <option value="all">All Subfolders</option>
-      </select>
-
-      <select id="sortSelect" class="select-input" aria-label="Sort order">
-        <option value="name-asc">Name (A-Z)</option>
-        <option value="name-desc">Name (Z-A)</option>
-        <option value="size-desc">Size (Largest)</option>
-        <option value="size-asc">Size (Smallest)</option>
-      </select>
+  <main class="wrap">
+    <div class="search-row">
+      <input id="searchInput" class="search-box" type="search" placeholder="Search character, filename, event, or voice line..." autocomplete="off" />
+      <button id="clearSearchBtn" class="icon-sq-btn" type="button" title="Clear search">&times;</button>
     </div>
 
-    <div class="cat-bar" id="catBar"></div>
+    <nav class="nav-tabs" id="navTabs" aria-label="Main navigation">
+      <button class="nav-tab active" data-view="index" type="button">
+        <img src="./chibi-idle/Zero_idle.webp" alt="" />
+        <span>Index</span>
+      </button>
+      <button class="nav-tab" data-view="character" type="button">
+        <img src="./chibi-idle/Serval_idle.webp" alt="" />
+        <span>Assets</span>
+      </button>
+      <button class="nav-tab" data-view="gallery" type="button">
+        <img src="./gifts/820010_crew_group_photo.png" alt="" />
+        <span>Gallery</span>
+      </button>
+      <button class="nav-tab" data-view="jukebox" type="button">
+        <img src="./gifts/820006_old_ark_vinyl.png" alt="" />
+        <span>Jukebox</span>
+      </button>
+      <button class="nav-tab" data-view="bookmarks" type="button">
+        <img src="./gifts/820009_engraved_emblem.png" alt="" />
+        <span>Bookmarks <span class="tab-cnt" id="bmCount"></span></span>
+      </button>
+      <button class="nav-tab" data-view="history" type="button">
+        <img src="./gifts/820005_old_library_book.png" alt="" />
+        <span>History</span>
+      </button>
+    </nav>
 
-    <div class="status-bar">
-      <span id="resultStats">Loading assets...</span>
-      <span id="cdnNote">Copy buttons output jsDelivr CDN, GitHub Raw, relative paths, or Wiki Spine templates.</span>
-    </div>
-
-    <div class="grid" id="assetGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none;">
-      No assets match your current filter. Try clearing the search box or switching categories.
-    </div>
-
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-      <button class="btn btn-primary" id="loadMoreBtn" type="button">Load More</button>
-    </div>
+    <div id="viewRoot"></div>
   </main>
+
+  <div class="jukebox-bar" id="jukeboxBar">
+    <img class="jb-avatar" id="jbAvatar" src="./gifts/820006_old_ark_vinyl.png" alt="" />
+    <div class="jb-meta">
+      <div class="jb-title" id="jbTitle">No track selected</div>
+      <div class="jb-sub" id="jbSub">Jukebox</div>
+    </div>
+    <audio id="jbAudio" controls></audio>
+    <button class="tool-chip" id="jbLoopBtn" type="button">Loop: Off</button>
+    <button class="tool-chip" id="jbCopyBtn" type="button">Copy URL</button>
+    <button class="tool-chip" id="jbCloseBtn" type="button">&times;</button>
+  </div>
 
   <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
         <div class="modal-title" id="modalTitle"></div>
-        <button class="btn" id="modalClose" type="button">Close</button>
+        <button class="tool-chip" id="modalClose" type="button">Close</button>
       </div>
-      <div class="modal-stage" id="modalStage"></div>
+      <div class="modal-stage bg-check" id="modalStage"></div>
       <div class="modal-foot">
-        <div id="modalInfo"></div>
-        <div class="modal-actions" id="modalActions"></div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="swatch-row" id="swatchRow" title="Preview background">
+            <div class="swatch active" data-bg="bg-check" style="background:repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50%/10px 10px;"></div>
+            <div class="swatch" data-bg="bg-dark" style="background:#0e1015;"></div>
+            <div class="swatch" data-bg="bg-light" style="background:#ffffff;"></div>
+            <div class="swatch" data-bg="bg-green" style="background:#00d936;"></div>
+            <div class="swatch" data-bg="bg-blue" style="background:#0095ff;"></div>
+          </div>
+          <span id="modalInfo"></span>
+        </div>
+        <div class="dossier-actions" id="modalActions"></div>
       </div>
     </div>
   </div>
@@ -654,68 +1170,75 @@
 
   <script>
     (function () {
-      const PAGE_SIZE = 80;
+      const GALLERY_PAGE = 96;
+      const WIKI_BASE = "https://zeroera.wiki";
       const state = {
         manifest: null,
-        filtered: [],
-        shown: 0,
-        cat: "all",
-        subcat: "all",
-        type: "all",
-        sort: "name-asc",
-        q: ""
+        view: "index",
+        charId: "serval",
+        galleryCat: "events",
+        gallerySub: "all",
+        galleryShown: 0,
+        jukeboxChar: "zero",
+        q: "",
+        nowPlaying: null,
+        bookmarks: JSON.parse(localStorage.getItem("zeal-bookmarks") || '{"chars":[],"paths":[]}'),
+        history: JSON.parse(localStorage.getItem("zeal-history") || "[]")
       };
 
       const el = {
-        manifestMeta: document.getElementById("manifestMeta"),
+        homeCorner: document.getElementById("homeCorner"),
+        versionPill: document.getElementById("versionPill"),
+        themeBtn: document.getElementById("themeBtn"),
+        randomBtn: document.getElementById("randomBtn"),
         searchInput: document.getElementById("searchInput"),
-        searchClear: document.getElementById("searchClear"),
-        typeGroup: document.getElementById("typeGroup"),
-        subcatSelect: document.getElementById("subcatSelect"),
-        sortSelect: document.getElementById("sortSelect"),
-        catBar: document.getElementById("catBar"),
-        resultStats: document.getElementById("resultStats"),
-        assetGrid: document.getElementById("assetGrid"),
-        emptyState: document.getElementById("emptyState"),
-        loadMoreWrap: document.getElementById("loadMoreWrap"),
-        loadMoreBtn: document.getElementById("loadMoreBtn"),
-        themeToggle: document.getElementById("themeToggle"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        navTabs: document.getElementById("navTabs"),
+        bmCount: document.getElementById("bmCount"),
+        viewRoot: document.getElementById("viewRoot"),
+        jukeboxBar: document.getElementById("jukeboxBar"),
+        jbAvatar: document.getElementById("jbAvatar"),
+        jbTitle: document.getElementById("jbTitle"),
+        jbSub: document.getElementById("jbSub"),
+        jbAudio: document.getElementById("jbAudio"),
+        jbLoopBtn: document.getElementById("jbLoopBtn"),
+        jbCopyBtn: document.getElementById("jbCopyBtn"),
+        jbCloseBtn: document.getElementById("jbCloseBtn"),
         lightbox: document.getElementById("lightbox"),
         modalTitle: document.getElementById("modalTitle"),
         modalStage: document.getElementById("modalStage"),
         modalInfo: document.getElementById("modalInfo"),
         modalActions: document.getElementById("modalActions"),
         modalClose: document.getElementById("modalClose"),
+        swatchRow: document.getElementById("swatchRow"),
         toast: document.getElementById("toast")
       };
 
-      // Theme persistence
-      const savedTheme = localStorage.getItem("ze-asset-theme") || "dark";
+      // Theme (defaults to light to match zeroera.wiki)
+      const savedTheme = localStorage.getItem("zeal-theme") || "light";
       applyTheme(savedTheme);
-      el.themeToggle.addEventListener("click", () => {
+      el.themeBtn.addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(next);
-        localStorage.setItem("ze-asset-theme", next);
+        localStorage.setItem("zeal-theme", next);
       });
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        el.themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        el.themeBtn.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
       }
 
-      // Toast helper
+      // Helpers
       let toastTimer = null;
       function showToast(msg) {
         el.toast.textContent = msg;
         el.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1800);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1700);
       }
 
       async function copyText(text, label) {
         try {
           await navigator.clipboard.writeText(text);
-          showToast("Copied " + label);
         } catch {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -723,37 +1246,28 @@
           ta.select();
           document.execCommand("copy");
           ta.remove();
-          showToast("Copied " + label);
         }
+        showToast("Copied " + label);
       }
 
-      function formatBytes(bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      function encodePath(p) {
+        return p.split("/").map(encodeURIComponent).join("/");
       }
-
-      function encodePath(relPath) {
-        return relPath.split("/").map(encodeURIComponent).join("/");
+      function localUrl(p) {
+        return "./" + encodePath(p);
       }
-
-      function jsdelivrUrl(relPath) {
-        const repo = state.manifest.repo;
-        const branch = state.manifest.branch;
-        return `https://cdn.jsdelivr.net/gh/${repo}@${branch}/${encodePath(relPath)}`;
+      function jsdelivrUrl(p) {
+        return `https://cdn.jsdelivr.net/gh/${state.manifest.repo}@${state.manifest.branch}/${encodePath(p)}`;
       }
-
-      function rawGithubUrl(relPath) {
-        const repo = state.manifest.repo;
-        const branch = state.manifest.branch;
-        return `https://raw.githubusercontent.com/${repo}/${branch}/${encodePath(relPath)}`;
+      function rawUrl(p) {
+        return `https://raw.githubusercontent.com/${state.manifest.repo}/${state.manifest.branch}/${encodePath(p)}`;
       }
-
-      function localPreviewUrl(relPath) {
-        return "./" + encodePath(relPath);
+      function formatBytes(b) {
+        if (b < 1024) return b + " B";
+        if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+        return (b / 1048576).toFixed(2) + " MB";
       }
-
-      function spineTemplateSnippet(sp) {
+      function spineSnippet(sp) {
         return [
           "{{SpineViewer",
           "  | type = " + sp.type,
@@ -765,287 +1279,262 @@
         ].join("\n");
       }
 
-      function syncQueryParams() {
-        const params = new URLSearchParams();
-        if (state.cat !== "all") params.set("cat", state.cat);
-        if (state.subcat !== "all") params.set("sub", state.subcat);
-        if (state.type !== "all") params.set("type", state.type);
-        if (state.q) params.set("q", state.q);
-        const qs = params.toString();
-        const url = qs ? "?" + qs : window.location.pathname;
-        history.replaceState(null, "", url);
+      function saveBookmarks() {
+        localStorage.setItem("zeal-bookmarks", JSON.stringify(state.bookmarks));
+        updateBookmarkCount();
+      }
+      function updateBookmarkCount() {
+        const n = state.bookmarks.chars.length + state.bookmarks.paths.length;
+        el.bmCount.textContent = n ? `(${n})` : "";
+      }
+      function toggleCharBookmark(cid) {
+        const idx = state.bookmarks.chars.indexOf(cid);
+        if (idx >= 0) {
+          state.bookmarks.chars.splice(idx, 1);
+          showToast("Removed character bookmark");
+        } else {
+          state.bookmarks.chars.unshift(cid);
+          showToast("Bookmarked character");
+        }
+        saveBookmarks();
+      }
+      function togglePathBookmark(p) {
+        const idx = state.bookmarks.paths.indexOf(p);
+        if (idx >= 0) {
+          state.bookmarks.paths.splice(idx, 1);
+          showToast("Removed asset bookmark");
+        } else {
+          state.bookmarks.paths.unshift(p);
+          showToast("Bookmarked asset");
+        }
+        saveBookmarks();
       }
 
-      function readQueryParams() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("cat")) state.cat = params.get("cat");
-        if (params.get("sub")) state.subcat = params.get("sub");
-        if (params.get("type")) state.type = params.get("type");
-        if (params.get("q")) {
-          state.q = params.get("q");
+      function pushHistory(entry) {
+        state.history = state.history.filter((h) => !(h.kind === entry.kind && h.id === entry.id));
+        state.history.unshift({ ...entry, ts: Date.now() });
+        if (state.history.length > 40) state.history.length = 40;
+        localStorage.setItem("zeal-history", JSON.stringify(state.history));
+      }
+
+      function getChar(cid) {
+        return state.manifest.characters.find((c) => c.id === cid) || state.manifest.characters[0];
+      }
+
+      function charAvatar(c) {
+        return c.portrait ? localUrl(c.portrait) : (c.chibi ? localUrl(c.chibi) : "./gifts/820004_pipi_plush.png");
+      }
+
+      function syncUrl() {
+        const p = new URLSearchParams();
+        if (state.view !== "index") p.set("view", state.view);
+        if (state.view === "character" && state.charId) p.set("char", state.charId);
+        if (state.view === "gallery" && state.galleryCat) p.set("cat", state.galleryCat);
+        if (state.view === "jukebox" && state.jukeboxChar) p.set("jb", state.jukeboxChar);
+        if (state.q) p.set("q", state.q);
+        const qs = p.toString();
+        history.replaceState(null, "", qs ? "?" + qs : window.location.pathname);
+      }
+
+      function readUrl() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.get("view")) state.view = p.get("view");
+        if (p.get("char")) state.charId = p.get("char");
+        if (p.get("cat")) state.galleryCat = p.get("cat");
+        if (p.get("jb")) state.jukeboxChar = p.get("jb");
+        if (p.get("q")) {
+          state.q = p.get("q");
           el.searchInput.value = state.q;
-          el.searchClear.classList.toggle("visible", !!state.q);
         }
-        el.typeGroup.querySelectorAll(".seg-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.type === state.type);
+      }
+
+      function setView(view, opts = {}) {
+        state.view = view;
+        if (opts.charId) state.charId = opts.charId;
+        if (opts.galleryCat) {
+          state.galleryCat = opts.galleryCat;
+          state.gallerySub = "all";
+        }
+        if (opts.jukeboxChar) state.jukeboxChar = opts.jukeboxChar;
+
+        el.navTabs.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.view === state.view);
         });
+        syncUrl();
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      function renderCategories() {
-        el.catBar.innerHTML = "";
-        const allBtn = document.createElement("button");
-        allBtn.type = "button";
-        allBtn.className = "cat-pill" + (state.cat === "all" ? " active" : "");
-        allBtn.innerHTML = `All <span class="count">${state.manifest.total}</span>`;
-        allBtn.addEventListener("click", () => {
-          state.cat = "all";
-          state.subcat = "all";
-          updateSubcategories();
-          renderCategories();
-          applyFilters();
-        });
-        el.catBar.appendChild(allBtn);
-
-        for (const c of state.manifest.categories) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "cat-pill" + (state.cat === c.id ? " active" : "");
-          btn.innerHTML = `${c.label} <span class="count">${c.count}</span>`;
-          btn.addEventListener("click", () => {
-            state.cat = c.id;
-            state.subcat = "all";
-            updateSubcategories();
-            renderCategories();
-            applyFilters();
-          });
-          el.catBar.appendChild(btn);
-        }
+      function openCharacter(cid) {
+        const c = getChar(cid);
+        pushHistory({ kind: "char", id: c.id, label: c.name });
+        setView("character", { charId: c.id });
       }
 
-      function updateSubcategories() {
-        if (state.cat === "all") {
-          el.subcatSelect.style.display = "none";
-          return;
-        }
-        const subs = new Set();
-        for (const it of state.manifest.items) {
-          if (it.c === state.cat && it.s) subs.add(it.s);
-        }
-        if (subs.size <= 1) {
-          el.subcatSelect.style.display = "none";
-          return;
-        }
-        const sorted = Array.from(subs).sort((a, b) => a.localeCompare(b));
-        el.subcatSelect.innerHTML = '<option value="all">All Subfolders (' + sorted.length + ')</option>';
-        for (const s of sorted) {
-          const opt = document.createElement("option");
-          opt.value = s;
-          opt.textContent = s;
-          el.subcatSelect.appendChild(opt);
-        }
-        el.subcatSelect.value = sorted.includes(state.subcat) ? state.subcat : "all";
-        state.subcat = el.subcatSelect.value;
-        el.subcatSelect.style.display = "inline-block";
-      }
+      // Reusable dense image/video tile
+      function makeAssetTile(item, stripStyle = "") {
+        const tile = document.createElement("div");
+        tile.className = "asset-tile";
 
-      function applyFilters() {
-        syncQueryParams();
-        const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const strip = document.createElement("div");
+        strip.className = "tile-strip" + (stripStyle ? " " + stripStyle : "");
+        strip.textContent = item.n;
+        strip.title = item.p;
 
-        let list = state.manifest.items.filter((it) => {
-          if (state.cat !== "all" && it.c !== state.cat) return false;
-          if (state.subcat !== "all" && it.s !== state.subcat) return false;
-          if (state.type !== "all" && it.t !== state.type) return false;
-          if (terms.length) {
-            const hay = (it.p + " " + it.n).toLowerCase();
-            for (const term of terms) {
-              if (!hay.includes(term)) return false;
-            }
-          }
-          return true;
-        });
-
-        switch (state.sort) {
-          case "name-desc":
-            list.sort((a, b) => b.n.localeCompare(a.n));
-            break;
-          case "size-desc":
-            list.sort((a, b) => b.b - a.b);
-            break;
-          case "size-asc":
-            list.sort((a, b) => a.b - b.b);
-            break;
-          default:
-            list.sort((a, b) => a.p.localeCompare(b.p));
-        }
-
-        state.filtered = list;
-        state.shown = 0;
-        el.assetGrid.innerHTML = "";
-        renderMore();
-      }
-
-      function createCard(item) {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const thumb = document.createElement("div");
-        thumb.className = "thumb" + (item.t === "image" ? "" : " non-img");
-
-        const badge = document.createElement("span");
-        badge.className = "ext-badge";
-        badge.textContent = item.e || "file";
-        thumb.appendChild(badge);
-
-        const src = localPreviewUrl(item.p);
+        const media = document.createElement("div");
+        media.className = "tile-media";
 
         if (item.t === "image") {
           const img = document.createElement("img");
-          img.src = src;
+          img.src = localUrl(item.p);
           img.alt = item.n;
           img.loading = "lazy";
           img.decoding = "async";
-          thumb.appendChild(img);
-          thumb.addEventListener("click", () => openLightbox(item));
-        } else if (item.t === "audio") {
-          const audio = document.createElement("audio");
-          audio.controls = true;
-          audio.preload = "none";
-          audio.src = src;
-          thumb.appendChild(audio);
+          media.appendChild(img);
         } else if (item.t === "video") {
-          const video = document.createElement("video");
-          video.controls = true;
-          video.preload = "metadata";
-          video.src = src;
-          thumb.appendChild(video);
-        } else if (item.t === "spine") {
-          const icon = document.createElement("div");
-          icon.className = "spine-icon";
-          icon.textContent = item.e.toUpperCase();
-          thumb.appendChild(icon);
+          const vid = document.createElement("video");
+          vid.src = localUrl(item.p);
+          vid.muted = true;
+          vid.preload = "metadata";
+          media.appendChild(vid);
         } else {
-          const icon = document.createElement("div");
-          icon.className = "spine-icon";
-          icon.textContent = "FILE";
-          thumb.appendChild(icon);
+          const lbl = document.createElement("span");
+          lbl.style.fontWeight = "800";
+          lbl.style.color = "var(--coral)";
+          lbl.textContent = (item.e || "FILE").toUpperCase();
+          media.appendChild(lbl);
         }
 
-        const body = document.createElement("div");
-        body.className = "card-body";
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "tile-hover-copy";
+        copyBtn.textContent = "Copy CDN";
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(jsdelivrUrl(item.p), "jsDelivr URL");
+        });
+        media.appendChild(copyBtn);
 
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = item.n;
-
-        const meta = document.createElement("div");
-        meta.className = "card-meta";
-        const folderLabel = item.s ? `${item.c}/${item.s}` : item.c;
-        meta.innerHTML = `<span>${folderLabel}</span><span>${formatBytes(item.b)}</span>`;
-
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
-
-        const btnCdn = document.createElement("button");
-        btnCdn.type = "button";
-        btnCdn.className = "mini-btn";
-        btnCdn.textContent = "jsDelivr";
-        btnCdn.title = "Copy jsDelivr CDN URL";
-        btnCdn.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
-
-        const btnRaw = document.createElement("button");
-        btnRaw.type = "button";
-        btnRaw.className = "mini-btn";
-        btnRaw.textContent = "Raw";
-        btnRaw.title = "Copy GitHub Raw URL";
-        btnRaw.addEventListener("click", () => copyText(rawGithubUrl(item.p), "GitHub Raw URL"));
-
-        const btnPath = document.createElement("button");
-        btnPath.type = "button";
-        btnPath.className = "mini-btn";
-        btnPath.textContent = "Path";
-        btnPath.title = "Copy repo-relative path";
-        btnPath.addEventListener("click", () => copyText(item.p, "path"));
-
-        actions.append(btnCdn, btnRaw, btnPath);
-
-        if (item.sp) {
-          const btnSpine = document.createElement("button");
-          btnSpine.type = "button";
-          btnSpine.className = "mini-btn spine-btn";
-          btnSpine.textContent = "Copy {{SpineViewer}}";
-          btnSpine.addEventListener("click", () =>
-            copyText(spineTemplateSnippet(item.sp), "{{SpineViewer}} wikitext")
-          );
-          actions.appendChild(btnSpine);
-        }
-
-        body.append(title, meta, actions);
-        card.append(thumb, body);
-        return card;
+        tile.append(strip, media);
+        tile.addEventListener("click", () => openLightbox(item));
+        return tile;
       }
 
-      function renderMore() {
-        const total = state.filtered.length;
-        if (total === 0) {
-          el.emptyState.style.display = "block";
-          el.loadMoreWrap.style.display = "none";
-          el.resultStats.textContent = "0 matching assets";
-          return;
-        }
-        el.emptyState.style.display = "none";
-
-        const nextEnd = Math.min(state.shown + PAGE_SIZE, total);
-        const frag = document.createDocumentFragment();
-        for (let i = state.shown; i < nextEnd; i++) {
-          frag.appendChild(createCard(state.filtered[i]));
-        }
-        el.assetGrid.appendChild(frag);
-        state.shown = nextEnd;
-
-        el.resultStats.textContent = `Showing ${state.shown.toLocaleString()} of ${total.toLocaleString()} matching assets`;
-        if (state.shown < total) {
-          el.loadMoreWrap.style.display = "block";
-          el.loadMoreBtn.textContent = `Load More (${(total - state.shown).toLocaleString()} remaining)`;
-        } else {
-          el.loadMoreWrap.style.display = "none";
-        }
+      // Audio playback in sticky Jukebox bar
+      function playTrack(item, avatarSrc, subLabel) {
+        state.nowPlaying = item;
+        el.jbAvatar.src = avatarSrc || "./gifts/820006_old_ark_vinyl.png";
+        el.jbTitle.textContent = item.n;
+        el.jbSub.textContent = subLabel || item.c;
+        el.jbAudio.src = localUrl(item.p);
+        el.jbAudio.play().catch(() => {});
+        el.jukeboxBar.classList.add("visible");
+        document.querySelectorAll(".audio-row").forEach((r) => {
+          r.classList.toggle("playing", r.dataset.path === item.p);
+        });
       }
 
+      function makeAudioRow(item, avatarSrc, subLabel) {
+        const row = document.createElement("div");
+        row.className = "audio-row" + (state.nowPlaying && state.nowPlaying.p === item.p ? " playing" : "");
+        row.dataset.path = item.p;
+
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "play-btn";
+        play.textContent = "▶";
+        play.title = "Play";
+        play.addEventListener("click", () => playTrack(item, avatarSrc, subLabel));
+
+        const name = document.createElement("div");
+        name.className = "audio-name";
+        name.textContent = item.n;
+        name.title = item.p;
+
+        const sz = document.createElement("span");
+        sz.className = "audio-size";
+        sz.textContent = formatBytes(item.b);
+
+        const cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "tiny-copy";
+        cp.textContent = "CDN";
+        cp.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
+
+        row.append(play, name, sz, cp);
+        return row;
+      }
+
+      // Lightbox
       function openLightbox(item) {
+        pushHistory({ kind: "asset", id: item.p, label: item.n });
         el.modalTitle.textContent = item.p;
         el.modalStage.innerHTML = "";
         el.modalActions.innerHTML = "";
 
-        const src = localPreviewUrl(item.p);
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = item.n;
-        img.onload = () => {
-          el.modalInfo.textContent = `${img.naturalWidth} x ${img.naturalHeight} px | ${formatBytes(item.b)}`;
-        };
-        el.modalInfo.textContent = formatBytes(item.b);
-        el.modalStage.appendChild(img);
+        if (item.t === "video") {
+          const v = document.createElement("video");
+          v.src = localUrl(item.p);
+          v.controls = true;
+          v.autoplay = true;
+          el.modalStage.appendChild(v);
+          el.modalInfo.textContent = formatBytes(item.b);
+        } else {
+          const img = document.createElement("img");
+          img.src = localUrl(item.p);
+          img.alt = item.n;
+          img.onload = () => {
+            el.modalInfo.textContent = `${img.naturalWidth} x ${img.naturalHeight} px | ${formatBytes(item.b)}`;
+          };
+          el.modalInfo.textContent = formatBytes(item.b);
+          el.modalStage.appendChild(img);
+        }
 
-        const copyCdn = document.createElement("button");
-        copyCdn.type = "button";
-        copyCdn.className = "btn btn-primary";
-        copyCdn.textContent = "Copy jsDelivr URL";
-        copyCdn.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
+        const isStarred = state.bookmarks.paths.includes(item.p);
+        const bmBtn = document.createElement("button");
+        bmBtn.type = "button";
+        bmBtn.className = "action-btn";
+        bmBtn.textContent = isStarred ? "★ Starred" : "☆ Star";
+        bmBtn.addEventListener("click", () => {
+          togglePathBookmark(item.p);
+          bmBtn.textContent = state.bookmarks.paths.includes(item.p) ? "★ Starred" : "☆ Star";
+        });
 
-        const copyRaw = document.createElement("button");
-        copyRaw.type = "button";
-        copyRaw.className = "btn";
-        copyRaw.textContent = "Copy Raw URL";
-        copyRaw.addEventListener("click", () => copyText(rawGithubUrl(item.p), "GitHub Raw URL"));
+        const cdnBtn = document.createElement("button");
+        cdnBtn.type = "button";
+        cdnBtn.className = "action-btn primary";
+        cdnBtn.textContent = "Copy jsDelivr";
+        cdnBtn.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
+
+        const rawBtn = document.createElement("button");
+        rawBtn.type = "button";
+        rawBtn.className = "action-btn";
+        rawBtn.textContent = "Copy Raw";
+        rawBtn.addEventListener("click", () => copyText(rawUrl(item.p), "GitHub Raw URL"));
+
+        const pathBtn = document.createElement("button");
+        pathBtn.type = "button";
+        pathBtn.className = "action-btn";
+        pathBtn.textContent = "Copy Path";
+        pathBtn.addEventListener("click", () => copyText(item.p, "relative path"));
 
         const dl = document.createElement("a");
-        dl.className = "btn";
-        dl.href = src;
+        dl.className = "action-btn";
+        dl.href = localUrl(item.p);
         dl.download = item.n;
         dl.textContent = "Download";
 
-        el.modalActions.append(copyCdn, copyRaw, dl);
+        el.modalActions.append(bmBtn, cdnBtn, rawBtn, pathBtn, dl);
+
+        if (item.sp) {
+          const spBtn = document.createElement("button");
+          spBtn.type = "button";
+          spBtn.className = "action-btn";
+          spBtn.textContent = "Copy {{SpineViewer}}";
+          spBtn.addEventListener("click", () => copyText(spineSnippet(item.sp), "{{SpineViewer}}"));
+          el.modalActions.appendChild(spBtn);
+        }
+
         el.lightbox.classList.add("open");
       }
 
@@ -1053,6 +1542,641 @@
         el.lightbox.classList.remove("open");
         el.modalStage.innerHTML = "";
       }
+
+      // ================= VIEWS =================
+
+      function renderSearchResults(q) {
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matchChars = state.manifest.characters.filter((c) =>
+          terms.every((t) => (c.name + " " + c.id).toLowerCase().includes(t))
+        );
+        const matchItems = state.manifest.items.filter((it) =>
+          terms.every((t) => (it.p + " " + it.n).toLowerCase().includes(t))
+        );
+
+        const frag = document.createDocumentFragment();
+
+        if (matchChars.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Matching Characters (${matchChars.length})</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+          const wall = sec.querySelector(".char-wall");
+          for (const c of matchChars) wall.appendChild(makeCharTile(c));
+          frag.appendChild(sec);
+        }
+
+        const imgs = matchItems.filter((i) => i.t === "image" || i.t === "video");
+        const auds = matchItems.filter((i) => i.t === "audio");
+
+        if (imgs.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar navy"><span>Matching Images & Video (${imgs.length})</span><span>Showing up to 80</span></div><div class="section-body"><div class="tile-grid"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of imgs.slice(0, 80)) grid.appendChild(makeAssetTile(it));
+          frag.appendChild(sec);
+        }
+
+        if (auds.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Matching Voice & Audio (${auds.length})</span><span>Showing up to 40</span></div><div class="section-body"><div class="audio-grid"></div></div>`;
+          const grid = sec.querySelector(".audio-grid");
+          for (const it of auds.slice(0, 40)) {
+            const c = it.ch ? getChar(it.ch) : null;
+            grid.appendChild(makeAudioRow(it, c ? charAvatar(c) : null, c ? c.name : it.c));
+          }
+          frag.appendChild(sec);
+        }
+
+        if (!matchChars.length && !imgs.length && !auds.length) {
+          frag.appendChild(makeEmptyState("No assets matched \"" + q + "\". Try searching a character name like Serval, Severin, or Zero."));
+        }
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function makeCharTile(c, isActive = false) {
+        const tile = document.createElement("div");
+        tile.className = "char-tile" + (isActive ? " active" : "");
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "char-tile-img" + (c.portrait ? "" : " contain");
+        const img = document.createElement("img");
+        img.src = charAvatar(c);
+        img.alt = c.name;
+        img.loading = "lazy";
+        imgWrap.appendChild(img);
+
+        const badges = document.createElement("div");
+        badges.className = "char-tile-badges";
+        if (c.hasSpine) {
+          const b = document.createElement("span");
+          b.className = "tiny-dot spine";
+          b.textContent = "SP";
+          b.title = "Has live Spine rig";
+          badges.appendChild(b);
+        }
+        if (c.hasTidemark) {
+          const b2 = document.createElement("span");
+          b2.className = "tiny-dot";
+          b2.textContent = "2ND";
+          b2.title = "Has Signature Tidemark art";
+          badges.appendChild(b2);
+        }
+
+        const name = document.createElement("div");
+        name.className = "char-tile-name";
+        name.textContent = c.name;
+
+        tile.append(imgWrap, badges, name);
+        tile.addEventListener("click", () => openCharacter(c.id));
+        return tile;
+      }
+
+      function makeEmptyState(msg) {
+        const div = document.createElement("div");
+        div.className = "section-box mascot-empty";
+        div.innerHTML = `<img src="./chibi-idle/Piece_idle.webp" alt="" /><div>${msg}</div>`;
+        return div;
+      }
+
+      function renderIndex() {
+        const frag = document.createDocumentFragment();
+
+        // 1. Character Portrait Wall
+        const charSec = document.createElement("section");
+        charSec.className = "section-box";
+        charSec.innerHTML = `
+          <div class="section-bar">
+            <span>Characters (${state.manifest.characters.length})</span>
+            <span>Click any portrait to open their full asset hub</span>
+          </div>
+          <div class="section-body"><div class="char-wall"></div></div>
+        `;
+        const wall = charSec.querySelector(".char-wall");
+        for (const c of state.manifest.characters) {
+          wall.appendChild(makeCharTile(c));
+        }
+        frag.appendChild(charSec);
+
+        // 2. Non-Character Collections
+        const collections = [
+          { cat: "events", title: "Events & Key Art", thumb: "./events/keyart.png" },
+          { cat: "story-bg", title: "Story Backgrounds & CGs", thumb: "./story-bg/AVG_SCENE_023.webp" },
+          { cat: "gifts", title: "Affinity Gifts", thumb: "./gifts/820004_pipi_plush.png" },
+          { cat: "sprites", title: "UI & Sprites", thumb: "./sprites/fight-head/Fight_Role_Head_Serval_1.png" },
+          { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: "./fullart-skins/ServalSub1_FullArt-T.png" },
+          { cat: "chibi-idle", title: "All Chibi Idles", thumb: "./chibi-idle/Laimont_idle.webp" },
+          { cat: "tachie-archive", title: "NPC & Tachie Archive", thumb: "./tachie-archive/cangqi/Tachie_Cangqi.png" },
+          { cat: "videos", title: "Videos", thumb: "./events/td_keyart.png" }
+        ];
+
+        const catMap = Object.fromEntries(state.manifest.categories.map((x) => [x.id, x.count]));
+        const collSec = document.createElement("section");
+        collSec.className = "section-box";
+        collSec.innerHTML = `
+          <div class="section-bar navy">
+            <span>World, UI & Archive Collections</span>
+            <span>Browse dense galleries</span>
+          </div>
+          <div class="section-body"><div class="coll-grid"></div></div>
+        `;
+        const cgrid = collSec.querySelector(".coll-grid");
+        for (const col of collections) {
+          const cnt = catMap[col.cat] || 0;
+          if (!cnt) continue;
+          const tile = document.createElement("div");
+          tile.className = "coll-tile";
+          tile.innerHTML = `
+            <img src="${col.thumb}" alt="" loading="lazy" />
+            <div>
+              <div class="coll-tile-title">${col.title}</div>
+              <div class="coll-tile-sub">${cnt} files</div>
+            </div>
+          `;
+          tile.addEventListener("click", () => setView("gallery", { galleryCat: col.cat }));
+          cgrid.appendChild(tile);
+        }
+        frag.appendChild(collSec);
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function renderCharacter() {
+        const chars = state.manifest.characters;
+        const idx = Math.max(0, chars.findIndex((c) => c.id === state.charId));
+        const c = chars[idx];
+        const prev = chars[(idx - 1 + chars.length) % chars.length];
+        const next = chars[(idx + 1) % chars.length];
+
+        const items = state.manifest.items.filter((it) => it.ch === c.id);
+        const fullArt = items.filter((i) => i.c === "fullart-skins" || (i.c === "sprites" && i.s === "skin-display"));
+        const favorImgs = items.filter((i) => i.c === "favorcg" && i.t === "image");
+        const chibis = items.filter((i) => (i.c === "chibi-idle" || i.c === "chibi-animations") && i.t === "image");
+        const voices = items.filter((i) => i.t === "audio");
+        const extras = items.filter((i) =>
+          (i.c === "sprites" && i.s !== "skin-display") || i.c === "events"
+        );
+
+        // Group live Spine bundles in tachie/
+        const spineMap = new Map();
+        for (const it of items) {
+          if (it.c === "tachie" && it.sp) {
+            const key = it.sp.char;
+            if (!spineMap.has(key)) spineMap.set(key, { sp: it.sp, files: [], tex: null });
+            const grp = spineMap.get(key);
+            grp.files.push(it);
+            if (it.t === "image" && !grp.tex) grp.tex = it;
+          }
+        }
+
+        const frag = document.createDocumentFragment();
+
+        // Flanking prev/next + Character Hero Header
+        const head = document.createElement("div");
+        head.className = "dossier-head";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "flank-btn";
+        prevBtn.title = "Previous: " + prev.name;
+        prevBtn.innerHTML = `<img src="${charAvatar(prev)}" alt="${prev.name}" />`;
+        prevBtn.addEventListener("click", () => openCharacter(prev.id));
+
+        const card = document.createElement("div");
+        card.className = "dossier-card";
+        const starred = state.bookmarks.chars.includes(c.id);
+        const wikiHref = WIKI_BASE + "/" + encodeURIComponent(c.wiki);
+        card.innerHTML = `
+          <div class="dossier-id">
+            <img class="dossier-avatar" src="${charAvatar(c)}" alt="${c.name}" />
+            <div>
+              <h2 class="dossier-name">${c.name}</h2>
+              <div class="dossier-tags">
+                <span class="tag-chip accent">${items.length} Assets</span>
+                ${fullArt.length ? `<span class="tag-chip">${fullArt.length} Full Art</span>` : ""}
+                ${chibis.length ? `<span class="tag-chip">${chibis.length} Chibi</span>` : ""}
+                ${spineMap.size ? `<span class="tag-chip">${spineMap.size} Live Spine</span>` : ""}
+                ${voices.length ? `<span class="tag-chip">${voices.length} Voices</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="dossier-actions">
+            <button class="action-btn" id="starCharBtn" type="button">${starred ? "★ Bookmarked" : "☆ Bookmark"}</button>
+            <a class="action-btn primary" href="${wikiHref}" target="_blank" rel="noopener">Open Wiki Page</a>
+          </div>
+        `;
+        card.querySelector("#starCharBtn").addEventListener("click", (e) => {
+          toggleCharBookmark(c.id);
+          e.target.textContent = state.bookmarks.chars.includes(c.id) ? "★ Bookmarked" : "☆ Bookmark";
+        });
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "flank-btn";
+        nextBtn.title = "Next: " + next.name;
+        nextBtn.innerHTML = `<img src="${charAvatar(next)}" alt="${next.name}" />`;
+        nextBtn.addEventListener("click", () => openCharacter(next.id));
+
+        head.append(prevBtn, card, nextBtn);
+        frag.appendChild(head);
+
+        // Full Art & Tidemark
+        if (fullArt.length || favorImgs.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Full Art, Signature Tidemark & Favor CG</span><span>${fullArt.length + favorImgs.length}</span></div><div class="section-body"><div class="tile-grid large"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of [...fullArt, ...favorImgs]) grid.appendChild(makeAssetTile(it, "coral"));
+          frag.appendChild(sec);
+        }
+
+        // Chibi Idle & Animations
+        if (chibis.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar navy"><span>Chibi Idle & Battle Animations</span><span>${chibis.length}</span></div><div class="section-body"><div class="tile-grid compact"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of chibis) grid.appendChild(makeAssetTile(it));
+          frag.appendChild(sec);
+        }
+
+        // Live Spine Rigs
+        if (spineMap.size) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Live Spine Rigs (tachie/)</span><span>${spineMap.size} bundle${spineMap.size > 1 ? "s" : ""}</span></div><div class="section-body"><div class="spine-list"></div></div>`;
+          const list = sec.querySelector(".spine-list");
+          for (const [folder, grp] of spineMap.entries()) {
+            const box = document.createElement("div");
+            box.className = "spine-bundle";
+            if (grp.tex) {
+              const img = document.createElement("img");
+              img.className = "spine-thumb";
+              img.src = localUrl(grp.tex.p);
+              img.alt = folder;
+              img.addEventListener("click", () => openLightbox(grp.tex));
+              box.appendChild(img);
+            }
+            const info = document.createElement("div");
+            info.className = "spine-info";
+            info.innerHTML = `
+              <div class="spine-name">${folder}</div>
+              <div class="spine-files">${grp.sp.skel} + ${grp.sp.atlas}</div>
+              <div class="spine-btns"></div>
+            `;
+            const btns = info.querySelector(".spine-btns");
+            const cpTpl = document.createElement("button");
+            cpTpl.type = "button";
+            cpTpl.className = "action-btn primary";
+            cpTpl.textContent = "Copy {{SpineViewer}}";
+            cpTpl.addEventListener("click", () => copyText(spineSnippet(grp.sp), "{{SpineViewer}}"));
+            btns.appendChild(cpTpl);
+
+            for (const f of grp.files) {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "tiny-copy";
+              b.textContent = "." + f.e;
+              b.title = "Copy jsDelivr URL for " + f.n;
+              b.addEventListener("click", () => copyText(jsdelivrUrl(f.p), f.n + " CDN URL"));
+              btns.appendChild(b);
+            }
+            box.appendChild(info);
+            list.appendChild(box);
+          }
+          frag.appendChild(sec);
+        }
+
+        // Icons / Sprites
+        if (extras.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar navy"><span>Portraits & UI Icons</span><span>${extras.length}</span></div><div class="section-body"><div class="tile-grid compact"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of extras) grid.appendChild(makeAssetTile(it));
+          frag.appendChild(sec);
+        }
+
+        // Voice Lines
+        if (voices.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Voice Lines (${voices.length})</span><span>Click ▶ to play in Jukebox</span></div><div class="section-body"><div class="audio-grid"></div></div>`;
+          const grid = sec.querySelector(".audio-grid");
+          const av = charAvatar(c);
+          for (const it of voices) grid.appendChild(makeAudioRow(it, av, c.name + " Voice"));
+          frag.appendChild(sec);
+        }
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function renderGallery() {
+        const galleryCats = state.manifest.categories.filter((c) => c.id !== "audio");
+        if (!galleryCats.some((c) => c.id === state.galleryCat)) {
+          state.galleryCat = galleryCats[0].id;
+        }
+
+        const catItems = state.manifest.items.filter((i) => i.c === state.galleryCat);
+        const subs = Array.from(new Set(catItems.map((i) => i.s).filter(Boolean))).sort();
+        const filtered = state.gallerySub === "all"
+          ? catItems
+          : catItems.filter((i) => i.s === state.gallerySub);
+
+        const sec = document.createElement("section");
+        sec.className = "section-box";
+        const catObj = galleryCats.find((c) => c.id === state.galleryCat);
+        sec.innerHTML = `
+          <div class="section-bar navy">
+            <span>${catObj.label}</span>
+            <span>${filtered.length} files</span>
+          </div>
+          <div class="section-body">
+            <div class="gallery-toolbar" id="galTabs"></div>
+            <div class="tile-grid" id="galGrid"></div>
+            <div class="load-more-wrap" id="galMoreWrap" style="display:none;">
+              <button class="action-btn primary" id="galMoreBtn" type="button">Load More</button>
+            </div>
+          </div>
+        `;
+
+        const tabs = sec.querySelector("#galTabs");
+        for (const c of galleryCats) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "sub-tab" + (c.id === state.galleryCat ? " active" : "");
+          b.textContent = `${c.label} (${c.count})`;
+          b.addEventListener("click", () => {
+            state.galleryCat = c.id;
+            state.gallerySub = "all";
+            syncUrl();
+            renderGallery();
+          });
+          tabs.appendChild(b);
+        }
+
+        if (subs.length > 1) {
+          const sel = document.createElement("select");
+          sel.className = "select-box";
+          sel.innerHTML = `<option value="all">All Subfolders (${subs.length})</option>` +
+            subs.map((s) => `<option value="${s}"${s === state.gallerySub ? " selected" : ""}>${s}</option>`).join("");
+          sel.addEventListener("change", () => {
+            state.gallerySub = sel.value;
+            renderGallery();
+          });
+          tabs.appendChild(sel);
+        }
+
+        const grid = sec.querySelector("#galGrid");
+        if (state.galleryCat === "fullart-skins" || state.galleryCat === "story-bg" || state.galleryCat === "events") {
+          grid.classList.add("large");
+        } else if (state.galleryCat === "chibi-idle" || state.galleryCat === "chibi-animations" || state.galleryCat === "gifts" || state.galleryCat === "sprites") {
+          grid.classList.add("compact");
+        }
+
+        let shown = 0;
+        const moreWrap = sec.querySelector("#galMoreWrap");
+        const moreBtn = sec.querySelector("#galMoreBtn");
+
+        function appendBatch() {
+          const end = Math.min(shown + GALLERY_PAGE, filtered.length);
+          const f = document.createDocumentFragment();
+          for (let i = shown; i < end; i++) {
+            f.appendChild(makeAssetTile(filtered[i], state.galleryCat === "fullart-skins" ? "coral" : ""));
+          }
+          grid.appendChild(f);
+          shown = end;
+          if (shown < filtered.length) {
+            moreWrap.style.display = "block";
+            moreBtn.textContent = `Load More (${filtered.length - shown} remaining)`;
+          } else {
+            moreWrap.style.display = "none";
+          }
+        }
+        moreBtn.addEventListener("click", appendBatch);
+        appendBatch();
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(sec);
+      }
+
+      function renderJukebox() {
+        const audioChars = state.manifest.characters.filter((c) => c.audioCount > 0);
+        const npcVoices = state.manifest.items.filter((i) => i.p.startsWith("audio/NPCVoices/"));
+
+        const frag = document.createDocumentFragment();
+
+        // Portrait selector strip
+        const selSec = document.createElement("section");
+        selSec.className = "section-box";
+        selSec.innerHTML = `<div class="section-bar"><span>Voice Jukebox</span><span>Select a character or NPC Voices</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+        const wall = selSec.querySelector(".char-wall");
+
+        for (const c of audioChars) {
+          const t = makeCharTile(c, state.jukeboxChar === c.id);
+          t.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.jukeboxChar = c.id;
+            syncUrl();
+            renderJukebox();
+          }, true);
+          wall.appendChild(t);
+        }
+
+        if (npcVoices.length) {
+          const npcTile = document.createElement("div");
+          npcTile.className = "char-tile" + (state.jukeboxChar === "_npc" ? " active" : "");
+          npcTile.innerHTML = `
+            <div class="char-tile-img contain"><img src="./gifts/820006_old_ark_vinyl.png" alt="NPC Voices" /></div>
+            <div class="char-tile-name">NPC Voices</div>
+          `;
+          npcTile.addEventListener("click", () => {
+            state.jukeboxChar = "_npc";
+            syncUrl();
+            renderJukebox();
+          });
+          wall.appendChild(npcTile);
+        }
+        frag.appendChild(selSec);
+
+        // Track list
+        const tracks = state.jukeboxChar === "_npc"
+          ? npcVoices
+          : state.manifest.items.filter((i) => i.t === "audio" && i.ch === state.jukeboxChar);
+        const activeChar = state.jukeboxChar === "_npc" ? null : getChar(state.jukeboxChar);
+        const title = activeChar ? `${activeChar.name} Voice Lines` : "NPC Voice Lines";
+        const av = activeChar ? charAvatar(activeChar) : "./gifts/820006_old_ark_vinyl.png";
+
+        const trSec = document.createElement("section");
+        trSec.className = "section-box";
+        trSec.innerHTML = `<div class="section-bar navy"><span>${title}</span><span>${tracks.length} tracks</span></div><div class="section-body"><div class="audio-grid"></div></div>`;
+        const grid = trSec.querySelector(".audio-grid");
+        for (const it of tracks) grid.appendChild(makeAudioRow(it, av, title));
+        frag.appendChild(trSec);
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function renderBookmarks() {
+        const frag = document.createDocumentFragment();
+        const bmChars = state.bookmarks.chars
+          .map((cid) => state.manifest.characters.find((c) => c.id === cid))
+          .filter(Boolean);
+        const bmItems = state.bookmarks.paths
+          .map((p) => state.manifest.items.find((i) => i.p === p))
+          .filter(Boolean);
+
+        if (!bmChars.length && !bmItems.length) {
+          el.viewRoot.innerHTML = "";
+          el.viewRoot.appendChild(makeEmptyState("No bookmarks yet. Click ☆ Bookmark on any character or asset to pin it here."));
+          return;
+        }
+
+        if (bmChars.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Bookmarked Characters (${bmChars.length})</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+          const wall = sec.querySelector(".char-wall");
+          for (const c of bmChars) wall.appendChild(makeCharTile(c));
+          frag.appendChild(sec);
+        }
+
+        if (bmItems.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar navy"><span>Bookmarked Assets (${bmItems.length})</span></div><div class="section-body"><div class="tile-grid"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of bmItems) grid.appendChild(makeAssetTile(it));
+          frag.appendChild(sec);
+        }
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function renderHistory() {
+        if (!state.history.length) {
+          el.viewRoot.innerHTML = "";
+          el.viewRoot.appendChild(makeEmptyState("Your recently viewed characters and assets will show up here."));
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        const charHist = [];
+        const assetHist = [];
+        for (const h of state.history) {
+          if (h.kind === "char") {
+            const c = state.manifest.characters.find((x) => x.id === h.id);
+            if (c) charHist.push(c);
+          } else {
+            const it = state.manifest.items.find((x) => x.p === h.id);
+            if (it) assetHist.push(it);
+          }
+        }
+
+        if (charHist.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Recently Viewed Characters</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+          const wall = sec.querySelector(".char-wall");
+          for (const c of charHist) wall.appendChild(makeCharTile(c));
+          frag.appendChild(sec);
+        }
+
+        if (assetHist.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar navy"><span>Recently Viewed Assets</span></div><div class="section-body"><div class="tile-grid"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of assetHist) grid.appendChild(makeAssetTile(it));
+          frag.appendChild(sec);
+        }
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
+      function render() {
+        if (!state.manifest) return;
+        if (state.q.trim()) {
+          renderSearchResults(state.q);
+          return;
+        }
+        switch (state.view) {
+          case "character": renderCharacter(); break;
+          case "gallery": renderGallery(); break;
+          case "jukebox": renderJukebox(); break;
+          case "bookmarks": renderBookmarks(); break;
+          case "history": renderHistory(); break;
+          default: renderIndex();
+        }
+      }
+
+      // Wire events
+      el.homeCorner.addEventListener("click", () => {
+        state.q = "";
+        el.searchInput.value = "";
+        setView("index");
+      });
+
+      el.randomBtn.addEventListener("click", () => {
+        if (!state.manifest) return;
+        const chars = state.manifest.characters;
+        const pick = chars[Math.floor(Math.random() * chars.length)];
+        state.q = "";
+        el.searchInput.value = "";
+        openCharacter(pick.id);
+      });
+
+      el.navTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-tab");
+        if (!btn) return;
+        state.q = "";
+        el.searchInput.value = "";
+        setView(btn.dataset.view);
+      });
+
+      let searchTimer = null;
+      el.searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = el.searchInput.value;
+          syncUrl();
+          render();
+        }, 120);
+      });
+
+      el.clearSearchBtn.addEventListener("click", () => {
+        state.q = "";
+        el.searchInput.value = "";
+        syncUrl();
+        render();
+        el.searchInput.focus();
+      });
+
+      el.jbLoopBtn.addEventListener("click", () => {
+        el.jbAudio.loop = !el.jbAudio.loop;
+        el.jbLoopBtn.textContent = el.jbAudio.loop ? "Loop: On" : "Loop: Off";
+      });
+      el.jbCopyBtn.addEventListener("click", () => {
+        if (state.nowPlaying) copyText(jsdelivrUrl(state.nowPlaying.p), "jsDelivr URL");
+      });
+      el.jbCloseBtn.addEventListener("click", () => {
+        el.jbAudio.pause();
+        el.jukeboxBar.classList.remove("visible");
+      });
+
+      el.swatchRow.addEventListener("click", (e) => {
+        const sw = e.target.closest(".swatch");
+        if (!sw) return;
+        el.swatchRow.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
+        el.modalStage.className = "modal-stage " + sw.dataset.bg;
+      });
 
       el.modalClose.addEventListener("click", closeLightbox);
       el.lightbox.addEventListener("click", (e) => {
@@ -1062,64 +2186,24 @@
         if (e.key === "Escape") closeLightbox();
       });
 
-      // Filter listeners
-      let searchTimer = null;
-      el.searchInput.addEventListener("input", () => {
-        el.searchClear.classList.toggle("visible", !!el.searchInput.value);
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => {
-          state.q = el.searchInput.value;
-          applyFilters();
-        }, 120);
-      });
-
-      el.searchClear.addEventListener("click", () => {
-        el.searchInput.value = "";
-        el.searchClear.classList.remove("visible");
-        state.q = "";
-        applyFilters();
-        el.searchInput.focus();
-      });
-
-      el.typeGroup.addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
-        state.type = btn.dataset.type;
-        el.typeGroup.querySelectorAll(".seg-btn").forEach((b) =>
-          b.classList.toggle("active", b === btn)
-        );
-        applyFilters();
-      });
-
-      el.subcatSelect.addEventListener("change", () => {
-        state.subcat = el.subcatSelect.value;
-        applyFilters();
-      });
-
-      el.sortSelect.addEventListener("change", () => {
-        state.sort = el.sortSelect.value;
-        applyFilters();
-      });
-
-      el.loadMoreBtn.addEventListener("click", renderMore);
-
       // Boot
       fetch("./assets.json")
         .then((r) => {
-          if (!r.ok) throw new Error("Failed to load assets.json");
+          if (!r.ok) throw new Error("Could not load assets.json");
           return r.json();
         })
         .then((data) => {
           state.manifest = data;
-          el.manifestMeta.textContent = `${data.total.toLocaleString()} indexed assets | Updated ${data.generatedAt.slice(0, 10)}`;
-          readQueryParams();
-          updateSubcategories();
-          renderCategories();
-          applyFilters();
+          el.versionPill.innerHTML = `<strong>ZEAL v2.0</strong><br />${data.total.toLocaleString()} assets | ${data.generatedAt.slice(0, 10)}`;
+          updateBookmarkCount();
+          readUrl();
+          el.navTabs.querySelectorAll(".nav-tab").forEach((t) => {
+            t.classList.toggle("active", t.dataset.view === state.view);
+          });
+          render();
         })
         .catch((err) => {
-          el.manifestMeta.textContent = "Error loading manifest";
-          el.resultStats.textContent = err.message;
+          el.viewRoot.innerHTML = `<div class="section-box mascot-empty">${err.message}</div>`;
         });
     })();
   </script>

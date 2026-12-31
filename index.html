@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroERA Archive</title>
+  <title>ZeroERA Asset Archive</title>
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
   <style>
     :root {
@@ -64,14 +64,14 @@
     a { color: var(--coral); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Original ZeroERA Archive Header */
+    /* Original ZeroERA Asset Archive Header */
     .hero-banner {
       position: relative;
       background:
-        linear-gradient(115deg, rgba(19, 25, 39, 0.9) 0%, rgba(28, 34, 52, 0.78) 55%, rgba(62, 22, 34, 0.82) 100%),
+        linear-gradient(115deg, rgba(16, 22, 36, 0.92) 0%, rgba(25, 32, 50, 0.8) 54%, rgba(68, 22, 36, 0.84) 100%),
         url("./story-bg/AVG_SCENE_023.webp") center 32% / cover no-repeat;
       color: #ffffff;
-      padding: 14px 18px 16px;
+      padding: 13px 18px 16px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
@@ -95,21 +95,21 @@
       gap: 14px;
     }
 
-    /* Brand lockup with Zero's face on the left of the title logo */
+    /* Brand lockup with Zero's face directly on the left of the title logo */
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       cursor: pointer;
     }
 
     .zero-avatar-frame {
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       padding: 3px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--coral) 0%, var(--gold) 55%, var(--cyan) 100%);
-      box-shadow: 0 4px 14px rgba(255, 59, 78, 0.35);
+      box-shadow: 0 4px 14px rgba(255, 59, 78, 0.38);
       flex-shrink: 0;
       transition: transform 0.16s;
     }
@@ -130,7 +130,26 @@
     .logo-text-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
+    }
+
+    .logo-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd166;
+    }
+
+    .logo-eyebrow::before {
+      content: "";
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 100%);
     }
 
     .logo-wordmark {
@@ -138,53 +157,67 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 9px;
       line-height: 1;
     }
 
+    .logo-name-group {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
     .logo-zero {
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.7px;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
     .logo-era {
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: -0.6px;
-      background: linear-gradient(90deg, #ff4d5f 0%, #ff9f43 100%);
+      letter-spacing: -0.7px;
+      background: linear-gradient(90deg, #ff3b4e 0%, #ff7b54 55%, #ffb703 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       filter: drop-shadow(0 2px 6px rgba(255, 59, 78, 0.35));
     }
 
-    .logo-pill {
-      display: inline-block;
-      padding: 4px 10px;
+    .logo-badge {
+      display: inline-flex;
+      align-items: stretch;
       border-radius: 6px;
-      background: linear-gradient(105deg, var(--coral) 0%, #ff7b54 100%);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transform: skewX(-8deg);
-      box-shadow: 0 2px 8px rgba(255, 59, 78, 0.4);
+      overflow: hidden;
+      transform: skewX(-10deg);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .logo-pill span {
-      display: inline-block;
-      transform: skewX(8deg);
-    }
-
-    .logo-sub {
+    .logo-badge-asset {
+      background: rgba(15, 22, 36, 0.92);
+      color: var(--cyan);
+      padding: 4px 8px;
       font-size: 12px;
-      color: #c8d3e6;
-      font-weight: 600;
-      letter-spacing: 0.2px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo-badge-archive {
+      background: linear-gradient(105deg, var(--coral) 0%, #ff6b4a 100%);
+      color: #ffffff;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo-badge span {
+      display: inline-block;
+      transform: skewX(10deg);
     }
 
     .hero-right {
@@ -216,13 +249,6 @@
       border-color: var(--coral);
       color: #fff;
       text-decoration: none;
-    }
-
-    .hero-chibi {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
     .version-pill {
@@ -1148,7 +1174,6 @@
     }
 
     @media (max-width: 720px) {
-      .hero-chibi { display: none; }
       .dossier-head { grid-template-columns: 1fr; }
       .flank-btn { display: none; }
     }
@@ -1162,11 +1187,14 @@
           <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
         </div>
         <div class="logo-text-wrap">
+          <div class="logo-eyebrow">Scarlet Tide</div>
           <h1 class="logo-wordmark">
-            <span class="logo-zero">ZERO</span><span class="logo-era">ERA</span>
-            <span class="logo-pill"><span>Archive</span></span>
+            <span class="logo-name-group"><span class="logo-zero">ZERO</span><span class="logo-era">ERA</span></span>
+            <span class="logo-badge">
+              <span class="logo-badge-asset"><span>Asset</span></span>
+              <span class="logo-badge-archive"><span>Archive</span></span>
+            </span>
           </h1>
-          <div class="logo-sub">Scarlet Tide Asset, Spine &amp; Voice Database</div>
         </div>
       </div>
 
@@ -1176,10 +1204,9 @@
         <a class="tool-chip" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
         <a class="tool-chip" href="https://github.com/Ajikora/zeroera-wiki-assets" target="_blank" rel="noopener">GitHub</a>
         <div class="version-pill" id="versionPill">
-          <strong>ZeroERA Archive</strong><br />
+          <strong>ZeroERA Asset Archive</strong><br />
           Loading...
         </div>
-        <img class="hero-chibi" src="./chibi-idle/Zero_idle.webp" alt="" />
       </div>
     </div>
   </header>
@@ -1224,13 +1251,13 @@
     <div id="viewRoot">
       <div class="section-box mascot-empty">
         <img src="./chibi-idle/Zero_idle.webp" alt="" />
-        <div>Loading ZeroERA Archive...</div>
+        <div>Loading ZeroERA Asset Archive...</div>
       </div>
     </div>
 
     <footer class="archive-disclaimer">
       <div>
-        <strong>Source Disclaimer:</strong> All files currently hosted in ZeroERA Archive are datamined directly from game files. No external game sources (such as online resources) are currently used.
+        <strong>Source Disclaimer:</strong> All files currently hosted in ZeroERA Asset Archive are datamined directly from game files. No external game sources (such as online resources) are currently used.
       </div>
       <div>
         Maintained for <a href="https://zeroera.wiki" target="_blank" rel="noopener">Scarlet Tide: ZeroERA Wiki</a>
@@ -1277,7 +1304,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v4";
+      const MANIFEST_VER = "20261231v5";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 

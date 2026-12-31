@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroERA Wiki Asset Lookup</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #eef1f5;
+      --border: #dce1e8;
+      --text: #1b1f27;
+      --muted: #5f697a;
+      --accent: #e63946;
+      --accent-hover: #c92a37;
+      --accent-soft: rgba(230, 57, 70, 0.12);
+      --checker-a: #e8ecf1;
+      --checker-b: #f7f9fb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1218;
+      --surface: #171c25;
+      --surface-alt: #202735;
+      --border: #2b3446;
+      --text: #edf1f7;
+      --muted: #9aa5b8;
+      --accent: #ff4d5a;
+      --accent-hover: #ff6b76;
+      --accent-soft: rgba(255, 77, 90, 0.16);
+      --checker-a: #1a202c;
+      --checker-b: #232b3a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* Controls container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 18px 48px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+
+    .search-clear.visible { display: block; }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .select-input {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Category pills */
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .cat-pill .count {
+      font-size: 11px;
+      opacity: 0.78;
+      background: rgba(127, 127, 127, 0.16);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .cat-pill.active .count {
+      background: rgba(255, 255, 255, 0.22);
+      opacity: 1;
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .thumb {
+      height: 175px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-image:
+        linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: var(--checker-b);
+      cursor: pointer;
+    }
+
+    .thumb img {
+      max-width: 94%;
+      max-height: 94%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb.non-img {
+      background: var(--surface-alt);
+      cursor: default;
+      padding: 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .thumb video {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+    }
+
+    .thumb audio {
+      width: 100%;
+      max-width: 240px;
+      height: 36px;
+    }
+
+    .ext-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 18, 24, 0.78);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .spine-icon {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 16px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 650;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      flex: 1 1 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mini-btn.spine-btn {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      flex-basis: 100%;
+    }
+
+    .mini-btn.spine-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Pagination */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 15, 0.82);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .modal-stage {
+      flex: 1;
+      min-height: 260px;
+      max-height: 62vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: auto;
+      background-image:
+        linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: var(--checker-b);
+    }
+
+    .modal-stage img, .modal-stage video {
+      max-width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ZE</div>
+        <div>
+          <h1>ZeroERA Asset Lookup</h1>
+          <div class="brand-sub" id="manifestMeta">Loading manifest...</div>
+        </div>
+      </div>
+      <div class="header-links">
+        <a class="btn" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
+        <a class="btn" href="https://github.com/Ajikora/zeroera-wiki-assets" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn" id="themeToggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-row">
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search by character, filename, folder, or extension (e.g. serval, sub1, mp3)..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="seg-group" id="typeGroup" role="group" aria-label="Filter by media type">
+        <button class="seg-btn active" data-type="all" type="button">All</button>
+        <button class="seg-btn" data-type="image" type="button">Images</button>
+        <button class="seg-btn" data-type="audio" type="button">Audio</button>
+        <button class="seg-btn" data-type="video" type="button">Video</button>
+        <button class="seg-btn" data-type="spine" type="button">Spine</button>
+      </div>
+
+      <select id="subcatSelect" class="select-input" style="display:none;" aria-label="Filter by subfolder">
+        <option value="all">All Subfolders</option>
+      </select>
+
+      <select id="sortSelect" class="select-input" aria-label="Sort order">
+        <option value="name-asc">Name (A-Z)</option>
+        <option value="name-desc">Name (Z-A)</option>
+        <option value="size-desc">Size (Largest)</option>
+        <option value="size-asc">Size (Smallest)</option>
+      </select>
+    </div>
+
+    <div class="cat-bar" id="catBar"></div>
+
+    <div class="status-bar">
+      <span id="resultStats">Loading assets...</span>
+      <span id="cdnNote">Copy buttons output jsDelivr CDN, GitHub Raw, relative paths, or Wiki Spine templates.</span>
+    </div>
+
+    <div class="grid" id="assetGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      No assets match your current filter. Try clearing the search box or switching categories.
+    </div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn btn-primary" id="loadMoreBtn" type="button">Load More</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="btn" id="modalClose" type="button">Close</button>
+      </div>
+      <div class="modal-stage" id="modalStage"></div>
+      <div class="modal-foot">
+        <div id="modalInfo"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 80;
+      const state = {
+        manifest: null,
+        filtered: [],
+        shown: 0,
+        cat: "all",
+        subcat: "all",
+        type: "all",
+        sort: "name-asc",
+        q: ""
+      };
+
+      const el = {
+        manifestMeta: document.getElementById("manifestMeta"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        typeGroup: document.getElementById("typeGroup"),
+        subcatSelect: document.getElementById("subcatSelect"),
+        sortSelect: document.getElementById("sortSelect"),
+        catBar: document.getElementById("catBar"),
+        resultStats: document.getElementById("resultStats"),
+        assetGrid: document.getElementById("assetGrid"),
+        emptyState: document.getElementById("emptyState"),
+        loadMoreWrap: document.getElementById("loadMoreWrap"),
+        loadMoreBtn: document.getElementById("loadMoreBtn"),
+        themeToggle: document.getElementById("themeToggle"),
+        lightbox: document.getElementById("lightbox"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalStage: document.getElementById("modalStage"),
+        modalInfo: document.getElementById("modalInfo"),
+        modalActions: document.getElementById("modalActions"),
+        modalClose: document.getElementById("modalClose"),
+        toast: document.getElementById("toast")
+      };
+
+      // Theme persistence
+      const savedTheme = localStorage.getItem("ze-asset-theme") || "dark";
+      applyTheme(savedTheme);
+      el.themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("ze-asset-theme", next);
+      });
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1800);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied " + label);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("Copied " + label);
+        }
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function encodePath(relPath) {
+        return relPath.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function jsdelivrUrl(relPath) {
+        const repo = state.manifest.repo;
+        const branch = state.manifest.branch;
+        return `https://cdn.jsdelivr.net/gh/${repo}@${branch}/${encodePath(relPath)}`;
+      }
+
+      function rawGithubUrl(relPath) {
+        const repo = state.manifest.repo;
+        const branch = state.manifest.branch;
+        return `https://raw.githubusercontent.com/${repo}/${branch}/${encodePath(relPath)}`;
+      }
+
+      function localPreviewUrl(relPath) {
+        return "./" + encodePath(relPath);
+      }
+
+      function spineTemplateSnippet(sp) {
+        return [
+          "{{SpineViewer",
+          "  | type = " + sp.type,
+          "  | char = " + sp.char,
+          "  | json = " + sp.skel,
+          "  | atlas = " + sp.atlas,
+          "  | pma = true",
+          "}}"
+        ].join("\n");
+      }
+
+      function syncQueryParams() {
+        const params = new URLSearchParams();
+        if (state.cat !== "all") params.set("cat", state.cat);
+        if (state.subcat !== "all") params.set("sub", state.subcat);
+        if (state.type !== "all") params.set("type", state.type);
+        if (state.q) params.set("q", state.q);
+        const qs = params.toString();
+        const url = qs ? "?" + qs : window.location.pathname;
+        history.replaceState(null, "", url);
+      }
+
+      function readQueryParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("cat")) state.cat = params.get("cat");
+        if (params.get("sub")) state.subcat = params.get("sub");
+        if (params.get("type")) state.type = params.get("type");
+        if (params.get("q")) {
+          state.q = params.get("q");
+          el.searchInput.value = state.q;
+          el.searchClear.classList.toggle("visible", !!state.q);
+        }
+        el.typeGroup.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.type === state.type);
+        });
+      }
+
+      function renderCategories() {
+        el.catBar.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "cat-pill" + (state.cat === "all" ? " active" : "");
+        allBtn.innerHTML = `All <span class="count">${state.manifest.total}</span>`;
+        allBtn.addEventListener("click", () => {
+          state.cat = "all";
+          state.subcat = "all";
+          updateSubcategories();
+          renderCategories();
+          applyFilters();
+        });
+        el.catBar.appendChild(allBtn);
+
+        for (const c of state.manifest.categories) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-pill" + (state.cat === c.id ? " active" : "");
+          btn.innerHTML = `${c.label} <span class="count">${c.count}</span>`;
+          btn.addEventListener("click", () => {
+            state.cat = c.id;
+            state.subcat = "all";
+            updateSubcategories();
+            renderCategories();
+            applyFilters();
+          });
+          el.catBar.appendChild(btn);
+        }
+      }
+
+      function updateSubcategories() {
+        if (state.cat === "all") {
+          el.subcatSelect.style.display = "none";
+          return;
+        }
+        const subs = new Set();
+        for (const it of state.manifest.items) {
+          if (it.c === state.cat && it.s) subs.add(it.s);
+        }
+        if (subs.size <= 1) {
+          el.subcatSelect.style.display = "none";
+          return;
+        }
+        const sorted = Array.from(subs).sort((a, b) => a.localeCompare(b));
+        el.subcatSelect.innerHTML = '<option value="all">All Subfolders (' + sorted.length + ')</option>';
+        for (const s of sorted) {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          el.subcatSelect.appendChild(opt);
+        }
+        el.subcatSelect.value = sorted.includes(state.subcat) ? state.subcat : "all";
+        state.subcat = el.subcatSelect.value;
+        el.subcatSelect.style.display = "inline-block";
+      }
+
+      function applyFilters() {
+        syncQueryParams();
+        const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+        let list = state.manifest.items.filter((it) => {
+          if (state.cat !== "all" && it.c !== state.cat) return false;
+          if (state.subcat !== "all" && it.s !== state.subcat) return false;
+          if (state.type !== "all" && it.t !== state.type) return false;
+          if (terms.length) {
+            const hay = (it.p + " " + it.n).toLowerCase();
+            for (const term of terms) {
+              if (!hay.includes(term)) return false;
+            }
+          }
+          return true;
+        });
+
+        switch (state.sort) {
+          case "name-desc":
+            list.sort((a, b) => b.n.localeCompare(a.n));
+            break;
+          case "size-desc":
+            list.sort((a, b) => b.b - a.b);
+            break;
+          case "size-asc":
+            list.sort((a, b) => a.b - b.b);
+            break;
+          default:
+            list.sort((a, b) => a.p.localeCompare(b.p));
+        }
+
+        state.filtered = list;
+        state.shown = 0;
+        el.assetGrid.innerHTML = "";
+        renderMore();
+      }
+
+      function createCard(item) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb" + (item.t === "image" ? "" : " non-img");
+
+        const badge = document.createElement("span");
+        badge.className = "ext-badge";
+        badge.textContent = item.e || "file";
+        thumb.appendChild(badge);
+
+        const src = localPreviewUrl(item.p);
+
+        if (item.t === "image") {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = item.n;
+          img.loading = "lazy";
+          img.decoding = "async";
+          thumb.appendChild(img);
+          thumb.addEventListener("click", () => openLightbox(item));
+        } else if (item.t === "audio") {
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.preload = "none";
+          audio.src = src;
+          thumb.appendChild(audio);
+        } else if (item.t === "video") {
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "metadata";
+          video.src = src;
+          thumb.appendChild(video);
+        } else if (item.t === "spine") {
+          const icon = document.createElement("div");
+          icon.className = "spine-icon";
+          icon.textContent = item.e.toUpperCase();
+          thumb.appendChild(icon);
+        } else {
+          const icon = document.createElement("div");
+          icon.className = "spine-icon";
+          icon.textContent = "FILE";
+          thumb.appendChild(icon);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.n;
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        const folderLabel = item.s ? `${item.c}/${item.s}` : item.c;
+        meta.innerHTML = `<span>${folderLabel}</span><span>${formatBytes(item.b)}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const btnCdn = document.createElement("button");
+        btnCdn.type = "button";
+        btnCdn.className = "mini-btn";
+        btnCdn.textContent = "jsDelivr";
+        btnCdn.title = "Copy jsDelivr CDN URL";
+        btnCdn.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
+
+        const btnRaw = document.createElement("button");
+        btnRaw.type = "button";
+        btnRaw.className = "mini-btn";
+        btnRaw.textContent = "Raw";
+        btnRaw.title = "Copy GitHub Raw URL";
+        btnRaw.addEventListener("click", () => copyText(rawGithubUrl(item.p), "GitHub Raw URL"));
+
+        const btnPath = document.createElement("button");
+        btnPath.type = "button";
+        btnPath.className = "mini-btn";
+        btnPath.textContent = "Path";
+        btnPath.title = "Copy repo-relative path";
+        btnPath.addEventListener("click", () => copyText(item.p, "path"));
+
+        actions.append(btnCdn, btnRaw, btnPath);
+
+        if (item.sp) {
+          const btnSpine = document.createElement("button");
+          btnSpine.type = "button";
+          btnSpine.className = "mini-btn spine-btn";
+          btnSpine.textContent = "Copy {{SpineViewer}}";
+          btnSpine.addEventListener("click", () =>
+            copyText(spineTemplateSnippet(item.sp), "{{SpineViewer}} wikitext")
+          );
+          actions.appendChild(btnSpine);
+        }
+
+        body.append(title, meta, actions);
+        card.append(thumb, body);
+        return card;
+      }
+
+      function renderMore() {
+        const total = state.filtered.length;
+        if (total === 0) {
+          el.emptyState.style.display = "block";
+          el.loadMoreWrap.style.display = "none";
+          el.resultStats.textContent = "0 matching assets";
+          return;
+        }
+        el.emptyState.style.display = "none";
+
+        const nextEnd = Math.min(state.shown + PAGE_SIZE, total);
+        const frag = document.createDocumentFragment();
+        for (let i = state.shown; i < nextEnd; i++) {
+          frag.appendChild(createCard(state.filtered[i]));
+        }
+        el.assetGrid.appendChild(frag);
+        state.shown = nextEnd;
+
+        el.resultStats.textContent = `Showing ${state.shown.toLocaleString()} of ${total.toLocaleString()} matching assets`;
+        if (state.shown < total) {
+          el.loadMoreWrap.style.display = "block";
+          el.loadMoreBtn.textContent = `Load More (${(total - state.shown).toLocaleString()} remaining)`;
+        } else {
+          el.loadMoreWrap.style.display = "none";
+        }
+      }
+
+      function openLightbox(item) {
+        el.modalTitle.textContent = item.p;
+        el.modalStage.innerHTML = "";
+        el.modalActions.innerHTML = "";
+
+        const src = localPreviewUrl(item.p);
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = item.n;
+        img.onload = () => {
+          el.modalInfo.textContent = `${img.naturalWidth} x ${img.naturalHeight} px | ${formatBytes(item.b)}`;
+        };
+        el.modalInfo.textContent = formatBytes(item.b);
+        el.modalStage.appendChild(img);
+
+        const copyCdn = document.createElement("button");
+        copyCdn.type = "button";
+        copyCdn.className = "btn btn-primary";
+        copyCdn.textContent = "Copy jsDelivr URL";
+        copyCdn.addEventListener("click", () => copyText(jsdelivrUrl(item.p), "jsDelivr URL"));
+
+        const copyRaw = document.createElement("button");
+        copyRaw.type = "button";
+        copyRaw.className = "btn";
+        copyRaw.textContent = "Copy Raw URL";
+        copyRaw.addEventListener("click", () => copyText(rawGithubUrl(item.p), "GitHub Raw URL"));
+
+        const dl = document.createElement("a");
+        dl.className = "btn";
+        dl.href = src;
+        dl.download = item.n;
+        dl.textContent = "Download";
+
+        el.modalActions.append(copyCdn, copyRaw, dl);
+        el.lightbox.classList.add("open");
+      }
+
+      function closeLightbox() {
+        el.lightbox.classList.remove("open");
+        el.modalStage.innerHTML = "";
+      }
+
+      el.modalClose.addEventListener("click", closeLightbox);
+      el.lightbox.addEventListener("click", (e) => {
+        if (e.target === el.lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // Filter listeners
+      let searchTimer = null;
+      el.searchInput.addEventListener("input", () => {
+        el.searchClear.classList.toggle("visible", !!el.searchInput.value);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = el.searchInput.value;
+          applyFilters();
+        }, 120);
+      });
+
+      el.searchClear.addEventListener("click", () => {
+        el.searchInput.value = "";
+        el.searchClear.classList.remove("visible");
+        state.q = "";
+        applyFilters();
+        el.searchInput.focus();
+      });
+
+      el.typeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.type = btn.dataset.type;
+        el.typeGroup.querySelectorAll(".seg-btn").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        applyFilters();
+      });
+
+      el.subcatSelect.addEventListener("change", () => {
+        state.subcat = el.subcatSelect.value;
+        applyFilters();
+      });
+
+      el.sortSelect.addEventListener("change", () => {
+        state.sort = el.sortSelect.value;
+        applyFilters();
+      });
+
+      el.loadMoreBtn.addEventListener("click", renderMore);
+
+      // Boot
+      fetch("./assets.json")
+        .then((r) => {
+          if (!r.ok) throw new Error("Failed to load assets.json");
+          return r.json();
+        })
+        .then((data) => {
+          state.manifest = data;
+          el.manifestMeta.textContent = `${data.total.toLocaleString()} indexed assets | Updated ${data.generatedAt.slice(0, 10)}`;
+          readQueryParams();
+          updateSubcategories();
+          renderCategories();
+          applyFilters();
+        })
+        .catch((err) => {
+          el.manifestMeta.textContent = "Error loading manifest";
+          el.resultStats.textContent = err.message;
+        });
+    })();
+  </script>
+</body>
+</html>

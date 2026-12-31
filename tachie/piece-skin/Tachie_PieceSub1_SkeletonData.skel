@@ -1,1 +1,0 @@
-{"skeleton":{"hash":"kDXaD2SCZMI","spine":"4.2.38","x":-1930.85,"y":-372.5,"width":3906,"height":3710,"images":"./images/","audio":"./audio"},"bones":[{"name":"root"}],"slots":[{"name":"image","bone":"root","attachment":"image"}],"skins":[{"name":"default","attachments":{"image":{"image":{"x":22.15,"y":1482.5,"width":3906,"height":3710}}}}],"animations":{"animation":{}}}

@@ -1,12 +1,12 @@
 /**
  * ZeroERA Spine 4.2 Viewer Script
- * Works both on GitHub Pages (zeroera-wiki-assets) and on zeroera.wiki (MediaWiki Common.js).
+ * Works both on GitHub Pages (zeroera-asset-archive) and on zeroera.wiki (MediaWiki Common.js).
  * Note: ZeroERA uses Spine 4.2 rigs (.skel / .json + .atlas + .png), not Live2D Cubism (.moc3).
  */
 (function (global) {
   "use strict";
 
-  var DEFAULT_CDN_BASE = "https://cdn.jsdelivr.net/gh/Ajikora/zeroera-wiki-assets@main";
+  var DEFAULT_CDN_BASE = "https://cdn.jsdelivr.net/gh/Ajikora/zeroera-asset-archive@main";
   var SPINE_PLAYER_VER = "4.2.43";
   var SPINE_JS = "https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@" + SPINE_PLAYER_VER + "/dist/iife/spine-player.js";
   var SPINE_CSS = "https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@" + SPINE_PLAYER_VER + "/dist/spine-player.css";

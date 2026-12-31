@@ -1,12 +1,12 @@
 /**
  * ZeroERA Live2D Cubism 4 Viewer Script
  * Loads PixiJS + Live2D Cubism Core + pixi-live2d-display (cubism4) and renders .moc3 / .model3.json rigs.
- * Works on GitHub Pages (zeroera-wiki-assets) and on zeroera.wiki (MediaWiki Common.js).
+ * Works on GitHub Pages (zeroera-asset-archive) and on zeroera.wiki (MediaWiki Common.js).
  */
 (function (global) {
   "use strict";
 
-  var DEFAULT_CDN_BASE = "https://cdn.jsdelivr.net/gh/Ajikora/zeroera-wiki-assets@main";
+  var DEFAULT_CDN_BASE = "https://cdn.jsdelivr.net/gh/Ajikora/zeroera-asset-archive@main";
   var runtimePromise = null;
 
   function loadScriptOnce(src) {

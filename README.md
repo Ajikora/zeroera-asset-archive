@@ -1,4 +1,4 @@
-# zeroera-wiki-assets
+# zeroera-asset-archive
 
 Static assets hosted for [zeroera.wiki](https://zeroera.wiki) (Scarlet Tide: ZeroERA Wiki).
 

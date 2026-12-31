@@ -267,7 +267,7 @@ def build():
             })
 
     manifest = {
-        "repo": "Ajikora/zeroera-wiki-assets",
+        "repo": "Ajikora/zeroera-asset-archive",
         "branch": "main",
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total": len(items),

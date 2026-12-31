@@ -885,18 +885,41 @@
     }
 
     .play-btn {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: none;
-      background: var(--coral);
+      border: 2px solid #181c26;
+      background: #ff3b4e;
       color: #fff;
-      font-size: 11px;
-      font-weight: 900;
+      padding: 0;
       cursor: pointer;
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s, transform 0.12s, box-shadow 0.14s;
+    }
+
+    .play-btn:hover {
+      background: #e62e40;
+      transform: scale(1.06);
+    }
+
+    .play-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .audio-row.playing .play-btn {
+      background: #c9242b;
+      border-color: #181c26;
+      box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.34);
+    }
+
+    [data-theme="dark"] .play-btn,
+    [data-theme="dark"] .audio-row.playing .play-btn {
+      border-color: #0b0d12;
     }
 
     .audio-name {
@@ -1681,8 +1704,31 @@
         return box;
       }
 
+      const PLAY_ICON_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="5,3 13.2,8 5,13" fill="#ffffff"/></svg>';
+      const STOP_ICON_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1.6" fill="#ffffff"/></svg>';
+
+      function syncPlayingButtons() {
+        const activePath = (state.nowPlaying && !el.jbAudio.paused && !el.jbAudio.ended) ? state.nowPlaying.p : null;
+        document.querySelectorAll(".audio-row").forEach((r) => {
+          const isPlaying = !!(activePath && r.dataset.path === activePath);
+          r.classList.toggle("playing", isPlaying);
+          const btn = r.querySelector(".play-btn");
+          if (btn) {
+            btn.innerHTML = isPlaying ? STOP_ICON_SVG : PLAY_ICON_SVG;
+            btn.title = isPlaying ? "Stop" : "Play";
+            btn.setAttribute("aria-label", isPlaying ? "Stop" : "Play");
+          }
+        });
+      }
+
       // Audio playback in sticky Jukebox bar
       function playTrack(item, avatarSrc, subLabel) {
+        if (state.nowPlaying && state.nowPlaying.p === item.p && !el.jbAudio.paused && !el.jbAudio.ended) {
+          el.jbAudio.pause();
+          el.jbAudio.currentTime = 0;
+          syncPlayingButtons();
+          return;
+        }
         state.nowPlaying = item;
         el.jbAvatar.src = avatarSrc || "./gifts/820006_old_ark_vinyl.png";
         el.jbTitle.textContent = item.n;
@@ -1690,21 +1736,21 @@
         el.jbAudio.src = localUrl(item.p);
         el.jbAudio.play().catch(() => {});
         el.jukeboxBar.classList.add("visible");
-        document.querySelectorAll(".audio-row").forEach((r) => {
-          r.classList.toggle("playing", r.dataset.path === item.p);
-        });
+        syncPlayingButtons();
       }
 
       function makeAudioRow(item, avatarSrc, subLabel) {
+        const isPlaying = !!(state.nowPlaying && state.nowPlaying.p === item.p && !el.jbAudio.paused && !el.jbAudio.ended);
         const row = document.createElement("div");
-        row.className = "audio-row" + (state.nowPlaying && state.nowPlaying.p === item.p ? " playing" : "");
+        row.className = "audio-row" + (isPlaying ? " playing" : "");
         row.dataset.path = item.p;
 
         const play = document.createElement("button");
         play.type = "button";
         play.className = "play-btn";
-        play.textContent = "▶";
-        play.title = "Play";
+        play.innerHTML = isPlaying ? STOP_ICON_SVG : PLAY_ICON_SVG;
+        play.title = isPlaying ? "Stop" : "Play";
+        play.setAttribute("aria-label", isPlaying ? "Stop" : "Play");
         play.addEventListener("click", () => playTrack(item, avatarSrc, subLabel));
 
         const name = document.createElement("div");
@@ -2583,8 +2629,13 @@
       });
       el.jbCloseBtn.addEventListener("click", () => {
         el.jbAudio.pause();
+        el.jbAudio.currentTime = 0;
         el.jukeboxBar.classList.remove("visible");
+        syncPlayingButtons();
       });
+      el.jbAudio.addEventListener("play", syncPlayingButtons);
+      el.jbAudio.addEventListener("pause", syncPlayingButtons);
+      el.jbAudio.addEventListener("ended", syncPlayingButtons);
 
       el.swatchRow.addEventListener("click", (e) => {
         const sw = e.target.closest(".swatch");

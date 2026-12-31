@@ -235,6 +235,11 @@
       box-shadow: 0 0 0 3px var(--coral-soft);
     }
 
+    .search-box::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
     .icon-sq-btn {
       width: 38px;
       height: 38px;
@@ -245,9 +250,13 @@
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      display: grid;
+      display: none;
       place-items: center;
       flex-shrink: 0;
+    }
+
+    .icon-sq-btn.visible {
+      display: grid;
     }
 
     .icon-sq-btn:hover {
@@ -2578,10 +2587,15 @@
         }
       }
 
+      function syncClearBtn() {
+        el.clearSearchBtn.classList.toggle("visible", el.searchInput.value.length > 0);
+      }
+
       // Wire events
       el.homeBrand.addEventListener("click", () => {
         state.q = "";
         el.searchInput.value = "";
+        syncClearBtn();
         setView("index");
       });
 
@@ -2591,6 +2605,7 @@
         const pick = chars[Math.floor(Math.random() * chars.length)];
         state.q = "";
         el.searchInput.value = "";
+        syncClearBtn();
         openCharacter(pick.id);
       });
 
@@ -2599,11 +2614,13 @@
         if (!btn) return;
         state.q = "";
         el.searchInput.value = "";
+        syncClearBtn();
         setView(btn.dataset.view);
       });
 
       let searchTimer = null;
       el.searchInput.addEventListener("input", () => {
+        syncClearBtn();
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
           state.q = el.searchInput.value;
@@ -2615,6 +2632,7 @@
       el.clearSearchBtn.addEventListener("click", () => {
         state.q = "";
         el.searchInput.value = "";
+        syncClearBtn();
         syncUrl();
         render();
         el.searchInput.focus();
@@ -2669,6 +2687,7 @@
           el.versionPill.innerHTML = `<strong>${data.total.toLocaleString()}</strong> files | Updated ${data.generatedAt.slice(0, 10)}`;
           updateBookmarkCount();
           readUrl();
+          syncClearBtn();
           el.navTabs.querySelectorAll(".nav-tab").forEach((t) => {
             t.classList.toggle("active", t.dataset.view === state.view);
           });

@@ -1,0 +1,241 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroup",
+			"Name": "眼　开闭"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "ParamGroup",
+			"Name": "眼睛物理 I"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "ParamGroup",
+			"Name": "眼睛物理 II"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "ParamGroup",
+			"Name": "眼睛物理 III"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "ParamGroup",
+			"Name": "头发物理 I"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "ParamGroup",
+			"Name": "头发物理 II"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "ParamGroup",
+			"Name": "头发物理 III"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "ParamGroup",
+			"Name": "头"
+		},
+		{
+			"Id": "Param12",
+			"GroupId": "ParamGroup",
+			"Name": "手 L"
+		},
+		{
+			"Id": "Param13",
+			"GroupId": "ParamGroup",
+			"Name": "手 R"
+		},
+		{
+			"Id": "Param11",
+			"GroupId": "ParamGroup",
+			"Name": "身体 X"
+		},
+		{
+			"Id": "Param14",
+			"GroupId": "ParamGroup",
+			"Name": "身体 Y"
+		},
+		{
+			"Id": "Param8",
+			"GroupId": "ParamGroup",
+			"Name": "衣物物理 X I"
+		},
+		{
+			"Id": "Param9",
+			"GroupId": "ParamGroup",
+			"Name": "衣物物理 X II"
+		},
+		{
+			"Id": "Param10",
+			"GroupId": "ParamGroup",
+			"Name": "衣物物理 Y"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroup",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param15",
+			"GroupId": "ParamGroup",
+			"Name": "尾巴 1"
+		},
+		{
+			"Id": "Param16",
+			"GroupId": "ParamGroup",
+			"Name": "尾巴 2"
+		},
+		{
+			"Id": "Param17",
+			"GroupId": "ParamGroup",
+			"Name": "尾巴 3"
+		},
+		{
+			"Id": "Param18",
+			"GroupId": "ParamGroup",
+			"Name": "嘴"
+		},
+		{
+			"Id": "Param19",
+			"GroupId": "ParamGroup",
+			"Name": "惊讶"
+		},
+		{
+			"Id": "Param20",
+			"GroupId": "ParamGroup2",
+			"Name": "sunny"
+		},
+		{
+			"Id": "Param22",
+			"GroupId": "ParamGroup2",
+			"Name": "shine"
+		},
+		{
+			"Id": "Param21",
+			"GroupId": "ParamGroup2",
+			"Name": "shake"
+		},
+		{
+			"Id": "Param23",
+			"GroupId": "ParamGroup2",
+			"Name": "plant shake"
+		},
+		{
+			"Id": "Param24",
+			"GroupId": "ParamGroup2",
+			"Name": "plant shake"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "Character"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "Background"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "Character"
+		},
+		{
+			"Id": "Background",
+			"Name": "Background"
+		},
+		{
+			"Id": "Part2",
+			"Name": "R Sleeve Pillow"
+		},
+		{
+			"Id": "Chick",
+			"Name": "Chick"
+		},
+		{
+			"Id": "Part3",
+			"Name": "L Pocket"
+		},
+		{
+			"Id": "Part4",
+			"Name": "L Sleeve"
+		},
+		{
+			"Id": "Hat",
+			"Name": "Hat"
+		},
+		{
+			"Id": "Head",
+			"Name": "Head"
+		},
+		{
+			"Id": "Part6",
+			"Name": "Body"
+		},
+		{
+			"Id": "Pants",
+			"Name": "Pants"
+		},
+		{
+			"Id": "Part7",
+			"Name": "R Leg"
+		},
+		{
+			"Id": "Part8",
+			"Name": "L Leg"
+		},
+		{
+			"Id": "Part9",
+			"Name": "Tail Rear Clothing"
+		},
+		{
+			"Id": "Background_2",
+			"Name": "Background_2"
+		},
+		{
+			"Id": "Part14",
+			"Name": "front hair"
+		},
+		{
+			"Id": "Part5",
+			"Name": "Front Hair Shadow"
+		},
+		{
+			"Id": "Part15",
+			"Name": "back hair"
+		},
+		{
+			"Id": "Part10",
+			"Name": "Pillow / Rug"
+		},
+		{
+			"Id": "Part12",
+			"Name": "R Potted Plant"
+		},
+		{
+			"Id": "Part13",
+			"Name": "L Potted Plant"
+		},
+		{
+			"Id": "Bed",
+			"Name": "Bed"
+		},
+		{
+			"Id": "Lamp",
+			"Name": "Lamp"
+		},
+		{
+			"Id": "Part11",
+			"Name": "Pillow"
+		}
+	]
+}

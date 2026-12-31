@@ -1,0 +1,246 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "眨眼"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "身体 1"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "身体 2"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "头发 1"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "头发 2"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "",
+			"Name": "衣服 1"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "",
+			"Name": "衣服 2"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼　开闭"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "",
+			"Name": "左眼　微笑"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "",
+			"Name": "右眼　微笑"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "眼珠 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "眼珠 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "左眉上下"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "右眉　上下"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "",
+			"Name": "左眉　左右"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "",
+			"Name": "右眉　左右"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "",
+			"Name": "左眉　角度"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "",
+			"Name": "右眉　角度"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "",
+			"Name": "左眉　変形"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "",
+			"Name": "右眉　変形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "嘴　变形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "嘴　张开和闭合"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "",
+			"Name": "脸颊泛红"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "身体旋转　X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "身体旋转　Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "身体旋转　Z"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "摇动 前发"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "",
+			"Name": "摇动 侧发"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "",
+			"Name": "摇动 后发"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "head",
+			"Name": "head"
+		},
+		{
+			"Id": "suit_L",
+			"Name": "suit_L"
+		},
+		{
+			"Id": "Part",
+			"Name": "hair ends"
+		},
+		{
+			"Id": "suit_R",
+			"Name": "suit_R"
+		},
+		{
+			"Id": "belt",
+			"Name": "belt"
+		},
+		{
+			"Id": "lining_L",
+			"Name": "lining_L"
+		},
+		{
+			"Id": "leg",
+			"Name": "leg"
+		},
+		{
+			"Id": "arm_R",
+			"Name": "arm_R"
+		},
+		{
+			"Id": "cap",
+			"Name": "cap"
+		},
+		{
+			"Id": "hair_up_R",
+			"Name": "hair_up_R"
+		},
+		{
+			"Id": "hair_up_L",
+			"Name": "hair_up_L"
+		},
+		{
+			"Id": "beard",
+			"Name": "beard"
+		},
+		{
+			"Id": "eye_jm_L",
+			"Name": "eye_jm_L"
+		},
+		{
+			"Id": "eye_jm_R",
+			"Name": "eye_jm_R"
+		},
+		{
+			"Id": "suit_L_lapel",
+			"Name": "suit_L_lapel"
+		},
+		{
+			"Id": "arm_L",
+			"Name": "arm_L"
+		},
+		{
+			"Id": "hand_R",
+			"Name": "hand_R"
+		}
+	]
+}

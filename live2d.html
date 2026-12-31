@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroERA Live2D Cubism 4 Viewer</title>
+  <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
+  <style>
+    :root {
+      --bg: #101218;
+      --panel: #181c26;
+      --panel-2: #202634;
+      --border: #2c3547;
+      --text: #eef2f8;
+      --muted: #98a4ba;
+      --coral: #ff3b4e;
+      --coral-dark: #d42235;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 3px solid var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.4);
+      object-fit: cover;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .brand span {
+      color: #ff6b78;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 18px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    select, button, a.btn {
+      background: #11151f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    select:hover, button:hover, a.btn:hover {
+      border-color: var(--coral);
+    }
+    button.primary {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    button.primary:hover {
+      background: var(--coral-dark);
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .stage-wrap {
+      width: min(96vw, 1080px);
+      height: min(76vh, 720px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        linear-gradient(45deg, #1d2330 25%, transparent 25%),
+        linear-gradient(-45deg, #1d2330 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1d2330 75%),
+        linear-gradient(-45deg, transparent 75%, #1d2330 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      background-color: #151923;
+    }
+    .stage-wrap.bg-light { background: #f5f7fb; }
+    .stage-wrap.bg-dark { background: #0c0e14; }
+    .stage-wrap.bg-green { background: #00d936; }
+    .stage-wrap.bg-blue { background: #0095ff; }
+    .stage-wrap canvas {
+      display: block;
+    }
+    #status {
+      padding: 0 18px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">
+      <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
+      <h1>ZeroERA <span>Live2D Cubism 4 Viewer</span></h1>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a class="btn" href="./viewer.html">Spine 4.2 Viewer</a>
+      <a class="btn" href="./index.html">Back to Archive</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label>Model
+      <select id="modelSelect"></select>
+    </label>
+    <button id="motionBtn" class="primary" type="button">Play Idle</button>
+    <button id="resetBtn" type="button">Reset</button>
+    <button id="zoomInBtn" type="button">Zoom +</button>
+    <button id="zoomOutBtn" type="button">Zoom -</button>
+    <label>BG
+      <select id="bgSelect">
+        <option value="checker" selected>Checker</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+      </select>
+    </label>
+    <button id="shotBtn" type="button">Save PNG</button>
+    <button id="copySnippetBtn" type="button">Copy {{Live2DViewer}}</button>
+  </div>
+
+  <main>
+    <div id="stageWrap" class="stage-wrap"></div>
+  </main>
+  <div id="status">Loading Live2D Cubism 4 models...</div>
+
+  <script src="./lib/pixi.min.js"></script>
+  <script src="./lib/live2dcubismcore.min.js"></script>
+  <script src="./lib/cubism4.min.js"></script>
+  <script>
+    (function () {
+      var modelSelect = document.getElementById("modelSelect");
+      var motionBtn = document.getElementById("motionBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var zoomInBtn = document.getElementById("zoomInBtn");
+      var zoomOutBtn = document.getElementById("zoomOutBtn");
+      var bgSelect = document.getElementById("bgSelect");
+      var shotBtn = document.getElementById("shotBtn");
+      var copySnippetBtn = document.getElementById("copySnippetBtn");
+      var stageWrap = document.getElementById("stageWrap");
+      var statusEl = document.getElementById("status");
+
+      var LABELS = {
+        Tachie_Sacador: "Sacador (Base)",
+        Tachie_LaimontSub1: "Laimont (2nd Art / Sub1)",
+        Tachie_ScorpionSub1: "Paracel / Scorpion (2nd Art / Sub1)",
+        Tachie_Yuri: "Yuri (NPC)"
+      };
+
+      var app = new PIXI.Application({
+        resizeTo: stageWrap,
+        backgroundAlpha: 0,
+        antialias: true,
+        preserveDrawingBuffer: true
+      });
+      stageWrap.appendChild(app.view);
+
+      var model = null;
+      var currentName = "";
+
+      function fit() {
+        if (!model) return;
+        var w = app.renderer.width;
+        var h = app.renderer.height;
+        model.scale.set(1);
+        model.position.set(0, 0);
+        var b = model.getLocalBounds();
+        if (!b.width || !b.height) return;
+        var scale = Math.min((w * 0.92) / b.width, (h * 0.92) / b.height);
+        model.scale.set(scale);
+        model.x = w / 2 - (b.x + b.width / 2) * scale;
+        model.y = h / 2 - (b.y + b.height / 2) * scale;
+      }
+
+      function playIdle() {
+        if (!model) return;
+        try {
+          model.motion("Idle").catch(function () {});
+        } catch (e) {}
+      }
+
+      async function loadModel(name) {
+        currentName = name;
+        history.replaceState(null, "", "?m=" + encodeURIComponent(name));
+        statusEl.textContent = "Loading " + (LABELS[name] || name) + "...";
+        if (model) {
+          app.stage.removeChild(model);
+          model.destroy();
+          model = null;
+        }
+        try {
+          var m = await PIXI.live2d.Live2DModel.from("./live2d/" + encodeURIComponent(name) + "/" + encodeURIComponent(name) + ".model3.json", {
+            autoInteract: true
+          });
+          model = m;
+          app.stage.addChild(m);
+          fit();
+          playIdle();
+          statusEl.textContent = (LABELS[name] || name) + " loaded (Live2D Cubism 4). Drag cursor over the stage to look around.";
+        } catch (err) {
+          console.error(err);
+          statusEl.textContent = "Failed to load " + name + ": " + (err && err.message ? err.message : err);
+        }
+      }
+
+      modelSelect.addEventListener("change", function () {
+        loadModel(modelSelect.value);
+      });
+      motionBtn.addEventListener("click", playIdle);
+      resetBtn.addEventListener("click", function () {
+        if (model && model.internalModel && model.internalModel.coreModel) {
+          try { model.internalModel.coreModel.setParameterValueById("ParamAngleX", 0); } catch (e) {}
+        }
+        fit();
+      });
+      zoomInBtn.addEventListener("click", function () {
+        if (model) model.scale.set(model.scale.x * 1.15);
+      });
+      zoomOutBtn.addEventListener("click", function () {
+        if (model) model.scale.set(model.scale.x / 1.15);
+      });
+      bgSelect.addEventListener("change", function () {
+        var v = bgSelect.value;
+        stageWrap.className = "stage-wrap" + (v !== "checker" ? " bg-" + v : "");
+      });
+      shotBtn.addEventListener("click", function () {
+        var url = app.view.toDataURL("image/png");
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = (currentName || "live2d") + ".png";
+        a.click();
+      });
+      copySnippetBtn.addEventListener("click", function () {
+        if (!currentName) return;
+        var snippet = [
+          "{{Live2DViewer",
+          "  | model = " + currentName,
+          "}}"
+        ].join("\n");
+        navigator.clipboard.writeText(snippet).then(function () {
+          statusEl.textContent = "Copied {{Live2DViewer}} snippet for " + currentName;
+        }).catch(function () {});
+      });
+      window.addEventListener("resize", function () {
+        setTimeout(fit, 60);
+      });
+
+      fetch("./live2d/models.json")
+        .then(function (r) { return r.json(); })
+        .then(function (models) {
+          modelSelect.innerHTML = "";
+          models.forEach(function (name) {
+            var opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = LABELS[name] || name;
+            modelSelect.appendChild(opt);
+          });
+          var params = new URLSearchParams(window.location.search);
+          var req = params.get("m");
+          var start = (req && models.indexOf(req) !== -1) ? req : models[0];
+          modelSelect.value = start;
+          loadModel(start);
+        })
+        .catch(function (err) {
+          statusEl.textContent = "Failed to load live2d/models.json: " + err.message;
+        });
+    })();
+  </script>
+</body>
+</html>

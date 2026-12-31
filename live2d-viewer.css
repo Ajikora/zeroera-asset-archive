@@ -1,0 +1,83 @@
+.ze-l2d-widget {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: #141821;
+  border: 1px solid #30394b;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #eef2f8;
+}
+
+.ze-l2d-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background-image:
+    linear-gradient(45deg, #1d2330 25%, transparent 25%),
+    linear-gradient(-45deg, #1d2330 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d2330 75%),
+    linear-gradient(-45deg, transparent 75%, #1d2330 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: #161b26;
+}
+
+.ze-l2d-stage.bg-light {
+  background: #f5f7fb;
+}
+
+.ze-l2d-stage.bg-dark {
+  background: #0d1016;
+}
+
+.ze-l2d-stage.bg-green {
+  background: #00d936;
+}
+
+.ze-l2d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ze-l2d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  background: #1b2538;
+  border-top: 1px solid #30394b;
+  font-size: 12px;
+}
+
+.ze-l2d-bar select,
+.ze-l2d-bar button {
+  background: #10141d;
+  color: #eef2f8;
+  border: 1px solid #3a455c;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ze-l2d-bar button:hover,
+.ze-l2d-bar select:hover {
+  border-color: #ff4759;
+}
+
+.ze-l2d-bar button.ze-primary {
+  background: #ff3b4e;
+  border-color: #ff3b4e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ze-l2d-status {
+  margin-left: auto;
+  color: #9aa7bd;
+  font-size: 11px;
+}

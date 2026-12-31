@@ -1,0 +1,66 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "头发 I"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "头发 II"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "头发 III"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "衣物 I"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "衣物 II"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "head",
+			"Name": "head"
+		},
+		{
+			"Id": "hood",
+			"Name": "hood"
+		},
+		{
+			"Id": "arm_R",
+			"Name": "arm_R"
+		},
+		{
+			"Id": "coat",
+			"Name": "coat"
+		},
+		{
+			"Id": "arm_L",
+			"Name": "arm_L"
+		},
+		{
+			"Id": "Part",
+			"Name": "文件夹3"
+		},
+		{
+			"Id": "back",
+			"Name": "back"
+		}
+	]
+}

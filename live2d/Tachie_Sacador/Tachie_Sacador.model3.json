@@ -1,0 +1,34 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "Tachie_Sacador.moc3",
+  "Textures": [
+   "texture_00.png"
+  ],
+  "Physics": "Tachie_Sacador.physics3.json",
+  "DisplayInfo": "Tachie_Sacador.cdi3.json",
+  "Motions": {
+   "Idle": [
+    {
+     "File": "Tachie_Sacador.motion3.json",
+     "FadeInTime": 0.5,
+     "FadeOutTime": 0.5
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  },
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": [
+    "ParamEyeLOpen"
+   ]
+  }
+ ]
+}

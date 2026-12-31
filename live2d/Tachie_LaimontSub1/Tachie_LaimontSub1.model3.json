@@ -1,0 +1,34 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "Tachie_LaimontSub1.moc3",
+  "Textures": [
+   "texture_00.png"
+  ],
+  "Physics": "Tachie_LaimontSub1.physics3.json",
+  "DisplayInfo": "Tachie_LaimontSub1.cdi3.json",
+  "Motions": {
+   "Idle": [
+    {
+     "File": "Tachie_LaimontSub1.motion3.json",
+     "FadeInTime": 0.5,
+     "FadeOutTime": 0.5
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": [
+    "ParamEyeLOpen"
+   ]
+  },
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  }
+ ]
+}

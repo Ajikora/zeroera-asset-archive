@@ -16,6 +16,9 @@ SKIP_FILES = {
     "assets.json",
     "build_manifest.py",
     "index.html",
+    "live2d.html",
+    "live2d-viewer.css",
+    "live2d-viewer.js",
     "spine-viewer.css",
     "spine-viewer.js",
     "sw.js",
@@ -23,17 +26,18 @@ SKIP_FILES = {
     "viewer.html",
 }
 
-SKIP_DIRS = {".git", ".github", "__pycache__", "thumbs"}
+SKIP_DIRS = {".git", ".github", "__pycache__", "thumbs", "lib"}
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 AUDIO_EXTS = {".mp3", ".wav", ".ogg", ".m4a", ".flac"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov"}
-SPINE_EXTS = {".skel", ".atlas", ".json"}
+SPINE_EXTS = {".skel", ".atlas", ".json", ".moc3"}
 
 CATEGORY_LABELS = {
     "fullart-skins": "Full Art & Skins",
     "favorcg-hq": "Favor CG (HQ)",
     "tachie": "Tachie (Live Spine)",
+    "live2d": "Live2D Models",
     "favorcg": "Favor CG (Raw Atlas)",
     "chibi-idle": "Chibi Idle",
     "chibi-animations": "Chibi Animations",
@@ -111,6 +115,10 @@ def detect_character(rel_path: str) -> str:
         m = re.match(r"^favorcg-([a-z0-9-]+)-\d+$", seg_l)
         if m and m.group(1) in TOKEN_TO_CHAR:
             return TOKEN_TO_CHAR[m.group(1)]
+        # Tachie_Sacador, Tachie_LaimontSub1, Tachie_ScorpionSub1 -> sacador / laimont / paracel
+        m2 = re.match(r"^tachie_([a-z0-9-]+)$", seg_l)
+        if m2 and m2.group(1) in TOKEN_TO_CHAR:
+            return TOKEN_TO_CHAR[m2.group(1)]
 
     # Check filename patterns for flat folders (fullart-skins, chibi-idle, fight-head, skin-display, chibi-skeletons)
     if cat in ("fullart-skins", "favorcg-hq", "chibi-idle", "chibi-skeletons", "sprites", "events"):
@@ -140,6 +148,7 @@ def detect_character(rel_path: str) -> str:
 def build():
     items = []
     spine_bundles = {}
+    live2d_bundles = {}
 
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
@@ -156,6 +165,19 @@ def build():
                         "char": parts[-1],
                         "skel": skel,
                         "atlas": atlas,
+                    }
+            model3 = next((f for f in sorted(filenames) if f.lower().endswith(".model3.json")), None)
+            moc3 = next((f for f in sorted(filenames) if f.lower().endswith(".moc3")), None)
+            if model3 and moc3:
+                parts = rel_dir.replace("\\", "/").split("/")
+                if parts[0] == "live2d":
+                    mname = parts[-1]
+                    th_rel = f"thumbs/live2d/{mname}.webp"
+                    live2d_bundles[rel_dir.replace("\\", "/")] = {
+                        "model": mname,
+                        "file": model3,
+                        "moc": moc3,
+                        "thumb": th_rel if os.path.exists(os.path.join(ROOT, th_rel)) else "",
                     }
 
         for fname in sorted(filenames):
@@ -185,6 +207,8 @@ def build():
                 entry["ch"] = char_id
             if subpath in spine_bundles:
                 entry["sp"] = spine_bundles[subpath]
+            if subpath in live2d_bundles:
+                entry["l2d"] = live2d_bundles[subpath]
             if entry["t"] == "image":
                 thumb_rel = "thumbs/" + os.path.splitext(rel_path)[0] + ".webp"
                 if os.path.exists(os.path.join(ROOT, thumb_rel)):
@@ -218,7 +242,7 @@ def build():
             cm["portrait"] = it["p"]
         if it["c"] == "chibi-idle" and "sub1" not in it["n"].lower() and not cm["chibi"]:
             cm["chibi"] = it["p"]
-        if it["c"] == "tachie" and "sp" in it:
+        if (it["c"] == "tachie" and "sp" in it) or (it["c"] == "live2d" and "l2d" in it):
             cm["hasSpine"] = True
         if it["c"] == "fullart-skins":
             cm["hasTidemark"] = True

@@ -1,0 +1,183 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "眼睛　开闭"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "眼珠 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "眼珠 Y"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "眼睛物理 I"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "眼睛物理 II"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "眼睛物理 III"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "头 PHY I"
+		},
+		{
+			"Id": "ParamHairFront2",
+			"GroupId": "",
+			"Name": "头 PHY II"
+		},
+		{
+			"Id": "ParamHairFront3",
+			"GroupId": "",
+			"Name": "头 PHY III"
+		},
+		{
+			"Id": "Param8",
+			"GroupId": "",
+			"Name": "衣物 PHY I"
+		},
+		{
+			"Id": "Param9",
+			"GroupId": "",
+			"Name": "衣物 PHY II"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "羽翼 Y I"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "羽翼 Y II"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "",
+			"Name": "头"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "",
+			"Name": "身体"
+		},
+		{
+			"Id": "Param15",
+			"GroupId": "",
+			"Name": "飘带 PHY Y"
+		},
+		{
+			"Id": "Param16",
+			"GroupId": "",
+			"Name": "飘带 PHY X fix"
+		},
+		{
+			"Id": "Param10",
+			"GroupId": "",
+			"Name": "蛇头 1"
+		},
+		{
+			"Id": "Param11",
+			"GroupId": "",
+			"Name": "蛇头"
+		},
+		{
+			"Id": "Param12",
+			"GroupId": "",
+			"Name": "鸽子 X"
+		},
+		{
+			"Id": "Param13",
+			"GroupId": "",
+			"Name": "鸽子 Y"
+		},
+		{
+			"Id": "Param14",
+			"GroupId": "",
+			"Name": "翅膀"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Branch",
+			"Name": "Branch"
+		},
+		{
+			"Id": "Part11",
+			"Name": "head"
+		},
+		{
+			"Id": "Part10",
+			"Name": "Body"
+		},
+		{
+			"Id": "Part",
+			"Name": "R Wing"
+		},
+		{
+			"Id": "Part2",
+			"Name": "L Wing"
+		},
+		{
+			"Id": "Hair",
+			"Name": "Hair"
+		},
+		{
+			"Id": "Part3",
+			"Name": "Face"
+		},
+		{
+			"Id": "Part8",
+			"Name": "L Braid"
+		},
+		{
+			"Id": "Part9",
+			"Name": "R  Braid"
+		},
+		{
+			"Id": "Part4",
+			"Name": "R Eye"
+		},
+		{
+			"Id": "Part5",
+			"Name": "L Eye"
+		},
+		{
+			"Id": "Mouth",
+			"Name": "Mouth"
+		},
+		{
+			"Id": "Nose",
+			"Name": "Nose"
+		},
+		{
+			"Id": "Part6",
+			"Name": "Front Hair Shadow"
+		},
+		{
+			"Id": "Part7",
+			"Name": "Face_2"
+		}
+	]
+}

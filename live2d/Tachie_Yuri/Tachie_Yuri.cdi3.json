@@ -1,0 +1,1577 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "呼吸 1"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "呼吸 2"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "帽子 1"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "帽子 2"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "叶子"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "",
+			"Name": "领结"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "",
+			"Name": "眼睛"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_1",
+			"GroupId": "ParamGroup",
+			"Name": "[0]hair_up_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_1",
+			"GroupId": "ParamGroup",
+			"Name": "[1]hair_up_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_1",
+			"GroupId": "ParamGroup",
+			"Name": "[2]hair_up_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_1",
+			"GroupId": "ParamGroup",
+			"Name": "[3]hair_up_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_1",
+			"GroupId": "ParamGroup",
+			"Name": "[4]hair_up_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[0]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[1]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[2]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[3]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[4]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[5]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_R_2",
+			"GroupId": "ParamGroup2",
+			"Name": "[6]hair_up_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_1",
+			"GroupId": "ParamGroup3",
+			"Name": "[0]hair_up_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_1",
+			"GroupId": "ParamGroup3",
+			"Name": "[1]hair_up_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_1",
+			"GroupId": "ParamGroup3",
+			"Name": "[2]hair_up_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_1",
+			"GroupId": "ParamGroup3",
+			"Name": "[3]hair_up_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_1",
+			"GroupId": "ParamGroup3",
+			"Name": "[4]hair_up_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[0]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[1]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[2]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[3]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[4]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[5]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_L_2",
+			"GroupId": "ParamGroup4",
+			"Name": "[6]hair_up_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[0]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[1]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[2]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[3]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[4]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[5]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_L_3",
+			"GroupId": "ParamGroup5",
+			"Name": "[6]hair_up_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[0]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[1]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[2]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[3]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[4]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[5]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_L_4",
+			"GroupId": "ParamGroup6",
+			"Name": "[6]hair_up_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[0]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[1]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[2]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[3]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[4]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[5]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_L_5",
+			"GroupId": "ParamGroup7",
+			"Name": "[6]hair_up_L_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_6",
+			"GroupId": "ParamGroup8",
+			"Name": "[0]hair_up_L_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_6",
+			"GroupId": "ParamGroup8",
+			"Name": "[1]hair_up_L_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_6",
+			"GroupId": "ParamGroup8",
+			"Name": "[2]hair_up_L_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_6",
+			"GroupId": "ParamGroup8",
+			"Name": "[3]hair_up_L_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_6",
+			"GroupId": "ParamGroup8",
+			"Name": "[4]hair_up_L_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_7",
+			"GroupId": "ParamGroup9",
+			"Name": "[0]hair_up_L_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_7",
+			"GroupId": "ParamGroup9",
+			"Name": "[1]hair_up_L_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_7",
+			"GroupId": "ParamGroup9",
+			"Name": "[2]hair_up_L_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_7",
+			"GroupId": "ParamGroup9",
+			"Name": "[3]hair_up_L_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_7",
+			"GroupId": "ParamGroup9",
+			"Name": "[4]hair_up_L_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_8",
+			"GroupId": "ParamGroup10",
+			"Name": "[0]hair_up_L_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_8",
+			"GroupId": "ParamGroup10",
+			"Name": "[1]hair_up_L_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_8",
+			"GroupId": "ParamGroup10",
+			"Name": "[2]hair_up_L_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_8",
+			"GroupId": "ParamGroup10",
+			"Name": "[3]hair_up_L_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_8",
+			"GroupId": "ParamGroup10",
+			"Name": "[4]hair_up_L_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[0]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[1]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[2]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[3]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[4]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[5]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[6]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_8_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[7]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_9_hair_up_L_9",
+			"GroupId": "ParamGroup11",
+			"Name": "[8]hair_up_L_9"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[0]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[1]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[2]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[3]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[4]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[5]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_R_3",
+			"GroupId": "ParamGroup12",
+			"Name": "[6]hair_up_R_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[0]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[1]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[2]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[3]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[4]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[5]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_R_4",
+			"GroupId": "ParamGroup13",
+			"Name": "[6]hair_up_R_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_5",
+			"GroupId": "ParamGroup14",
+			"Name": "[0]hair_up_R_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_5",
+			"GroupId": "ParamGroup14",
+			"Name": "[1]hair_up_R_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_5",
+			"GroupId": "ParamGroup14",
+			"Name": "[2]hair_up_R_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_5",
+			"GroupId": "ParamGroup14",
+			"Name": "[3]hair_up_R_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_5",
+			"GroupId": "ParamGroup14",
+			"Name": "[4]hair_up_R_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[0]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[1]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[2]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[3]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[4]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[5]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_up_R_6",
+			"GroupId": "ParamGroup15",
+			"Name": "[6]hair_up_R_6"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_10",
+			"GroupId": "ParamGroup16",
+			"Name": "[0]hair_up_L_10"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_10",
+			"GroupId": "ParamGroup16",
+			"Name": "[1]hair_up_L_10"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_10",
+			"GroupId": "ParamGroup16",
+			"Name": "[2]hair_up_L_10"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_10",
+			"GroupId": "ParamGroup16",
+			"Name": "[3]hair_up_L_10"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_10",
+			"GroupId": "ParamGroup16",
+			"Name": "[4]hair_up_L_10"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_up_L_11",
+			"GroupId": "ParamGroup17",
+			"Name": "[0]hair_up_L_11"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_up_L_11",
+			"GroupId": "ParamGroup17",
+			"Name": "[1]hair_up_L_11"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_up_L_11",
+			"GroupId": "ParamGroup17",
+			"Name": "[2]hair_up_L_11"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_up_L_11",
+			"GroupId": "ParamGroup17",
+			"Name": "[3]hair_up_L_11"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_up_L_11",
+			"GroupId": "ParamGroup17",
+			"Name": "[4]hair_up_L_11"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_L_1",
+			"GroupId": "ParamGroup18",
+			"Name": "[0]hair_back_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_L_1",
+			"GroupId": "ParamGroup18",
+			"Name": "[1]hair_back_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_L_1",
+			"GroupId": "ParamGroup18",
+			"Name": "[2]hair_back_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_L_1",
+			"GroupId": "ParamGroup18",
+			"Name": "[3]hair_back_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_L_1",
+			"GroupId": "ParamGroup18",
+			"Name": "[4]hair_back_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_L_2",
+			"GroupId": "ParamGroup19",
+			"Name": "[0]hair_back_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_L_2",
+			"GroupId": "ParamGroup19",
+			"Name": "[1]hair_back_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_L_2",
+			"GroupId": "ParamGroup19",
+			"Name": "[2]hair_back_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_L_2",
+			"GroupId": "ParamGroup19",
+			"Name": "[3]hair_back_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_L_2",
+			"GroupId": "ParamGroup19",
+			"Name": "[4]hair_back_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[0]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[1]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[2]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[3]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[4]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[5]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_back_L_3",
+			"GroupId": "ParamGroup20",
+			"Name": "[6]hair_back_L_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_L_4",
+			"GroupId": "ParamGroup21",
+			"Name": "[0]hair_back_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_L_4",
+			"GroupId": "ParamGroup21",
+			"Name": "[1]hair_back_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_L_4",
+			"GroupId": "ParamGroup21",
+			"Name": "[2]hair_back_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_L_4",
+			"GroupId": "ParamGroup21",
+			"Name": "[3]hair_back_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_L_4",
+			"GroupId": "ParamGroup21",
+			"Name": "[4]hair_back_L_4"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_R_1",
+			"GroupId": "ParamGroup22",
+			"Name": "[0]hair_back_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_R_1",
+			"GroupId": "ParamGroup22",
+			"Name": "[1]hair_back_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_R_1",
+			"GroupId": "ParamGroup22",
+			"Name": "[2]hair_back_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_R_1",
+			"GroupId": "ParamGroup22",
+			"Name": "[3]hair_back_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_R_1",
+			"GroupId": "ParamGroup22",
+			"Name": "[4]hair_back_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[0]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[1]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[2]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[3]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[4]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[5]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_hair_back_R_2",
+			"GroupId": "ParamGroup23",
+			"Name": "[6]hair_back_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh23",
+			"GroupId": "ParamGroup24",
+			"Name": "[0]hair accessory_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh23",
+			"GroupId": "ParamGroup24",
+			"Name": "[1]hair accessory_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh23",
+			"GroupId": "ParamGroup24",
+			"Name": "[2]hair accessory_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh23",
+			"GroupId": "ParamGroup24",
+			"Name": "[3]hair accessory_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh23",
+			"GroupId": "ParamGroup24",
+			"Name": "[4]hair accessory_7"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[0]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[1]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[2]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[3]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[4]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[5]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh24",
+			"GroupId": "ParamGroup25",
+			"Name": "[6]hair accessory_8"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh30",
+			"GroupId": "ParamGroup26",
+			"Name": "[0]hair accessory_back_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh30",
+			"GroupId": "ParamGroup26",
+			"Name": "[1]hair accessory_back_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh30",
+			"GroupId": "ParamGroup26",
+			"Name": "[2]hair accessory_back_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh30",
+			"GroupId": "ParamGroup26",
+			"Name": "[3]hair accessory_back_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh30",
+			"GroupId": "ParamGroup26",
+			"Name": "[4]hair accessory_back_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh29",
+			"GroupId": "ParamGroup27",
+			"Name": "[0]hair accessory_back_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh29",
+			"GroupId": "ParamGroup27",
+			"Name": "[1]hair accessory_back_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh29",
+			"GroupId": "ParamGroup27",
+			"Name": "[2]hair accessory_back_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh29",
+			"GroupId": "ParamGroup27",
+			"Name": "[3]hair accessory_back_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh29",
+			"GroupId": "ParamGroup27",
+			"Name": "[4]hair accessory_back_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_tie_L_1",
+			"GroupId": "ParamGroup28",
+			"Name": "[0]tie_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_tie_L_1",
+			"GroupId": "ParamGroup28",
+			"Name": "[1]tie_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_tie_L_1",
+			"GroupId": "ParamGroup28",
+			"Name": "[2]tie_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_tie_L_1",
+			"GroupId": "ParamGroup28",
+			"Name": "[3]tie_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_tie_L_1",
+			"GroupId": "ParamGroup28",
+			"Name": "[4]tie_L_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_tie_R_1",
+			"GroupId": "ParamGroup29",
+			"Name": "[0]tie_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_tie_R_1",
+			"GroupId": "ParamGroup29",
+			"Name": "[1]tie_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_tie_R_1",
+			"GroupId": "ParamGroup29",
+			"Name": "[2]tie_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_tie_R_1",
+			"GroupId": "ParamGroup29",
+			"Name": "[3]tie_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_tie_R_1",
+			"GroupId": "ParamGroup29",
+			"Name": "[4]tie_R_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_tie_R_2",
+			"GroupId": "ParamGroup30",
+			"Name": "[0]tie_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_tie_R_2",
+			"GroupId": "ParamGroup30",
+			"Name": "[1]tie_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_tie_R_2",
+			"GroupId": "ParamGroup30",
+			"Name": "[2]tie_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_tie_R_2",
+			"GroupId": "ParamGroup30",
+			"Name": "[3]tie_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_tie_R_2",
+			"GroupId": "ParamGroup30",
+			"Name": "[4]tie_R_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_tie_L_2",
+			"GroupId": "ParamGroup31",
+			"Name": "[0]tie_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_tie_L_2",
+			"GroupId": "ParamGroup31",
+			"Name": "[1]tie_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_tie_L_2",
+			"GroupId": "ParamGroup31",
+			"Name": "[2]tie_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_tie_L_2",
+			"GroupId": "ParamGroup31",
+			"Name": "[3]tie_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_tie_L_2",
+			"GroupId": "ParamGroup31",
+			"Name": "[4]tie_L_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[0]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[1]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[2]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[3]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[4]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[5]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_cape_5",
+			"GroupId": "ParamGroup32",
+			"Name": "[6]cape_5"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_cape_1",
+			"GroupId": "ParamGroup33",
+			"Name": "[0]cape_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_cape_1",
+			"GroupId": "ParamGroup33",
+			"Name": "[1]cape_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_cape_1",
+			"GroupId": "ParamGroup33",
+			"Name": "[2]cape_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_cape_1",
+			"GroupId": "ParamGroup33",
+			"Name": "[3]cape_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_cape_1",
+			"GroupId": "ParamGroup33",
+			"Name": "[4]cape_1"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_cape_2",
+			"GroupId": "ParamGroup34",
+			"Name": "[0]cape_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_cape_2",
+			"GroupId": "ParamGroup34",
+			"Name": "[1]cape_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_cape_2",
+			"GroupId": "ParamGroup34",
+			"Name": "[2]cape_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_cape_2",
+			"GroupId": "ParamGroup34",
+			"Name": "[3]cape_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_cape_2",
+			"GroupId": "ParamGroup34",
+			"Name": "[4]cape_2"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_cape_3",
+			"GroupId": "ParamGroup35",
+			"Name": "[0]cape_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_cape_3",
+			"GroupId": "ParamGroup35",
+			"Name": "[1]cape_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_cape_3",
+			"GroupId": "ParamGroup35",
+			"Name": "[2]cape_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_cape_3",
+			"GroupId": "ParamGroup35",
+			"Name": "[3]cape_3"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_cape_3",
+			"GroupId": "ParamGroup35",
+			"Name": "[4]cape_3"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "hair_up_R_1"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "hair_up_R_2"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "hair_up_L_1"
+		},
+		{
+			"Id": "ParamGroup4",
+			"GroupId": "",
+			"Name": "hair_up_L_2"
+		},
+		{
+			"Id": "ParamGroup5",
+			"GroupId": "",
+			"Name": "hair_up_L_3"
+		},
+		{
+			"Id": "ParamGroup6",
+			"GroupId": "",
+			"Name": "hair_up_L_4"
+		},
+		{
+			"Id": "ParamGroup7",
+			"GroupId": "",
+			"Name": "hair_up_L_5"
+		},
+		{
+			"Id": "ParamGroup8",
+			"GroupId": "",
+			"Name": "hair_up_L_6"
+		},
+		{
+			"Id": "ParamGroup9",
+			"GroupId": "",
+			"Name": "hair_up_L_7"
+		},
+		{
+			"Id": "ParamGroup10",
+			"GroupId": "",
+			"Name": "hair_up_L_8"
+		},
+		{
+			"Id": "ParamGroup11",
+			"GroupId": "",
+			"Name": "hair_up_L_9"
+		},
+		{
+			"Id": "ParamGroup12",
+			"GroupId": "",
+			"Name": "hair_up_R_3"
+		},
+		{
+			"Id": "ParamGroup13",
+			"GroupId": "",
+			"Name": "hair_up_R_4"
+		},
+		{
+			"Id": "ParamGroup14",
+			"GroupId": "",
+			"Name": "hair_up_R_5"
+		},
+		{
+			"Id": "ParamGroup15",
+			"GroupId": "",
+			"Name": "hair_up_R_6"
+		},
+		{
+			"Id": "ParamGroup16",
+			"GroupId": "",
+			"Name": "hair_up_L_10"
+		},
+		{
+			"Id": "ParamGroup17",
+			"GroupId": "",
+			"Name": "hair_up_L_11"
+		},
+		{
+			"Id": "ParamGroup18",
+			"GroupId": "",
+			"Name": "hair_back_L_1"
+		},
+		{
+			"Id": "ParamGroup19",
+			"GroupId": "",
+			"Name": "hair_back_L_2"
+		},
+		{
+			"Id": "ParamGroup20",
+			"GroupId": "",
+			"Name": "hair_back_L_3"
+		},
+		{
+			"Id": "ParamGroup21",
+			"GroupId": "",
+			"Name": "hair_back_L_4"
+		},
+		{
+			"Id": "ParamGroup22",
+			"GroupId": "",
+			"Name": "hair_back_R_1"
+		},
+		{
+			"Id": "ParamGroup23",
+			"GroupId": "",
+			"Name": "hair_back_R_2"
+		},
+		{
+			"Id": "ParamGroup24",
+			"GroupId": "",
+			"Name": "hair accessory_7"
+		},
+		{
+			"Id": "ParamGroup25",
+			"GroupId": "",
+			"Name": "hair accessory_8"
+		},
+		{
+			"Id": "ParamGroup26",
+			"GroupId": "",
+			"Name": "hair accessory_back_2"
+		},
+		{
+			"Id": "ParamGroup27",
+			"GroupId": "",
+			"Name": "hair accessory_back_1"
+		},
+		{
+			"Id": "ParamGroup28",
+			"GroupId": "",
+			"Name": "tie_L_1"
+		},
+		{
+			"Id": "ParamGroup29",
+			"GroupId": "",
+			"Name": "tie_R_1"
+		},
+		{
+			"Id": "ParamGroup30",
+			"GroupId": "",
+			"Name": "tie_R_2"
+		},
+		{
+			"Id": "ParamGroup31",
+			"GroupId": "",
+			"Name": "tie_L_2"
+		},
+		{
+			"Id": "ParamGroup32",
+			"GroupId": "",
+			"Name": "cape_5"
+		},
+		{
+			"Id": "ParamGroup33",
+			"GroupId": "",
+			"Name": "cape_1"
+		},
+		{
+			"Id": "ParamGroup34",
+			"GroupId": "",
+			"Name": "cape_2"
+		},
+		{
+			"Id": "ParamGroup35",
+			"GroupId": "",
+			"Name": "cape_3"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part5",
+			"Name": "deformer"
+		},
+		{
+			"Id": "Part",
+			"Name": "立绘"
+		},
+		{
+			"Id": "hand_R",
+			"Name": "hand_R"
+		},
+		{
+			"Id": "hand_L",
+			"Name": "hand_L"
+		},
+		{
+			"Id": "Part2",
+			"Name": "potted plant"
+		},
+		{
+			"Id": "Part3",
+			"Name": "white collae"
+		},
+		{
+			"Id": "cape",
+			"Name": "cape"
+		},
+		{
+			"Id": "leg",
+			"Name": "leg"
+		},
+		{
+			"Id": "head",
+			"Name": "head"
+		},
+		{
+			"Id": "tie_R_1_Skinning",
+			"Name": "tie_R_1(蒙皮)"
+		},
+		{
+			"Id": "Part34",
+			"Name": "tie_R_1(旋转)"
+		},
+		{
+			"Id": "tie_L_1_Skinning",
+			"Name": "tie_L_1(蒙皮)"
+		},
+		{
+			"Id": "Part33",
+			"Name": "tie_L_1(旋转)"
+		},
+		{
+			"Id": "tie_R_2_Skinning",
+			"Name": "tie_R_2(蒙皮)"
+		},
+		{
+			"Id": "Part35",
+			"Name": "tie_R_2(旋转)"
+		},
+		{
+			"Id": "tie_L_2_Skinning",
+			"Name": "tie_L_2(蒙皮)"
+		},
+		{
+			"Id": "Part36",
+			"Name": "tie_L_2(旋转)"
+		},
+		{
+			"Id": "cape_1_Skinning",
+			"Name": "cape_1(蒙皮)"
+		},
+		{
+			"Id": "Part38",
+			"Name": "cape_1(旋转)"
+		},
+		{
+			"Id": "cape_2_Skinning",
+			"Name": "cape_2(蒙皮)"
+		},
+		{
+			"Id": "Part39",
+			"Name": "cape_2(旋转)"
+		},
+		{
+			"Id": "cape_3_Skinning",
+			"Name": "cape_3(蒙皮)"
+		},
+		{
+			"Id": "Part40",
+			"Name": "cape_3(旋转)"
+		},
+		{
+			"Id": "cape_5_Skinning",
+			"Name": "cape_5(蒙皮)"
+		},
+		{
+			"Id": "Part37",
+			"Name": "cape_5(旋转)"
+		},
+		{
+			"Id": "Part4",
+			"Name": "hair accessory"
+		},
+		{
+			"Id": "hair_up",
+			"Name": "hair_up"
+		},
+		{
+			"Id": "facial",
+			"Name": "facial"
+		},
+		{
+			"Id": "hair_back",
+			"Name": "hair_back"
+		},
+		{
+			"Id": "ArtMesh29_Skinning",
+			"Name": "hair accessory_back_1(蒙皮)"
+		},
+		{
+			"Id": "Part32",
+			"Name": "hair accessory_back_1(旋转)"
+		},
+		{
+			"Id": "ArtMesh30_Skinning",
+			"Name": "hair accessory_back_2(蒙皮)"
+		},
+		{
+			"Id": "Part31",
+			"Name": "hair accessory_back_2(旋转)"
+		},
+		{
+			"Id": "ArtMesh23_Skinning",
+			"Name": "hair accessory_7(蒙皮)"
+		},
+		{
+			"Id": "Part29",
+			"Name": "hair accessory_7(旋转)"
+		},
+		{
+			"Id": "ArtMesh24_Skinning",
+			"Name": "hair accessory_8(蒙皮)"
+		},
+		{
+			"Id": "Part30",
+			"Name": "hair accessory_8(旋转)"
+		},
+		{
+			"Id": "hair_up_L_1_Skinning",
+			"Name": "hair_up_L_1(蒙皮)"
+		},
+		{
+			"Id": "Part8",
+			"Name": "hair_up_L_1(旋转)"
+		},
+		{
+			"Id": "hair_up_L_2_Skinning",
+			"Name": "hair_up_L_2(蒙皮)"
+		},
+		{
+			"Id": "Part9",
+			"Name": "hair_up_L_2(旋转)"
+		},
+		{
+			"Id": "hair_up_L_3_Skinning",
+			"Name": "hair_up_L_3(蒙皮)"
+		},
+		{
+			"Id": "Part10",
+			"Name": "hair_up_L_3(旋转)"
+		},
+		{
+			"Id": "hair_up_R_1_Skinning",
+			"Name": "hair_up_R_1(蒙皮)"
+		},
+		{
+			"Id": "Part6",
+			"Name": "hair_up_R_1(旋转)"
+		},
+		{
+			"Id": "hair_up_L_4_Skinning",
+			"Name": "hair_up_L_4(蒙皮)"
+		},
+		{
+			"Id": "Part11",
+			"Name": "hair_up_L_4(旋转)"
+		},
+		{
+			"Id": "hair_up_L_5_Skinning",
+			"Name": "hair_up_L_5(蒙皮)"
+		},
+		{
+			"Id": "Part12",
+			"Name": "hair_up_L_5(旋转)"
+		},
+		{
+			"Id": "hair_up_L_6_Skinning",
+			"Name": "hair_up_L_6(蒙皮)"
+		},
+		{
+			"Id": "Part13",
+			"Name": "hair_up_L_6(旋转)"
+		},
+		{
+			"Id": "hair_up_L_7_Skinning",
+			"Name": "hair_up_L_7(蒙皮)"
+		},
+		{
+			"Id": "Part14",
+			"Name": "hair_up_L_7(旋转)"
+		},
+		{
+			"Id": "hair_up_L_8_Skinning",
+			"Name": "hair_up_L_8(蒙皮)"
+		},
+		{
+			"Id": "Part15",
+			"Name": "hair_up_L_8(旋转)"
+		},
+		{
+			"Id": "hair_up_L_9_Skinning",
+			"Name": "hair_up_L_9(蒙皮)"
+		},
+		{
+			"Id": "Part16",
+			"Name": "hair_up_L_9(旋转)"
+		},
+		{
+			"Id": "hair_up_R_2_Skinning",
+			"Name": "hair_up_R_2(蒙皮)"
+		},
+		{
+			"Id": "Part7",
+			"Name": "hair_up_R_2(旋转)"
+		},
+		{
+			"Id": "hair_up_R_3_Skinning",
+			"Name": "hair_up_R_3(蒙皮)"
+		},
+		{
+			"Id": "Part17",
+			"Name": "hair_up_R_3(旋转)"
+		},
+		{
+			"Id": "hair_up_R_4_Skinning",
+			"Name": "hair_up_R_4(蒙皮)"
+		},
+		{
+			"Id": "Part18",
+			"Name": "hair_up_R_4(旋转)"
+		},
+		{
+			"Id": "hair_up_R_5_Skinning",
+			"Name": "hair_up_R_5(蒙皮)"
+		},
+		{
+			"Id": "Part19",
+			"Name": "hair_up_R_5(旋转)"
+		},
+		{
+			"Id": "hair_up_R_6_Skinning",
+			"Name": "hair_up_R_6(蒙皮)"
+		},
+		{
+			"Id": "Part20",
+			"Name": "hair_up_R_6(旋转)"
+		},
+		{
+			"Id": "hair_up_L_10_Skinning",
+			"Name": "hair_up_L_10(蒙皮)"
+		},
+		{
+			"Id": "Part21",
+			"Name": "hair_up_L_10(旋转)"
+		},
+		{
+			"Id": "hair_up_L_11_Skinning",
+			"Name": "hair_up_L_11(蒙皮)"
+		},
+		{
+			"Id": "Part22",
+			"Name": "hair_up_L_11(旋转)"
+		},
+		{
+			"Id": "hair_back_L_1_Skinning",
+			"Name": "hair_back_L_1(蒙皮)"
+		},
+		{
+			"Id": "Part23",
+			"Name": "hair_back_L_1(旋转)"
+		},
+		{
+			"Id": "hair_back_L_2_Skinning",
+			"Name": "hair_back_L_2(蒙皮)"
+		},
+		{
+			"Id": "Part24",
+			"Name": "hair_back_L_2(旋转)"
+		},
+		{
+			"Id": "hair_back_L_3_Skinning",
+			"Name": "hair_back_L_3(蒙皮)"
+		},
+		{
+			"Id": "Part25",
+			"Name": "hair_back_L_3(旋转)"
+		},
+		{
+			"Id": "hair_back_L_4_Skinning",
+			"Name": "hair_back_L_4(蒙皮)"
+		},
+		{
+			"Id": "Part26",
+			"Name": "hair_back_L_4(旋转)"
+		},
+		{
+			"Id": "hair_back_R_1_Skinning",
+			"Name": "hair_back_R_1(蒙皮)"
+		},
+		{
+			"Id": "Part27",
+			"Name": "hair_back_R_1(旋转)"
+		},
+		{
+			"Id": "hair_back_R_2_Skinning",
+			"Name": "hair_back_R_2(蒙皮)"
+		},
+		{
+			"Id": "Part28",
+			"Name": "hair_back_R_2(旋转)"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"Param3",
+			"Param4"
+		]
+	]
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZeroERA Asset Archive</title>
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
-  <link rel="preload" href="./assets.json?v=20261231v10" as="fetch" crossorigin />
+  <link rel="preload" href="./assets.json?v=20261231v11" as="fetch" crossorigin />
   <link rel="preload" href="./story-bg/AVG_SCENE_023.webp" as="image" />
   <link rel="preload" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" as="image" />
   <link rel="preload" href="./chibi-idle/Zero_idle.webp?header=1" as="image" />
@@ -1224,7 +1224,7 @@
       </button>
       <button class="nav-tab" data-view="spines" type="button">
         <img src="./chibi-idle/AXE_idle.webp" alt="" />
-        <span>Spine Rigs</span>
+        <span>Spine &amp; Live2D</span>
       </button>
       <button class="nav-tab" data-view="jukebox" type="button">
         <img src="./gifts/820006_old_ark_vinyl.png" alt="" />
@@ -1296,7 +1296,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v10";
+      const MANIFEST_VER = "20261231v11";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1420,6 +1420,13 @@
           "  | json = " + sp.skel,
           "  | atlas = " + sp.atlas,
           "  | pma = true",
+          "}}"
+        ].join("\n");
+      }
+      function live2dSnippet(l2d) {
+        return [
+          "{{Live2DViewer",
+          "  | model = " + l2d.model,
           "}}"
         ].join("\n");
       }
@@ -1614,6 +1621,61 @@
           b.title = "Copy jsDelivr URL for " + f.n;
           b.addEventListener("click", () => copyText(jsdelivrUrl(f.p), f.n + " CDN URL"));
           btns.appendChild(b);
+        }
+        box.appendChild(info);
+        return box;
+      }
+
+      // Live2D Cubism 4 bundle card builder
+      function makeLive2DBundleCard(modelName, grp) {
+        const box = document.createElement("div");
+        box.className = "spine-bundle";
+        if (grp.l2d.thumb) {
+          const img = document.createElement("img");
+          img.className = "spine-thumb";
+          img.src = localUrl(grp.l2d.thumb);
+          img.alt = modelName;
+          img.loading = "lazy";
+          img.decoding = "async";
+          revealOnLoad(img);
+          img.addEventListener("click", () => {
+            window.open(`./live2d.html?m=${encodeURIComponent(modelName)}`, "_blank", "noopener");
+          });
+          box.appendChild(img);
+        }
+        const info = document.createElement("div");
+        info.className = "spine-info";
+        info.innerHTML = `
+          <div class="spine-name">${modelName}</div>
+          <div class="spine-files">${grp.l2d.moc} + ${grp.l2d.file}</div>
+          <div class="spine-btns"></div>
+        `;
+        const btns = info.querySelector(".spine-btns");
+        const pv = document.createElement("a");
+        pv.className = "action-btn primary";
+        pv.href = `./live2d.html?m=${encodeURIComponent(modelName)}`;
+        pv.target = "_blank";
+        pv.rel = "noopener";
+        pv.textContent = "Preview Live2D";
+        btns.appendChild(pv);
+
+        const cpTpl = document.createElement("button");
+        cpTpl.type = "button";
+        cpTpl.className = "action-btn";
+        cpTpl.textContent = "Copy {{Live2DViewer}}";
+        cpTpl.addEventListener("click", () => copyText(live2dSnippet(grp.l2d), "{{Live2DViewer}}"));
+        btns.appendChild(cpTpl);
+
+        for (const f of grp.files) {
+          if (f.e === "moc3" || f.n.endsWith(".model3.json") || f.e === "png") {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "tiny-copy";
+            b.textContent = f.n.endsWith(".model3.json") ? ".model3.json" : "." + f.e;
+            b.title = "Copy jsDelivr URL for " + f.n;
+            b.addEventListener("click", () => copyText(jsdelivrUrl(f.p), f.n + " CDN URL"));
+            btns.appendChild(b);
+          }
         }
         box.appendChild(info);
         return box;
@@ -1984,6 +2046,14 @@
             if (it.t === "image" && !grp.tex) grp.tex = it;
           }
         }
+        const live2dMap = new Map();
+        for (const it of items) {
+          if (it.c === "live2d" && it.l2d) {
+            const key = it.l2d.model;
+            if (!live2dMap.has(key)) live2dMap.set(key, { l2d: it.l2d, files: [] });
+            live2dMap.get(key).files.push(it);
+          }
+        }
 
         const frag = document.createDocumentFragment();
 
@@ -2012,6 +2082,7 @@
                 ${(fullArt.length || favorImgs.length) ? `<button class="tag-chip" type="button" data-jump="sec-char-fullart" title="Jump to Full Art">${fullArt.length + favorImgs.length} Full Art</button>` : ""}
                 ${chibis.length ? `<button class="tag-chip" type="button" data-jump="sec-char-chibi" title="Jump to Chibi">${chibis.length} Chibi</button>` : ""}
                 ${spineMap.size ? `<button class="tag-chip" type="button" data-jump="sec-char-spine" title="Jump to Live Spine">${spineMap.size} Live Spine</button>` : ""}
+                ${live2dMap.size ? `<button class="tag-chip" type="button" data-jump="sec-char-live2d" title="Jump to Live2D">${live2dMap.size} Live2D</button>` : ""}
                 ${extras.length ? `<button class="tag-chip" type="button" data-jump="sec-char-extras" title="Jump to Portraits &amp; UI">${extras.length} Portraits &amp; UI</button>` : ""}
                 ${voices.length ? `<button class="tag-chip" type="button" data-jump="sec-char-voices" title="Jump to Voice Lines">${voices.length} Voices</button>` : ""}
               </div>
@@ -2077,6 +2148,18 @@
           const list = sec.querySelector(".spine-list");
           for (const [folder, grp] of spineMap.entries()) {
             list.appendChild(makeSpineBundleCard(folder, grp));
+          }
+          frag.appendChild(sec);
+        }
+
+        if (live2dMap.size) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.id = "sec-char-live2d";
+          sec.innerHTML = `<div class="section-bar"><span>Live2D Cubism 4 Rigs (live2d/)</span><span>${live2dMap.size} model${live2dMap.size > 1 ? "s" : ""}</span></div><div class="section-body"><div class="spine-list"></div></div>`;
+          const list = sec.querySelector(".spine-list");
+          for (const [modelName, grp] of live2dMap.entries()) {
+            list.appendChild(makeLive2DBundleCard(modelName, grp));
           }
           frag.appendChild(sec);
         }
@@ -2207,7 +2290,13 @@
 
       function renderSpines() {
         const groups = { tachie: new Map(), favorcg: new Map(), chibi: new Map() };
+        const live2dMap = new Map();
         for (const it of state.manifest.items) {
+          if (it.l2d) {
+            const key = it.l2d.model;
+            if (!live2dMap.has(key)) live2dMap.set(key, { l2d: it.l2d, files: [] });
+            live2dMap.get(key).files.push(it);
+          }
           if (!it.sp) continue;
           const bucket = groups[it.sp.type];
           if (!bucket) continue;
@@ -2221,8 +2310,19 @@
         const frag = document.createDocumentFragment();
         const notice = document.createElement("div");
         notice.className = "spine-notice";
-        notice.innerHTML = "<strong>SpineViewer Usage Note:</strong> Copying <code>{{SpineViewer}}</code> templates is intended for previewing and testing animations on personal user pages or wiki sandboxes on zeroera.wiki.";
+        notice.innerHTML = "<strong>Live Viewer Note:</strong> Playable character rigs use either <strong>Spine 4.2</strong> or <strong>Live2D Cubism 4</strong> (Sacador, Laimont 2nd Art, Paracel 2nd Art, and NPCs). Copying <code>{{SpineViewer}}</code> or <code>{{Live2DViewer}}</code> snippets is intended for previewing animations on personal user pages or wiki sandboxes on zeroera.wiki.";
         frag.appendChild(notice);
+
+        if (live2dMap.size) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar"><span>Live2D Cubism 4 Rigs (Playable &amp; NPCs)</span><span>${live2dMap.size} models</span></div><div class="section-body"><div class="spine-list"></div></div>`;
+          const list = sec.querySelector(".spine-list");
+          for (const [modelName, grp] of Array.from(live2dMap.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+            list.appendChild(makeLive2DBundleCard(modelName, grp));
+          }
+          frag.appendChild(sec);
+        }
         const sections = [
           ["tachie", "Tachie Live Spine Rigs (Base & Signature Tidemark)", "coral"],
           ["favorcg", "Favor CG Spine Rigs", "navy"],

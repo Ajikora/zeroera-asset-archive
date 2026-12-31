@@ -1,0 +1,303 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "眨眼"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "头发 1"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "头发 2"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "头发 3"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "头发 4"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "",
+			"Name": "身体 1"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "",
+			"Name": "身体 2"
+		},
+		{
+			"Id": "Param8",
+			"GroupId": "",
+			"Name": "衣服 1"
+		},
+		{
+			"Id": "Param9",
+			"GroupId": "",
+			"Name": "衣服 2"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼　开闭"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "",
+			"Name": "左眼　微笑"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "",
+			"Name": "右眼　微笑"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "眼珠 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "眼珠 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "左眉上下"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "右眉　上下"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "",
+			"Name": "左眉　左右"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "",
+			"Name": "右眉　左右"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "",
+			"Name": "左眉　角度"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "",
+			"Name": "右眉　角度"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "",
+			"Name": "左眉　変形"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "",
+			"Name": "右眉　変形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "嘴　变形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "嘴　张开和闭合"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "",
+			"Name": "脸颊泛红"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "身体旋转　X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "身体旋转　Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "身体旋转　Z"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "摇动 前发"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "",
+			"Name": "摇动 侧发"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "",
+			"Name": "摇动 后发"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[0]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[1]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[2]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[3]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[4]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[5]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[6]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_8_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[7]animal tail"
+		},
+		{
+			"Id": "Param_Angle_Rotation_9_ArtMesh6",
+			"GroupId": "ParamGroup",
+			"Name": "[8]animal tail"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "animal tail"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "cap",
+			"Name": "cap"
+		},
+		{
+			"Id": "hair_up_M",
+			"Name": "hair_up_M"
+		},
+		{
+			"Id": "hair_up_R",
+			"Name": "hair_up_R"
+		},
+		{
+			"Id": "hair_up_L_1",
+			"Name": "hair_up_L_1"
+		},
+		{
+			"Id": "hair_up_L_2",
+			"Name": "hair_up_L_2"
+		},
+		{
+			"Id": "face",
+			"Name": "face"
+		},
+		{
+			"Id": "brooch",
+			"Name": "brooch"
+		},
+		{
+			"Id": "arm_R_4",
+			"Name": "arm_R_4"
+		},
+		{
+			"Id": "belt_2",
+			"Name": "belt_2"
+		},
+		{
+			"Id": "belt_3",
+			"Name": "belt_3"
+		},
+		{
+			"Id": "belt_4",
+			"Name": "belt_4"
+		},
+		{
+			"Id": "leg",
+			"Name": "leg"
+		},
+		{
+			"Id": "arm_R",
+			"Name": "arm_R"
+		},
+		{
+			"Id": "ArtMesh6_Skinning",
+			"Name": "animal tail(蒙皮)"
+		},
+		{
+			"Id": "Part",
+			"Name": "animal tail(旋转)"
+		},
+		{
+			"Id": "leg_R",
+			"Name": "leg_R"
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+ "Version": 3,
+ "FileReferences": {
+  "Moc": "Tachine_NPCOld.moc3",
+  "Textures": [
+   "texture_00.png",
+   "texture_01.png"
+  ],
+  "Physics": "Tachine_NPCOld.physics3.json",
+  "DisplayInfo": "Tachine_NPCOld.cdi3.json",
+  "Motions": {
+   "Idle": [
+    {
+     "File": "Tachine_NPCOld.motion3.json",
+     "FadeInTime": 0.5,
+     "FadeOutTime": 0.5
+    }
+   ]
+  }
+ },
+ "Groups": [
+  {
+   "Target": "Parameter",
+   "Name": "LipSync",
+   "Ids": []
+  },
+  {
+   "Target": "Parameter",
+   "Name": "EyeBlink",
+   "Ids": []
+  }
+ ]
+}

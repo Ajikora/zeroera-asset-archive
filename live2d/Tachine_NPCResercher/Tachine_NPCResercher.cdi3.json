@@ -1,0 +1,117 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "hair PHY I"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "",
+			"Name": "hair PHY II"
+		},
+		{
+			"Id": "Param3",
+			"GroupId": "",
+			"Name": "hair PHY III"
+		},
+		{
+			"Id": "Param4",
+			"GroupId": "",
+			"Name": "衣物 I"
+		},
+		{
+			"Id": "Param5",
+			"GroupId": "",
+			"Name": "衣物 II"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "",
+			"Name": "衣摆"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param8",
+			"GroupId": "",
+			"Name": "呼吸灯-眼"
+		},
+		{
+			"Id": "Param9",
+			"GroupId": "",
+			"Name": "red ring"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "文件夹1"
+		},
+		{
+			"Id": "back",
+			"Name": "back"
+		},
+		{
+			"Id": "head",
+			"Name": "head"
+		},
+		{
+			"Id": "coat",
+			"Name": "coat"
+		},
+		{
+			"Id": "arm_R",
+			"Name": "arm_R"
+		},
+		{
+			"Id": "hair_up",
+			"Name": "hair_up"
+		},
+		{
+			"Id": "face",
+			"Name": "face"
+		},
+		{
+			"Id": "arm_L",
+			"Name": "arm_L"
+		},
+		{
+			"Id": "coat_2_L",
+			"Name": "coat_2_L"
+		},
+		{
+			"Id": "coat_R",
+			"Name": "coat_R"
+		},
+		{
+			"Id": "leg",
+			"Name": "leg"
+		},
+		{
+			"Id": "hair_up_R",
+			"Name": "hair_up_R"
+		},
+		{
+			"Id": "hair_up_L",
+			"Name": "hair_up_L"
+		},
+		{
+			"Id": "hair_up_M",
+			"Name": "hair_up_M"
+		},
+		{
+			"Id": "leg_L",
+			"Name": "leg_L"
+		},
+		{
+			"Id": "leg_R",
+			"Name": "leg_R"
+		}
+	]
+}

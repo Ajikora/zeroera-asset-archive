@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="A searchable directory of datamined Scarlet Tide: ZeroERA game assets maintained for zeroera.wiki. Browse character full art, live Spine 4.2 &amp; Live2D viewers, chibi animations, UI sprites, BGM, and voice lines with CDN links." />
   <meta name="twitter:image" content="https://ajikora.github.io/zeroera-asset-archive/og-card.png?v=2" />
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
-  <link rel="preload" href="./assets.json?v=20261231v12" as="fetch" crossorigin />
+  <link rel="preload" href="./assets.json?v=20261231v13" as="fetch" crossorigin />
   <link rel="preload" href="./story-bg/AVG_SCENE_023.webp" as="image" />
   <link rel="preload" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" as="image" />
   <link rel="preload" href="./chibi-idle/Zero_idle.webp?header=1" as="image" />
@@ -831,6 +831,71 @@
       border-color: var(--coral);
     }
 
+    .tile-tag-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .modal-meta-row {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 11.5px;
+    }
+
+    .modal-meta-row.visible {
+      display: flex;
+    }
+
+    .modal-tag-pill {
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-meta-label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .modal-char-chip {
+      appearance: none;
+      font-family: inherit;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }
+
+    .modal-char-chip:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
     /* Spine Bundle Cards */
     .spine-list {
       display: grid;
@@ -1322,6 +1387,7 @@
         <button class="tool-chip" id="modalClose" type="button">Close</button>
       </div>
       <div class="modal-stage bg-check" id="modalStage"></div>
+      <div class="modal-meta-row" id="modalMetaRow"></div>
       <div class="modal-foot">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <div class="swatch-row" id="swatchRow" title="Preview background">
@@ -1342,7 +1408,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v12";
+      const MANIFEST_VER = "20261231v13";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1381,6 +1447,7 @@
         lightbox: document.getElementById("lightbox"),
         modalTitle: document.getElementById("modalTitle"),
         modalStage: document.getElementById("modalStage"),
+        modalMetaRow: document.getElementById("modalMetaRow"),
         modalInfo: document.getElementById("modalInfo"),
         modalActions: document.getElementById("modalActions"),
         modalClose: document.getElementById("modalClose"),
@@ -1524,6 +1591,21 @@
         return chars.find((c) => c.id === cid) || chars[0] || null;
       }
 
+      function findChar(cid) {
+        if (!cid) return null;
+        return getCharacters().find((c) => c.id === cid) || null;
+      }
+
+      function itemCharIds(it) {
+        if (!it) return [];
+        if (Array.isArray(it.chs) && it.chs.length) return it.chs;
+        return it.ch ? [it.ch] : [];
+      }
+
+      function itemHasChar(it, cid) {
+        return itemCharIds(it).includes(cid);
+      }
+
       function charAvatar(c) {
         if (!c) return "./gifts/820004_pipi_plush.png";
         return c.portrait ? localUrl(c.portrait) : (c.chibi ? localUrl(c.chibi) : "./gifts/820004_pipi_plush.png");
@@ -1584,10 +1666,18 @@
         const strip = document.createElement("div");
         strip.className = "tile-strip" + (stripStyle ? " " + stripStyle : "");
         strip.textContent = item.n;
-        strip.title = item.p;
+        const linkedNames = itemCharIds(item).map((cid) => findChar(cid)).filter(Boolean).map((c) => c.name);
+        strip.title = linkedNames.length ? `${item.p} | Characters: ${linkedNames.join(", ")}` : item.p;
 
         const media = document.createElement("div");
         media.className = "tile-media";
+
+        if (Array.isArray(item.tags) && item.tags.includes("Character Art")) {
+          const badge = document.createElement("span");
+          badge.className = "tile-tag-badge";
+          badge.textContent = "Character Art";
+          media.appendChild(badge);
+        }
 
         if (item.t === "image") {
           const img = document.createElement("img");
@@ -1802,6 +1892,38 @@
         el.modalStage.innerHTML = "";
         el.modalStage.classList.remove("zoomed");
         el.modalActions.innerHTML = "";
+        el.modalMetaRow.innerHTML = "";
+        const itemTags = Array.isArray(item.tags) ? item.tags : [];
+        const linkedChars = itemCharIds(item).map((cid) => findChar(cid)).filter(Boolean);
+        if (itemTags.length || linkedChars.length) {
+          for (const tag of itemTags) {
+            const pill = document.createElement("span");
+            pill.className = "modal-tag-pill";
+            pill.textContent = tag;
+            el.modalMetaRow.appendChild(pill);
+          }
+          if (linkedChars.length) {
+            const lbl = document.createElement("span");
+            lbl.className = "modal-meta-label";
+            lbl.textContent = linkedChars.length > 1 ? "Characters:" : "Character:";
+            el.modalMetaRow.appendChild(lbl);
+            for (const ch of linkedChars) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "modal-char-chip";
+              btn.textContent = ch.name;
+              btn.title = "Open " + ch.name + " asset page";
+              btn.addEventListener("click", () => {
+                closeLightbox();
+                openCharacter(ch.id);
+              });
+              el.modalMetaRow.appendChild(btn);
+            }
+          }
+          el.modalMetaRow.classList.add("visible");
+        } else {
+          el.modalMetaRow.classList.remove("visible");
+        }
 
         let zoomBtn = null;
         if (item.t === "video") {
@@ -1905,8 +2027,12 @@
           return terms.every((t) => hay.includes(t));
         });
         const matchItems = state.manifest.items.filter((it) => {
-          const cObj = it.ch ? getChar(it.ch) : null;
-          const hay = (it.p + " " + it.n + " " + (cObj ? cObj.name : "")).toLowerCase();
+          const charTokens = itemCharIds(it).map((cid) => {
+            const cObj = findChar(cid);
+            return (cObj ? cObj.name + " " + cObj.id : cid) + (cid === "paracel" ? " scorpion" : "");
+          }).join(" ");
+          const tagTokens = Array.isArray(it.tags) ? it.tags.join(" ") : "";
+          const hay = (it.p + " " + it.n + " " + charTokens + " " + tagTokens).toLowerCase();
           return terms.every((t) => hay.includes(t));
         });
 
@@ -2096,9 +2222,10 @@
         const prev = chars[(idx - 1 + chars.length) % chars.length];
         const next = chars[(idx + 1) % chars.length];
 
-        const items = state.manifest.items.filter((it) => it.ch === c.id);
+        const items = state.manifest.items.filter((it) => itemHasChar(it, c.id));
         const fullArt = items.filter((i) => (i.c === "fullart-skins" || (i.c === "sprites" && i.s === "skin-display")) && i.t === "image");
         const favorImgs = items.filter((i) => i.c === "favorcg-hq" && i.t === "image");
+        const storyCgs = items.filter((i) => i.c === "story-bg" && i.t === "image");
         const chibis = items.filter((i) => (i.c === "chibi-idle" || i.c === "chibi-animations") && i.t === "image");
         const voices = items.filter((i) => i.t === "audio");
         const extras = items.filter((i) =>
@@ -2149,6 +2276,7 @@
               <div class="dossier-tags">
                 <button class="tag-chip accent" type="button" data-jump="first" title="Jump to assets">${items.length} Assets</button>
                 ${(fullArt.length || favorImgs.length) ? `<button class="tag-chip" type="button" data-jump="sec-char-fullart" title="Jump to Full Art">${fullArt.length + favorImgs.length} Full Art</button>` : ""}
+                ${storyCgs.length ? `<button class="tag-chip" type="button" data-jump="sec-char-storycg" title="Jump to Story CGs">${storyCgs.length} Story CG${storyCgs.length > 1 ? "s" : ""}</button>` : ""}
                 ${chibis.length ? `<button class="tag-chip" type="button" data-jump="sec-char-chibi" title="Jump to Chibi">${chibis.length} Chibi</button>` : ""}
                 ${spineMap.size ? `<button class="tag-chip" type="button" data-jump="sec-char-spine" title="Jump to Live Spine">${spineMap.size} Live Spine</button>` : ""}
                 ${live2dMap.size ? `<button class="tag-chip" type="button" data-jump="sec-char-live2d" title="Jump to Live2D">${live2dMap.size} Live2D</button>` : ""}
@@ -2193,6 +2321,16 @@
           sec.innerHTML = `<div class="section-bar"><span>Full Art, Signature Tidemark &amp; Favor CG</span><span>${fullArt.length + favorImgs.length}</span></div><div class="section-body"><div class="tile-grid large"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of [...fullArt, ...favorImgs]) grid.appendChild(makeAssetTile(it, "coral"));
+          frag.appendChild(sec);
+        }
+
+        if (storyCgs.length) {
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.id = "sec-char-storycg";
+          sec.innerHTML = `<div class="section-bar"><span>Story CGs (Character Art)</span><span>${storyCgs.length}</span></div><div class="section-body"><div class="tile-grid large"></div></div>`;
+          const grid = sec.querySelector(".tile-grid");
+          for (const it of storyCgs) grid.appendChild(makeAssetTile(it, "coral"));
           frag.appendChild(sec);
         }
 

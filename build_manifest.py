@@ -19,6 +19,7 @@ SKIP_FILES = {
     "live2d.html",
     "live2d-viewer.css",
     "live2d-viewer.js",
+    "og-card.png",
     "spine-viewer.css",
     "spine-viewer.js",
     "sw.js",
@@ -79,6 +80,26 @@ CHARACTER_DEFS = [
     ("tyr", "Tyr", "Tyr", ["tyr"]),
     ("cangqi", "Cang Qi", "Cang Qi", ["cangqi"]),
 ]
+
+# Story CGs that feature playable characters (multi-character mapping + Character Art tag)
+STORY_CG_META = {
+    "story-bg/avg_cg_013.webp": {
+        "chs": ["laimont", "zero", "opray"],
+        "tags": ["Character Art", "Story CG"],
+    },
+    "story-bg/avg_cg_014.webp": {
+        "chs": ["severin"],
+        "tags": ["Character Art", "Story CG"],
+    },
+    "story-bg/avg_cg_015.webp": {
+        "chs": ["oday", "severin"],
+        "tags": ["Character Art", "Story CG"],
+    },
+    "story-bg/avg_cg_016.webp": {
+        "chs": ["severin"],
+        "tags": ["Character Art", "Story CG"],
+    },
+}
 
 # Build lookup map from token -> char_id
 TOKEN_TO_CHAR = {}
@@ -203,7 +224,14 @@ def build():
                 "e": ext_lower.lstrip("."),
                 "b": size,
             }
-            if char_id:
+            story_meta = STORY_CG_META.get(rel_path)
+            if story_meta:
+                entry["chs"] = list(story_meta["chs"])
+                if not char_id and story_meta["chs"]:
+                    entry["ch"] = story_meta["chs"][0]
+                if story_meta.get("tags"):
+                    entry["tags"] = list(story_meta["tags"])
+            elif char_id:
                 entry["ch"] = char_id
             if subpath in spine_bundles:
                 entry["sp"] = spine_bundles[subpath]
@@ -231,21 +259,22 @@ def build():
         }
 
     for it in items:
-        cid = it.get("ch")
-        if not cid or cid not in char_map:
-            continue
-        cm = char_map[cid]
-        cm["count"] += 1
-        if it["t"] == "audio":
-            cm["audioCount"] += 1
-        if it["p"].startswith("sprites/fight-head/") and not cm["portrait"]:
-            cm["portrait"] = it["p"]
-        if it["c"] == "chibi-idle" and "sub1" not in it["n"].lower() and not cm["chibi"]:
-            cm["chibi"] = it["p"]
-        if (it["c"] == "tachie" and "sp" in it) or (it["c"] == "live2d" and "l2d" in it):
-            cm["hasSpine"] = True
-        if it["c"] == "fullart-skins":
-            cm["hasTidemark"] = True
+        cids = it.get("chs") or ([it["ch"]] if it.get("ch") else [])
+        for cid in cids:
+            if not cid or cid not in char_map:
+                continue
+            cm = char_map[cid]
+            cm["count"] += 1
+            if it["t"] == "audio":
+                cm["audioCount"] += 1
+            if it["p"].startswith("sprites/fight-head/") and not cm["portrait"]:
+                cm["portrait"] = it["p"]
+            if it["c"] == "chibi-idle" and "sub1" not in it["n"].lower() and not cm["chibi"]:
+                cm["chibi"] = it["p"]
+            if (it["c"] == "tachie" and "sp" in it) or (it["c"] == "live2d" and "l2d" in it):
+                cm["hasSpine"] = True
+            if it["c"] == "fullart-skins":
+                cm["hasTidemark"] = True
 
     characters = [cm for cm in char_map.values() if cm["count"] > 0]
 

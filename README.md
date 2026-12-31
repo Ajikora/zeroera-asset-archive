@@ -15,3 +15,7 @@ Static assets hosted for [zeroera.wiki](https://zeroera.wiki) (Scarlet Tide: Zer
 - `story-bg/`: Story background and scene CG WebP files.
 - `tachie/`: Spine standing-art viewer bundles.
 - `tachie-archive/`: Archived standing-art Spine bundles.
+
+## Credits & Inspiration
+
+Design inspiration and credit goes to **Miza** for their Granblue Fantasy tools **GBFAL** and **GBFAP**, whose layout and UX heavily inspired this site.

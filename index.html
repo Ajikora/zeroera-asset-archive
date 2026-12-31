@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZeroERA Asset Archive</title>
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
-  <link rel="preload" href="./assets.json?v=20261231v9" as="fetch" crossorigin />
+  <link rel="preload" href="./assets.json?v=20261231v10" as="fetch" crossorigin />
   <link rel="preload" href="./story-bg/AVG_SCENE_023.webp" as="image" />
   <link rel="preload" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" as="image" />
   <link rel="preload" href="./chibi-idle/Zero_idle.webp?header=1" as="image" />
@@ -1098,6 +1098,8 @@
     .modal-stage img, .modal-stage video {
       max-width: 100%;
       max-height: 72vh;
+      width: auto;
+      height: auto;
       object-fit: contain;
     }
 
@@ -1294,7 +1296,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v9";
+      const MANIFEST_VER = "20261231v10";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1588,9 +1590,18 @@
           <div class="spine-btns"></div>
         `;
         const btns = info.querySelector(".spine-btns");
+        if (grp.sp.type === "tachie" || grp.sp.type === "chibi") {
+          const pv = document.createElement("a");
+          pv.className = "action-btn primary";
+          pv.href = `./viewer.html?type=${encodeURIComponent(grp.sp.type)}&char=${encodeURIComponent(grp.sp.char)}`;
+          pv.target = "_blank";
+          pv.rel = "noopener";
+          pv.textContent = "Preview Live";
+          btns.appendChild(pv);
+        }
         const cpTpl = document.createElement("button");
         cpTpl.type = "button";
-        cpTpl.className = "action-btn primary";
+        cpTpl.className = "action-btn";
         cpTpl.textContent = "Copy {{SpineViewer}}";
         cpTpl.addEventListener("click", () => copyText(spineSnippet(grp.sp), "{{SpineViewer}}"));
         btns.appendChild(cpTpl);
@@ -1677,6 +1688,10 @@
           img.title = "Click to toggle 100% native size";
           const toggleZoom = () => {
             const z = el.modalStage.classList.toggle("zoomed");
+            if (!z) {
+              el.modalStage.scrollTop = 0;
+              el.modalStage.scrollLeft = 0;
+            }
             if (zoomBtn) zoomBtn.textContent = z ? "Fit to View" : "Zoom 100%";
           };
           img.addEventListener("click", toggleZoom);
@@ -1896,6 +1911,7 @@
 
         const collections = [
           { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: thumbForPath("fullart-skins/ServalSub1_FullArt-T.png") },
+          { cat: "favorcg-hq", title: "Favor CG (Cropped HQ)", thumb: thumbForPath("favorcg-hq/Zero_FavorCG_HQ.png") },
           { cat: "events", title: "Events & Key Art", thumb: thumbForPath("events/keyart.png") },
           { cat: "story-bg", title: "Story Backgrounds & CGs", thumb: thumbForPath("story-bg/AVG_SCENE_023.webp") },
           { cat: "gifts", title: "Affinity Gifts", thumb: thumbForPath("gifts/820004_pipi_plush.png") },
@@ -1951,7 +1967,7 @@
 
         const items = state.manifest.items.filter((it) => it.ch === c.id);
         const fullArt = items.filter((i) => (i.c === "fullart-skins" || (i.c === "sprites" && i.s === "skin-display")) && i.t === "image");
-        const favorImgs = items.filter((i) => i.c === "favorcg" && i.t === "image");
+        const favorImgs = items.filter((i) => i.c === "favorcg-hq" && i.t === "image");
         const chibis = items.filter((i) => (i.c === "chibi-idle" || i.c === "chibi-animations") && i.t === "image");
         const voices = items.filter((i) => i.t === "audio");
         const extras = items.filter((i) =>
@@ -2157,7 +2173,7 @@
         }
 
         const grid = sec.querySelector("#galGrid");
-        if (state.galleryCat === "fullart-skins" || state.galleryCat === "story-bg" || state.galleryCat === "events" || state.galleryCat === "videos") {
+        if (state.galleryCat === "fullart-skins" || state.galleryCat === "favorcg-hq" || state.galleryCat === "story-bg" || state.galleryCat === "events" || state.galleryCat === "videos") {
           grid.classList.add("large");
         } else if (state.galleryCat === "chibi-idle" || state.galleryCat === "chibi-animations" || state.galleryCat === "gifts" || state.galleryCat === "sprites") {
           grid.classList.add("compact");

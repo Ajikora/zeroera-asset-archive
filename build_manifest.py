@@ -16,8 +16,11 @@ SKIP_FILES = {
     "assets.json",
     "build_manifest.py",
     "index.html",
+    "spine-viewer.css",
+    "spine-viewer.js",
     "sw.js",
     "test_viewer.html",
+    "viewer.html",
 }
 
 SKIP_DIRS = {".git", ".github", "__pycache__", "thumbs"}
@@ -29,8 +32,9 @@ SPINE_EXTS = {".skel", ".atlas", ".json"}
 
 CATEGORY_LABELS = {
     "fullart-skins": "Full Art & Skins",
+    "favorcg-hq": "Favor CG (HQ)",
     "tachie": "Tachie (Live Spine)",
-    "favorcg": "Favor CG",
+    "favorcg": "Favor CG (Raw Atlas)",
     "chibi-idle": "Chibi Idle",
     "chibi-animations": "Chibi Animations",
     "chibi": "Chibi (Base)",
@@ -109,7 +113,7 @@ def detect_character(rel_path: str) -> str:
             return TOKEN_TO_CHAR[m.group(1)]
 
     # Check filename patterns for flat folders (fullart-skins, chibi-idle, fight-head, skin-display, chibi-skeletons)
-    if cat in ("fullart-skins", "chibi-idle", "chibi-skeletons", "sprites", "events"):
+    if cat in ("fullart-skins", "favorcg-hq", "chibi-idle", "chibi-skeletons", "sprites", "events"):
         # Fight_Role_Head_AXE_1 -> axe
         m = re.match(r"^fight_role_head_([a-z0-9-]+)_\d+$", fname_base)
         if m and m.group(1) in TOKEN_TO_CHAR:

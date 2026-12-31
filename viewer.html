@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroERA Live Spine 4.2 Viewer</title>
+  <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/spine-player.css" />
+  <style>
+    :root {
+      --bg: #101218;
+      --panel: #181c26;
+      --panel-2: #202634;
+      --border: #2c3547;
+      --text: #eef2f8;
+      --muted: #98a4ba;
+      --coral: #ff3b4e;
+      --coral-dark: #d42235;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 3px solid var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.4);
+      object-fit: cover;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .brand span {
+      color: #ff6b78;
+    }
+    .header-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 18px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    select, button, a.btn {
+      background: #11151f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    select:hover, button:hover, a.btn:hover {
+      border-color: var(--coral);
+    }
+    button.primary {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    button.primary:hover {
+      background: var(--coral-dark);
+    }
+    .hidden { display: none !important; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .stage-wrap {
+      width: min(96vw, 1080px);
+      height: min(76vh, 720px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        linear-gradient(45deg, #1d2330 25%, transparent 25%),
+        linear-gradient(-45deg, #1d2330 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1d2330 75%),
+        linear-gradient(-45deg, transparent 75%, #1d2330 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      background-color: #151923;
+    }
+    .stage-wrap.bg-light { background: #f5f7fb; }
+    .stage-wrap.bg-dark { background: #0c0e14; }
+    .stage-wrap.bg-green { background: #00d936; }
+    .stage-wrap.bg-blue { background: #0095ff; }
+    #player {
+      width: 100%;
+      height: 100%;
+    }
+    #status {
+      padding: 0 18px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">
+      <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
+      <h1>ZeroERA <span>Live Spine 4.2 Viewer</span></h1>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="header-note">ZeroERA animated art uses Spine 4.2 rigs</span>
+      <a class="btn" href="./index.html">Back to Archive</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label>Type
+      <select id="typeSelect"></select>
+    </label>
+    <label>Character
+      <select id="charSelect"></select>
+    </label>
+    <label>Animation
+      <select id="animSelect"></select>
+    </label>
+    <label id="skinLabel" class="hidden">Skin
+      <select id="skinSelect"></select>
+    </label>
+    <button id="pauseBtn" class="primary" type="button">Pause</button>
+    <label>Speed
+      <select id="speedSelect">
+        <option value="0.25">0.25x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </label>
+    <label>BG
+      <select id="bgSelect">
+        <option value="checker" selected>Checker</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+      </select>
+    </label>
+    <label>
+      <input id="pmaToggle" type="checkbox" checked />
+      PMA
+    </label>
+    <button id="copySnippetBtn" type="button">Copy {{SpineViewer}}</button>
+  </div>
+
+  <main>
+    <div id="stageWrap" class="stage-wrap">
+      <div id="player"></div>
+    </div>
+  </main>
+  <div id="status">Loading manifests...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/iife/spine-player.js"></script>
+  <script>
+    (function () {
+      var manifests = { tachie: {}, chibi: {} };
+      var currentPlayer = null;
+
+      var typeSelect = document.getElementById("typeSelect");
+      var charSelect = document.getElementById("charSelect");
+      var animSelect = document.getElementById("animSelect");
+      var skinLabel = document.getElementById("skinLabel");
+      var skinSelect = document.getElementById("skinSelect");
+      var pauseBtn = document.getElementById("pauseBtn");
+      var speedSelect = document.getElementById("speedSelect");
+      var bgSelect = document.getElementById("bgSelect");
+      var pmaToggle = document.getElementById("pmaToggle");
+      var copySnippetBtn = document.getElementById("copySnippetBtn");
+      var stageWrap = document.getElementById("stageWrap");
+      var playerEl = document.getElementById("player");
+      var statusEl = document.getElementById("status");
+
+      function disposeCurrent() {
+        if (currentPlayer && typeof currentPlayer.dispose === "function") {
+          try { currentPlayer.dispose(); } catch (e) {}
+        }
+        currentPlayer = null;
+        playerEl.innerHTML = "";
+      }
+
+      function syncUrl(type, slug) {
+        var p = new URLSearchParams();
+        p.set("type", type);
+        p.set("char", slug);
+        history.replaceState(null, "", "?" + p.toString());
+      }
+
+      function pickDefaultAnim(names) {
+        if (!names || !names.length) return "";
+        var preferred = ["idle-down-diagonal", "idle", "Idle", "daiji", "animation"];
+        for (var i = 0; i < preferred.length; i++) {
+          if (names.indexOf(preferred[i]) !== -1) return preferred[i];
+        }
+        for (var j = 0; j < names.length; j++) {
+          if (names[j].toLowerCase().indexOf("idle") !== -1) return names[j];
+        }
+        return names[0];
+      }
+
+      function populateChars(type, preferredSlug) {
+        var data = manifests[type] || {};
+        var slugs = Object.keys(data).sort();
+        charSelect.innerHTML = "";
+        slugs.forEach(function (slug) {
+          var entry = data[slug];
+          var opt = document.createElement("option");
+          opt.value = slug;
+          var suffix = entry.category ? " [" + entry.category + "]" : "";
+          opt.textContent = (entry.name || slug) + suffix;
+          charSelect.appendChild(opt);
+        });
+        if (!slugs.length) {
+          disposeCurrent();
+          statusEl.textContent = "No rigs listed in ./" + type + "/manifest.json.";
+          return;
+        }
+        var targetSlug = (preferredSlug && data[preferredSlug]) ? preferredSlug : slugs[0];
+        charSelect.value = targetSlug;
+        loadRig(type, targetSlug, true);
+      }
+
+      function loadRig(type, slug, syncPma) {
+        var entry = (manifests[type] || {})[slug];
+        if (!entry) return;
+        syncUrl(type, slug);
+        if (syncPma) {
+          pmaToggle.checked = entry.pma !== false;
+        }
+        disposeCurrent();
+        pauseBtn.textContent = "Pause";
+        animSelect.innerHTML = "";
+        skinLabel.classList.add("hidden");
+        skinSelect.innerHTML = "";
+        statusEl.textContent = "Loading " + (entry.name || slug) + " (Spine " + (entry.spine || "4.2") + ")...";
+
+        var base = "./" + type + "/" + slug + "/";
+        var isJson = entry.format === "json" || Boolean(entry.json);
+        var opts = {
+          atlasUrl: base + entry.atlas,
+          alpha: true,
+          premultipliedAlpha: pmaToggle.checked,
+          showControls: false,
+          backgroundColor: "#00000000",
+          success: function (p) {
+            var anims = (p.skeleton.data.animations || []).map(function (a) { return a.name; });
+            var chosen = pickDefaultAnim(anims);
+            animSelect.innerHTML = "";
+            anims.forEach(function (n) {
+              var opt = document.createElement("option");
+              opt.value = n;
+              opt.textContent = n;
+              if (n === chosen) opt.selected = true;
+              animSelect.appendChild(opt);
+            });
+            if (chosen) {
+              p.setAnimation(chosen, true);
+              p.play();
+              pauseBtn.textContent = p.paused ? "Play" : "Pause";
+            }
+
+            var skins = (p.skeleton.data.skins || []).map(function (s) { return s.name; });
+            if (skins.length > 1) {
+              skinSelect.innerHTML = "";
+              skins.forEach(function (s) {
+                var opt = document.createElement("option");
+                opt.value = s;
+                opt.textContent = s;
+                skinSelect.appendChild(opt);
+              });
+              skinLabel.classList.remove("hidden");
+            }
+
+            p.animationState.timeScale = parseFloat(speedSelect.value) || 1;
+            statusEl.textContent = (entry.name || slug) + " loaded (" + anims.length + " animation" + (anims.length === 1 ? "" : "s") + ", " + (isJson ? "JSON" : "binary") + ", Spine " + (entry.spine || "4.2") + ").";
+          },
+          error: function (p, msg) {
+            statusEl.textContent = "Failed to load " + (entry.name || slug) + ": " + (msg || "check console");
+          }
+        };
+
+        if (isJson) {
+          opts.jsonUrl = base + (entry.json || entry.skel);
+        } else {
+          opts.binaryUrl = base + entry.skel;
+        }
+
+        currentPlayer = new window.spine.SpinePlayer(playerEl, opts);
+      }
+
+      typeSelect.addEventListener("change", function () {
+        populateChars(typeSelect.value);
+      });
+
+      charSelect.addEventListener("change", function () {
+        loadRig(typeSelect.value, charSelect.value, true);
+      });
+
+      animSelect.addEventListener("change", function () {
+        if (currentPlayer && animSelect.value) {
+          currentPlayer.setAnimation(animSelect.value, true);
+          currentPlayer.play();
+          pauseBtn.textContent = "Pause";
+        }
+      });
+
+      skinSelect.addEventListener("change", function () {
+        if (currentPlayer && currentPlayer.skeleton && skinSelect.value) {
+          currentPlayer.skeleton.setSkinByName(skinSelect.value);
+          currentPlayer.skeleton.setSlotsToSetupPose();
+        }
+      });
+
+      pauseBtn.addEventListener("click", function () {
+        if (!currentPlayer) return;
+        if (currentPlayer.paused) {
+          currentPlayer.play();
+        } else {
+          currentPlayer.pause();
+        }
+        pauseBtn.textContent = currentPlayer.paused ? "Play" : "Pause";
+      });
+
+      speedSelect.addEventListener("change", function () {
+        if (currentPlayer && currentPlayer.animationState) {
+          currentPlayer.animationState.timeScale = parseFloat(speedSelect.value) || 1;
+        }
+      });
+
+      bgSelect.addEventListener("change", function () {
+        var v = bgSelect.value;
+        stageWrap.className = "stage-wrap" + (v !== "checker" ? " bg-" + v : "");
+      });
+
+      pmaToggle.addEventListener("change", function () {
+        loadRig(typeSelect.value, charSelect.value, false);
+      });
+
+      copySnippetBtn.addEventListener("click", function () {
+        var type = typeSelect.value;
+        var slug = charSelect.value;
+        var entry = (manifests[type] || {})[slug];
+        if (!entry) return;
+        var snippet = [
+          "{{SpineViewer",
+          "  | type = " + type,
+          "  | char = " + slug,
+          "  | json = " + (entry.json || entry.skel),
+          "  | atlas = " + entry.atlas,
+          "  | pma = " + (pmaToggle.checked ? "true" : "false"),
+          "}}"
+        ].join("\n");
+        navigator.clipboard.writeText(snippet).then(function () {
+          statusEl.textContent = "Copied {{SpineViewer}} snippet for " + (entry.name || slug);
+        }).catch(function () {});
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var reqType = params.get("type");
+      var reqChar = params.get("char");
+
+      Promise.all([
+        fetch("./tachie/manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+        fetch("./chibi/manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      ]).then(function (results) {
+        manifests.tachie = results[0] || {};
+        manifests.chibi = results[1] || {};
+        var tCount = Object.keys(manifests.tachie).length;
+        var cCount = Object.keys(manifests.chibi).length;
+
+        typeSelect.innerHTML = "";
+        var optT = document.createElement("option");
+        optT.value = "tachie";
+        optT.textContent = "Full Art / Tachie (" + tCount + ")";
+        typeSelect.appendChild(optT);
+
+        var optC = document.createElement("option");
+        optC.value = "chibi";
+        optC.textContent = "Chibi (" + cCount + ")";
+        typeSelect.appendChild(optC);
+
+        var initType = (reqType && manifests[reqType] && Object.keys(manifests[reqType]).length)
+          ? reqType
+          : (tCount > 0 ? "tachie" : "chibi");
+        typeSelect.value = initType;
+        populateChars(initType, reqChar);
+      });
+    })();
+  </script>
+</body>
+</html>

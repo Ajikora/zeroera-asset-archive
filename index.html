@@ -7,41 +7,43 @@
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
   <style>
     :root {
-      --bg: #eef0f4;
+      --bg: #ebedf2;
       --surface: #ffffff;
-      --surface-2: #f6f7fa;
-      --border: #d4dae3;
-      --border-strong: #b8c2d1;
-      --text: #1b2230;
-      --muted: #5d677a;
-      --coral: #ff4252;
-      --coral-dark: #d92b3b;
-      --coral-soft: rgba(255, 66, 82, 0.12);
-      --navy: #1f2b3d;
+      --surface-2: #f4f6fa;
+      --border: #d0d7e2;
+      --border-strong: #aeb8c9;
+      --text: #18202e;
+      --muted: #5a657a;
+      --coral: #ff3b4e;
+      --coral-dark: #d42235;
+      --coral-soft: rgba(255, 59, 78, 0.12);
+      --navy: #1b2538;
+      --navy-2: #26344d;
       --navy-text: #ffffff;
-      --tile-bg: #171b24;
-      --checker-a: #dde2ea;
-      --checker-b: #f1f4f8;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --tile-bg: #141821;
+      --checker-a: #dce2eb;
+      --checker-b: #f1f4f9;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
     }
 
     [data-theme="dark"] {
-      --bg: #12141a;
-      --surface: #1a1e28;
-      --surface-2: #222836;
-      --border: #2f3749;
-      --border-strong: #434f68;
-      --text: #eef1f6;
-      --muted: #98a4b9;
-      --coral: #ff4d5d;
-      --coral-dark: #e03445;
-      --coral-soft: rgba(255, 77, 93, 0.18);
-      --navy: #273247;
+      --bg: #101218;
+      --surface: #181c26;
+      --surface-2: #202634;
+      --border: #2c3547;
+      --border-strong: #414e68;
+      --text: #eef2f8;
+      --muted: #98a4ba;
+      --coral: #ff4759;
+      --coral-dark: #dc2e40;
+      --coral-soft: rgba(255, 71, 89, 0.18);
+      --navy: #232e42;
+      --navy-2: #2e3c56;
       --navy-text: #f3f6fb;
-      --tile-bg: #0f1218;
-      --checker-a: #1c222e;
-      --checker-b: #252c3b;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --tile-bg: #0d1016;
+      --checker-a: #1a202d;
+      --checker-b: #232b3b;
+      --shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
@@ -58,15 +60,16 @@
     a { color: var(--coral); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Atmospheric Scarlet Tide Banner Header */
+    /* Atmospheric Scarlet Tide Header Banner */
     .hero-banner {
       position: relative;
       background:
-        linear-gradient(180deg, rgba(22, 28, 40, 0.68) 0%, rgba(22, 28, 40, 0.86) 100%),
-        url("./story-bg/AVG_SCENE_023.webp") center 35% / cover no-repeat;
-      border-bottom: 3px solid var(--coral);
+        linear-gradient(180deg, rgba(18, 24, 36, 0.62) 0%, rgba(18, 24, 36, 0.88) 100%),
+        url("./story-bg/AVG_SCENE_023.webp") center 32% / cover no-repeat;
+      border-bottom: 4px solid var(--coral);
       color: #ffffff;
-      padding: 12px 16px 14px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
 
     .hero-inner {
@@ -80,15 +83,20 @@
 
     .corner-mascot {
       position: relative;
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border-radius: 6px;
       overflow: hidden;
       border: 2px solid #ffffff;
-      background: #1a202c;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+      background: #18202c;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.14s;
+    }
+
+    .corner-mascot:hover {
+      transform: scale(1.04);
     }
 
     .corner-mascot img {
@@ -108,9 +116,9 @@
       font-size: 9px;
       font-weight: 900;
       text-align: center;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       padding: 1px 0;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .hero-center {
@@ -119,19 +127,19 @@
 
     .hero-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
     .hero-title .hl {
-      color: #ff5967;
+      color: #ff5263;
     }
 
     .hero-tools {
-      margin-top: 7px;
+      margin-top: 8px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -140,11 +148,11 @@
 
     .tool-chip {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 19, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(14, 18, 28, 0.82);
       color: #f3f6fb;
       border-radius: 4px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -152,7 +160,7 @@
       align-items: center;
       gap: 5px;
       text-decoration: none;
-      transition: background 0.14s, border-color 0.14s;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
     }
 
     .tool-chip:hover {
@@ -164,16 +172,22 @@
 
     .hero-right {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-chibi {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
     .version-pill {
-      background: rgba(12, 16, 24, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 16, 24, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 4px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 11px;
       color: #d6dde8;
       text-align: right;
@@ -191,22 +205,22 @@
       padding: 14px 14px 36px;
     }
 
-    /* Centered GBFAL-style Search Row */
+    /* Centered Search Row */
     .search-row {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 6px;
       margin: 2px auto 14px;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .search-box {
       flex: 1;
-      padding: 8px 12px;
+      padding: 9px 13px;
       font-size: 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border: 2px solid var(--border-strong);
+      border-radius: 5px;
       background: var(--surface);
       color: var(--text);
       outline: none;
@@ -214,17 +228,18 @@
 
     .search-box:focus {
       border-color: var(--coral);
-      box-shadow: 0 0 0 2px var(--coral-soft);
+      box-shadow: 0 0 0 3px var(--coral-soft);
     }
 
     .icon-sq-btn {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--border-strong);
+      border-radius: 5px;
       background: var(--surface);
       color: var(--text);
-      font-size: 16px;
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -242,18 +257,18 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .nav-tab {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 5px;
-      padding: 5px 13px 5px 7px;
+      border-radius: 6px;
+      padding: 5px 14px 5px 7px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -263,8 +278,8 @@
     }
 
     .nav-tab img {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
@@ -283,11 +298,10 @@
 
     .nav-tab .tab-cnt {
       font-size: 11px;
-      font-weight: 700;
-      opacity: 0.78;
+      opacity: 0.85;
     }
 
-    /* Section Bars (matching ZeroERA Wiki headers) */
+    /* Section Containers (Scarlet Tide Wiki Headers) */
     .section-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -298,9 +312,9 @@
     }
 
     .section-bar {
-      background: var(--coral);
+      background: linear-gradient(105deg, var(--coral) 0%, var(--coral-dark) 100%);
       color: #ffffff;
-      padding: 6px 12px;
+      padding: 7px 13px;
       font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.6px;
@@ -312,7 +326,7 @@
     }
 
     .section-bar.navy {
-      background: var(--navy);
+      background: linear-gradient(105deg, var(--navy) 0%, var(--navy-2) 100%);
       color: var(--navy-text);
     }
 
@@ -320,32 +334,75 @@
       padding: 10px;
     }
 
-    /* Dense Portrait Index Grid (GBFAL signature density) */
+    /* Filter strip inside Index / Gallery */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .f-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .f-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .f-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .select-box {
+      padding: 5px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Dense Character Portrait Wall */
     .char-wall {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+      gap: 6px;
     }
 
     .char-tile {
       position: relative;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
       overflow: hidden;
       background: var(--tile-bg);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.12s, transform 0.12s;
+      transition: border-color 0.14s, transform 0.14s, box-shadow 0.14s;
     }
 
     .char-tile:hover {
       border-color: var(--coral);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
     }
 
     .char-tile.active {
-      border: 2px solid var(--coral);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 2px var(--coral-soft);
     }
 
     .char-tile-img {
@@ -355,7 +412,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #2a3245 0%, #131720 100%);
+      background: radial-gradient(circle at 50% 35%, #2d364b 0%, #121620 100%);
     }
 
     .char-tile-img img {
@@ -363,6 +420,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.18s;
+    }
+
+    .char-tile:hover .char-tile-img img {
+      transform: scale(1.06);
     }
 
     .char-tile-img.contain img {
@@ -373,8 +435,8 @@
     .char-tile-name {
       background: var(--navy);
       color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-align: center;
       padding: 3px 4px;
       white-space: nowrap;
@@ -395,7 +457,7 @@
       font-weight: 900;
       padding: 1px 4px;
       border-radius: 3px;
-      background: rgba(12, 16, 24, 0.82);
+      background: rgba(12, 16, 24, 0.85);
       color: #fff;
       letter-spacing: 0.3px;
     }
@@ -407,7 +469,7 @@
     /* Collection Shortcut Tiles */
     .coll-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 8px;
     }
 
@@ -420,17 +482,18 @@
       border-radius: 5px;
       background: var(--surface-2);
       cursor: pointer;
-      transition: border-color 0.12s, background 0.12s;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
     }
 
     .coll-tile:hover {
       border-color: var(--coral);
       background: var(--coral-soft);
+      transform: translateY(-1px);
     }
 
     .coll-tile img {
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       border-radius: 4px;
       object-fit: cover;
       background: var(--tile-bg);
@@ -439,7 +502,7 @@
 
     .coll-tile-title {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .coll-tile-sub {
@@ -447,7 +510,7 @@
       color: var(--muted);
     }
 
-    /* Character Dossier Header (with GBFAL circular flanking prev/next) */
+    /* Character Dossier Header (flanking prev/next + animated chibi) */
     .dossier-head {
       display: grid;
       grid-template-columns: 56px 1fr 56px;
@@ -457,8 +520,8 @@
     }
 
     .flank-btn {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       overflow: hidden;
       border: 2px solid var(--border-strong);
@@ -471,7 +534,7 @@
 
     .flank-btn:hover {
       border-color: var(--coral);
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     .flank-btn img {
@@ -483,7 +546,8 @@
 
     .dossier-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      border-top: 4px solid var(--coral);
       border-radius: 6px;
       padding: 12px 16px;
       display: flex;
@@ -501,23 +565,29 @@
     }
 
     .dossier-avatar {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 6px;
       border: 2px solid var(--coral);
       object-fit: cover;
       background: var(--tile-bg);
     }
 
+    .dossier-chibi {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
     .dossier-name {
       margin: 0;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 900;
       line-height: 1.15;
     }
 
     .dossier-tags {
-      margin-top: 4px;
+      margin-top: 5px;
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
@@ -578,7 +648,7 @@
       color: #fff;
     }
 
-    /* High-Density Edge-to-Edge Asset Tiles (No SaaS footer clutter) */
+    /* High-Density Edge-to-Edge Visual Tiles (Images & Video ONLY) */
     .tile-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -586,7 +656,7 @@
     }
 
     .tile-grid.large {
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
     }
 
     .tile-grid.compact {
@@ -602,11 +672,12 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      transition: border-color 0.12s;
+      transition: border-color 0.12s, transform 0.12s;
     }
 
     .asset-tile:hover {
       border-color: var(--coral);
+      transform: translateY(-1px);
     }
 
     .tile-strip {
@@ -644,11 +715,11 @@
     }
 
     .tile-grid.large .tile-media {
-      height: 220px;
+      height: 225px;
     }
 
     .tile-grid.compact .tile-media {
-      height: 120px;
+      height: 122px;
     }
 
     .tile-media img {
@@ -667,9 +738,9 @@
       position: absolute;
       bottom: 5px;
       right: 5px;
-      background: rgba(15, 19, 28, 0.88);
+      background: rgba(15, 19, 28, 0.9);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 3px;
       font-size: 10px;
       font-weight: 700;
@@ -688,10 +759,10 @@
       border-color: var(--coral);
     }
 
-    /* Spine Bundle Row */
+    /* Spine Bundle Cards */
     .spine-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 8px;
     }
 
@@ -706,8 +777,8 @@
     }
 
     .spine-thumb {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--tile-bg);
@@ -741,10 +812,10 @@
       gap: 5px;
     }
 
-    /* Jukebox & Audio Lists */
+    /* Jukebox & Audio Rows */
     .audio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 6px;
     }
 
@@ -810,42 +881,6 @@
       color: var(--coral);
     }
 
-    /* Gallery Toolbar */
-    .gallery-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .sub-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sub-tab.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #ffffff;
-    }
-
-    .select-box {
-      padding: 5px 8px;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     /* Empty State with Chibi Mascot */
     .mascot-empty {
       text-align: center;
@@ -869,7 +904,7 @@
       z-index: 60;
       background: var(--navy);
       color: #ffffff;
-      border-top: 2px solid var(--coral);
+      border-top: 3px solid var(--coral);
       padding: 7px 14px;
       display: none;
       align-items: center;
@@ -915,11 +950,11 @@
       min-width: 180px;
     }
 
-    /* Asset Lightbox Modal (GBFAP-style bg swatches) */
+    /* Asset Lightbox Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 10, 16, 0.84);
+      background: rgba(8, 10, 16, 0.85);
       z-index: 100;
       display: none;
       align-items: center;
@@ -1087,9 +1122,10 @@
       </div>
 
       <div class="hero-right">
+        <img class="hero-chibi" src="./chibi-idle/Zero_idle.webp" alt="" />
         <div class="version-pill" id="versionPill">
-          <strong>ZEAL v2.0</strong><br />
-          Loading manifest...
+          <strong>ZEAL v2.1</strong><br />
+          Loading...
         </div>
       </div>
     </div>
@@ -1097,7 +1133,7 @@
 
   <main class="wrap">
     <div class="search-row">
-      <input id="searchInput" class="search-box" type="search" placeholder="Search character, filename, event, or voice line..." autocomplete="off" />
+      <input id="searchInput" class="search-box" type="search" placeholder="Search character (e.g. Serval, Paracel, Zero), filename, event, or voice..." autocomplete="off" />
       <button id="clearSearchBtn" class="icon-sq-btn" type="button" title="Clear search">&times;</button>
     </div>
 
@@ -1114,6 +1150,10 @@
         <img src="./gifts/820010_crew_group_photo.png" alt="" />
         <span>Gallery</span>
       </button>
+      <button class="nav-tab" data-view="spines" type="button">
+        <img src="./chibi-idle/AXE_idle.webp" alt="" />
+        <span>Spine Rigs</span>
+      </button>
       <button class="nav-tab" data-view="jukebox" type="button">
         <img src="./gifts/820006_old_ark_vinyl.png" alt="" />
         <span>Jukebox</span>
@@ -1128,7 +1168,12 @@
       </button>
     </nav>
 
-    <div id="viewRoot"></div>
+    <div id="viewRoot">
+      <div class="section-box mascot-empty">
+        <img src="./chibi-idle/Zero_idle.webp" alt="" />
+        <div>Loading ZeroERA assets...</div>
+      </div>
+    </div>
   </main>
 
   <div class="jukebox-bar" id="jukeboxBar">
@@ -1170,15 +1215,17 @@
 
   <script>
     (function () {
+      const MANIFEST_VER = "20261231v3";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
+
       const state = {
         manifest: null,
         view: "index",
+        charFilter: "all",
         charId: "serval",
-        galleryCat: "events",
+        galleryCat: "fullart-skins",
         gallerySub: "all",
-        galleryShown: 0,
         jukeboxChar: "zero",
         q: "",
         nowPlaying: null,
@@ -1317,11 +1364,17 @@
         localStorage.setItem("zeal-history", JSON.stringify(state.history));
       }
 
+      function getCharacters() {
+        return (state.manifest && Array.isArray(state.manifest.characters)) ? state.manifest.characters : [];
+      }
+
       function getChar(cid) {
-        return state.manifest.characters.find((c) => c.id === cid) || state.manifest.characters[0];
+        const chars = getCharacters();
+        return chars.find((c) => c.id === cid) || chars[0] || null;
       }
 
       function charAvatar(c) {
+        if (!c) return "./gifts/820004_pipi_plush.png";
         return c.portrait ? localUrl(c.portrait) : (c.chibi ? localUrl(c.chibi) : "./gifts/820004_pipi_plush.png");
       }
 
@@ -1367,11 +1420,12 @@
 
       function openCharacter(cid) {
         const c = getChar(cid);
+        if (!c) return;
         pushHistory({ kind: "char", id: c.id, label: c.name });
         setView("character", { charId: c.id });
       }
 
-      // Reusable dense image/video tile
+      // Reusable dense image/video tile (never renders raw skel/atlas/json text boxes!)
       function makeAssetTile(item, stripStyle = "") {
         const tile = document.createElement("div");
         tile.className = "asset-tile";
@@ -1397,12 +1451,6 @@
           vid.muted = true;
           vid.preload = "metadata";
           media.appendChild(vid);
-        } else {
-          const lbl = document.createElement("span");
-          lbl.style.fontWeight = "800";
-          lbl.style.color = "var(--coral)";
-          lbl.textContent = (item.e || "FILE").toUpperCase();
-          media.appendChild(lbl);
         }
 
         const copyBtn = document.createElement("button");
@@ -1418,6 +1466,47 @@
         tile.append(strip, media);
         tile.addEventListener("click", () => openLightbox(item));
         return tile;
+      }
+
+      // Spine bundle card builder
+      function makeSpineBundleCard(folder, grp) {
+        const box = document.createElement("div");
+        box.className = "spine-bundle";
+        if (grp.tex) {
+          const img = document.createElement("img");
+          img.className = "spine-thumb";
+          img.src = localUrl(grp.tex.p);
+          img.alt = folder;
+          img.loading = "lazy";
+          img.addEventListener("click", () => openLightbox(grp.tex));
+          box.appendChild(img);
+        }
+        const info = document.createElement("div");
+        info.className = "spine-info";
+        info.innerHTML = `
+          <div class="spine-name">${folder}</div>
+          <div class="spine-files">${grp.sp.skel} + ${grp.sp.atlas}</div>
+          <div class="spine-btns"></div>
+        `;
+        const btns = info.querySelector(".spine-btns");
+        const cpTpl = document.createElement("button");
+        cpTpl.type = "button";
+        cpTpl.className = "action-btn primary";
+        cpTpl.textContent = "Copy {{SpineViewer}}";
+        cpTpl.addEventListener("click", () => copyText(spineSnippet(grp.sp), "{{SpineViewer}}"));
+        btns.appendChild(cpTpl);
+
+        for (const f of grp.files) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tiny-copy";
+          b.textContent = "." + f.e;
+          b.title = "Copy jsDelivr URL for " + f.n;
+          b.addEventListener("click", () => copyText(jsdelivrUrl(f.p), f.n + " CDN URL"));
+          btns.appendChild(b);
+        }
+        box.appendChild(info);
+        return box;
       }
 
       // Audio playback in sticky Jukebox bar
@@ -1547,19 +1636,23 @@
 
       function renderSearchResults(q) {
         const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matchChars = state.manifest.characters.filter((c) =>
-          terms.every((t) => (c.name + " " + c.id).toLowerCase().includes(t))
-        );
-        const matchItems = state.manifest.items.filter((it) =>
-          terms.every((t) => (it.p + " " + it.n).toLowerCase().includes(t))
-        );
+        const chars = getCharacters();
+        const matchChars = chars.filter((c) => {
+          const hay = (c.name + " " + c.id + (c.id === "paracel" ? " scorpion" : "")).toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        });
+        const matchItems = state.manifest.items.filter((it) => {
+          const cObj = it.ch ? getChar(it.ch) : null;
+          const hay = (it.p + " " + it.n + " " + (cObj ? cObj.name : "")).toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        });
 
         const frag = document.createDocumentFragment();
 
         if (matchChars.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
-          sec.innerHTML = `<div class="section-bar"><span>Matching Characters (${matchChars.length})</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+          sec.innerHTML = `<div class="section-bar"><span>Matching Characters (${matchChars.length})</span><span>Click a portrait to open their hub</span></div><div class="section-body"><div class="char-wall"></div></div>`;
           const wall = sec.querySelector(".char-wall");
           for (const c of matchChars) wall.appendChild(makeCharTile(c));
           frag.appendChild(sec);
@@ -1590,14 +1683,14 @@
         }
 
         if (!matchChars.length && !imgs.length && !auds.length) {
-          frag.appendChild(makeEmptyState("No assets matched \"" + q + "\". Try searching a character name like Serval, Severin, or Zero."));
+          frag.appendChild(makeEmptyState("No assets matched \"" + q + "\". Try searching a character like Serval, Paracel, Severin, or Zero."));
         }
 
         el.viewRoot.innerHTML = "";
         el.viewRoot.appendChild(frag);
       }
 
-      function makeCharTile(c, isActive = false) {
+      function makeCharTile(c, isActive = false, onClick = null) {
         const tile = document.createElement("div");
         tile.className = "char-tile" + (isActive ? " active" : "");
 
@@ -1631,7 +1724,7 @@
         name.textContent = c.name;
 
         tile.append(imgWrap, badges, name);
-        tile.addEventListener("click", () => openCharacter(c.id));
+        tile.addEventListener("click", onClick || (() => openCharacter(c.id)));
         return tile;
       }
 
@@ -1643,49 +1736,72 @@
       }
 
       function renderIndex() {
+        const chars = getCharacters();
+        const filteredChars = chars.filter((c) => {
+          if (state.charFilter === "spine") return c.hasSpine;
+          if (state.charFilter === "tidemark") return c.hasTidemark;
+          if (state.charFilter === "voices") return c.audioCount > 0;
+          return true;
+        });
+
         const frag = document.createDocumentFragment();
 
-        // 1. Character Portrait Wall
+        // 1. Character Portrait Wall + Filters
         const charSec = document.createElement("section");
         charSec.className = "section-box";
         charSec.innerHTML = `
           <div class="section-bar">
-            <span>Characters (${state.manifest.characters.length})</span>
+            <span>Characters (${filteredChars.length} / ${chars.length})</span>
             <span>Click any portrait to open their full asset hub</span>
           </div>
-          <div class="section-body"><div class="char-wall"></div></div>
+          <div class="section-body">
+            <div class="filter-strip" id="charFilters">
+              <button class="f-btn${state.charFilter === "all" ? " active" : ""}" data-cf="all" type="button">All (${chars.length})</button>
+              <button class="f-btn${state.charFilter === "spine" ? " active" : ""}" data-cf="spine" type="button">Live Spine (${chars.filter(c => c.hasSpine).length})</button>
+              <button class="f-btn${state.charFilter === "tidemark" ? " active" : ""}" data-cf="tidemark" type="button">2nd Art (${chars.filter(c => c.hasTidemark).length})</button>
+              <button class="f-btn${state.charFilter === "voices" ? " active" : ""}" data-cf="voices" type="button">With Voices (${chars.filter(c => c.audioCount > 0).length})</button>
+            </div>
+            <div class="char-wall"></div>
+          </div>
         `;
+        charSec.querySelector("#charFilters").addEventListener("click", (e) => {
+          const b = e.target.closest(".f-btn");
+          if (!b) return;
+          state.charFilter = b.dataset.cf;
+          renderIndex();
+        });
         const wall = charSec.querySelector(".char-wall");
-        for (const c of state.manifest.characters) {
-          wall.appendChild(makeCharTile(c));
-        }
+        for (const c of filteredChars) wall.appendChild(makeCharTile(c));
         frag.appendChild(charSec);
 
-        // 2. Non-Character Collections
+        // 2. Visual Collections (images & video counts only)
+        const visualCount = (catId) =>
+          state.manifest.items.filter((i) => i.c === catId && (i.t === "image" || i.t === "video")).length;
+
         const collections = [
+          { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: "./fullart-skins/ServalSub1_FullArt-T.png" },
           { cat: "events", title: "Events & Key Art", thumb: "./events/keyart.png" },
           { cat: "story-bg", title: "Story Backgrounds & CGs", thumb: "./story-bg/AVG_SCENE_023.webp" },
           { cat: "gifts", title: "Affinity Gifts", thumb: "./gifts/820004_pipi_plush.png" },
           { cat: "sprites", title: "UI & Sprites", thumb: "./sprites/fight-head/Fight_Role_Head_Serval_1.png" },
-          { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: "./fullart-skins/ServalSub1_FullArt-T.png" },
           { cat: "chibi-idle", title: "All Chibi Idles", thumb: "./chibi-idle/Laimont_idle.webp" },
-          { cat: "tachie-archive", title: "NPC & Tachie Archive", thumb: "./tachie-archive/cangqi/Tachie_Cangqi.png" },
+          { cat: "chibi-animations", title: "Chibi Battle Animations", thumb: "./chibi-animations/AXE/AXE_atk.webp" },
+          { cat: "tachie-archive", title: "NPC & Archive Textures", thumb: "./tachie-archive/cangqi/Tachie_Cangqi.png" },
           { cat: "videos", title: "Videos", thumb: "./events/td_keyart.png" }
         ];
 
-        const catMap = Object.fromEntries(state.manifest.categories.map((x) => [x.id, x.count]));
         const collSec = document.createElement("section");
         collSec.className = "section-box";
         collSec.innerHTML = `
           <div class="section-bar navy">
-            <span>World, UI & Archive Collections</span>
-            <span>Browse dense galleries</span>
+            <span>World, UI & Visual Galleries</span>
+            <span>Clean image & video browsing (no raw .skel clutter)</span>
           </div>
           <div class="section-body"><div class="coll-grid"></div></div>
         `;
         const cgrid = collSec.querySelector(".coll-grid");
         for (const col of collections) {
-          const cnt = catMap[col.cat] || 0;
+          const cnt = visualCount(col.cat);
           if (!cnt) continue;
           const tile = document.createElement("div");
           tile.className = "coll-tile";
@@ -1693,7 +1809,7 @@
             <img src="${col.thumb}" alt="" loading="lazy" />
             <div>
               <div class="coll-tile-title">${col.title}</div>
-              <div class="coll-tile-sub">${cnt} files</div>
+              <div class="coll-tile-sub">${cnt} visuals</div>
             </div>
           `;
           tile.addEventListener("click", () => setView("gallery", { galleryCat: col.cat }));
@@ -1706,19 +1822,24 @@
       }
 
       function renderCharacter() {
-        const chars = state.manifest.characters;
+        const chars = getCharacters();
+        if (!chars.length) {
+          el.viewRoot.innerHTML = "";
+          el.viewRoot.appendChild(makeEmptyState("No character data available in manifest."));
+          return;
+        }
         const idx = Math.max(0, chars.findIndex((c) => c.id === state.charId));
         const c = chars[idx];
         const prev = chars[(idx - 1 + chars.length) % chars.length];
         const next = chars[(idx + 1) % chars.length];
 
         const items = state.manifest.items.filter((it) => it.ch === c.id);
-        const fullArt = items.filter((i) => i.c === "fullart-skins" || (i.c === "sprites" && i.s === "skin-display"));
+        const fullArt = items.filter((i) => (i.c === "fullart-skins" || (i.c === "sprites" && i.s === "skin-display")) && i.t === "image");
         const favorImgs = items.filter((i) => i.c === "favorcg" && i.t === "image");
         const chibis = items.filter((i) => (i.c === "chibi-idle" || i.c === "chibi-animations") && i.t === "image");
         const voices = items.filter((i) => i.t === "audio");
         const extras = items.filter((i) =>
-          (i.c === "sprites" && i.s !== "skin-display") || i.c === "events"
+          ((i.c === "sprites" && i.s !== "skin-display") || i.c === "events") && i.t === "image"
         );
 
         // Group live Spine bundles in tachie/
@@ -1753,6 +1874,7 @@
         card.innerHTML = `
           <div class="dossier-id">
             <img class="dossier-avatar" src="${charAvatar(c)}" alt="${c.name}" />
+            ${c.chibi ? `<img class="dossier-chibi" src="${localUrl(c.chibi)}" alt="" />` : ""}
             <div>
               <h2 class="dossier-name">${c.name}</h2>
               <div class="dossier-tags">
@@ -1784,7 +1906,6 @@
         head.append(prevBtn, card, nextBtn);
         frag.appendChild(head);
 
-        // Full Art & Tidemark
         if (fullArt.length || favorImgs.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
@@ -1794,7 +1915,6 @@
           frag.appendChild(sec);
         }
 
-        // Chibi Idle & Animations
         if (chibis.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
@@ -1804,54 +1924,17 @@
           frag.appendChild(sec);
         }
 
-        // Live Spine Rigs
         if (spineMap.size) {
           const sec = document.createElement("section");
           sec.className = "section-box";
           sec.innerHTML = `<div class="section-bar"><span>Live Spine Rigs (tachie/)</span><span>${spineMap.size} bundle${spineMap.size > 1 ? "s" : ""}</span></div><div class="section-body"><div class="spine-list"></div></div>`;
           const list = sec.querySelector(".spine-list");
           for (const [folder, grp] of spineMap.entries()) {
-            const box = document.createElement("div");
-            box.className = "spine-bundle";
-            if (grp.tex) {
-              const img = document.createElement("img");
-              img.className = "spine-thumb";
-              img.src = localUrl(grp.tex.p);
-              img.alt = folder;
-              img.addEventListener("click", () => openLightbox(grp.tex));
-              box.appendChild(img);
-            }
-            const info = document.createElement("div");
-            info.className = "spine-info";
-            info.innerHTML = `
-              <div class="spine-name">${folder}</div>
-              <div class="spine-files">${grp.sp.skel} + ${grp.sp.atlas}</div>
-              <div class="spine-btns"></div>
-            `;
-            const btns = info.querySelector(".spine-btns");
-            const cpTpl = document.createElement("button");
-            cpTpl.type = "button";
-            cpTpl.className = "action-btn primary";
-            cpTpl.textContent = "Copy {{SpineViewer}}";
-            cpTpl.addEventListener("click", () => copyText(spineSnippet(grp.sp), "{{SpineViewer}}"));
-            btns.appendChild(cpTpl);
-
-            for (const f of grp.files) {
-              const b = document.createElement("button");
-              b.type = "button";
-              b.className = "tiny-copy";
-              b.textContent = "." + f.e;
-              b.title = "Copy jsDelivr URL for " + f.n;
-              b.addEventListener("click", () => copyText(jsdelivrUrl(f.p), f.n + " CDN URL"));
-              btns.appendChild(b);
-            }
-            box.appendChild(info);
-            list.appendChild(box);
+            list.appendChild(makeSpineBundleCard(folder, grp));
           }
           frag.appendChild(sec);
         }
 
-        // Icons / Sprites
         if (extras.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
@@ -1861,7 +1944,6 @@
           frag.appendChild(sec);
         }
 
-        // Voice Lines
         if (voices.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
@@ -1877,27 +1959,38 @@
       }
 
       function renderGallery() {
-        const galleryCats = state.manifest.categories.filter((c) => c.id !== "audio");
-        if (!galleryCats.some((c) => c.id === state.galleryCat)) {
-          state.galleryCat = galleryCats[0].id;
+        // Only show categories that contain visual media (images/videos), excluding audio & pure-skel folders
+        const visualCats = state.manifest.categories
+          .map((c) => {
+            const visCount = state.manifest.items.filter(
+              (i) => i.c === c.id && (i.t === "image" || i.t === "video")
+            ).length;
+            return { ...c, visCount };
+          })
+          .filter((c) => c.visCount > 0 && c.id !== "audio");
+
+        if (!visualCats.some((c) => c.id === state.galleryCat)) {
+          state.galleryCat = visualCats[0].id;
         }
 
-        const catItems = state.manifest.items.filter((i) => i.c === state.galleryCat);
+        const catItems = state.manifest.items.filter(
+          (i) => i.c === state.galleryCat && (i.t === "image" || i.t === "video")
+        );
         const subs = Array.from(new Set(catItems.map((i) => i.s).filter(Boolean))).sort();
         const filtered = state.gallerySub === "all"
           ? catItems
           : catItems.filter((i) => i.s === state.gallerySub);
 
+        const catObj = visualCats.find((c) => c.id === state.galleryCat);
         const sec = document.createElement("section");
         sec.className = "section-box";
-        const catObj = galleryCats.find((c) => c.id === state.galleryCat);
         sec.innerHTML = `
           <div class="section-bar navy">
             <span>${catObj.label}</span>
-            <span>${filtered.length} files</span>
+            <span>${filtered.length} visuals</span>
           </div>
           <div class="section-body">
-            <div class="gallery-toolbar" id="galTabs"></div>
+            <div class="filter-strip" id="galTabs"></div>
             <div class="tile-grid" id="galGrid"></div>
             <div class="load-more-wrap" id="galMoreWrap" style="display:none;">
               <button class="action-btn primary" id="galMoreBtn" type="button">Load More</button>
@@ -1906,11 +1999,11 @@
         `;
 
         const tabs = sec.querySelector("#galTabs");
-        for (const c of galleryCats) {
+        for (const c of visualCats) {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "sub-tab" + (c.id === state.galleryCat ? " active" : "");
-          b.textContent = `${c.label} (${c.count})`;
+          b.className = "f-btn" + (c.id === state.galleryCat ? " active" : "");
+          b.textContent = `${c.label} (${c.visCount})`;
           b.addEventListener("click", () => {
             state.galleryCat = c.id;
             state.gallerySub = "all";
@@ -1965,27 +2058,65 @@
         el.viewRoot.appendChild(sec);
       }
 
+      function renderSpines() {
+        // Dedicated clean view for all live Spine bundles (tachie/, favorcg/, chibi/)
+        const groups = { tachie: new Map(), favorcg: new Map(), chibi: new Map() };
+        for (const it of state.manifest.items) {
+          if (!it.sp) continue;
+          const bucket = groups[it.sp.type];
+          if (!bucket) continue;
+          const key = it.sp.char;
+          if (!bucket.has(key)) bucket.set(key, { sp: it.sp, files: [], tex: null });
+          const grp = bucket.get(key);
+          grp.files.push(it);
+          if (it.t === "image" && !grp.tex) grp.tex = it;
+        }
+
+        const frag = document.createDocumentFragment();
+        const sections = [
+          ["tachie", "Tachie Live Spine Rigs (Base & Signature Tidemark)", "coral"],
+          ["favorcg", "Favor CG Spine Rigs", "navy"],
+          ["chibi", "Chibi Spine Rigs", "navy"]
+        ];
+
+        for (const [key, title, barStyle] of sections) {
+          const map = groups[key];
+          if (!map.size) continue;
+          const sec = document.createElement("section");
+          sec.className = "section-box";
+          sec.innerHTML = `<div class="section-bar ${barStyle === "navy" ? "navy" : ""}"><span>${title}</span><span>${map.size} rigs</span></div><div class="section-body"><div class="spine-list"></div></div>`;
+          const list = sec.querySelector(".spine-list");
+          for (const [folder, grp] of Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+            list.appendChild(makeSpineBundleCard(folder, grp));
+          }
+          frag.appendChild(sec);
+        }
+
+        el.viewRoot.innerHTML = "";
+        el.viewRoot.appendChild(frag);
+      }
+
       function renderJukebox() {
-        const audioChars = state.manifest.characters.filter((c) => c.audioCount > 0);
+        const audioChars = getCharacters().filter((c) => c.audioCount > 0);
         const npcVoices = state.manifest.items.filter((i) => i.p.startsWith("audio/NPCVoices/"));
+
+        if (state.jukeboxChar !== "_npc" && !audioChars.some((c) => c.id === state.jukeboxChar)) {
+          state.jukeboxChar = audioChars.length ? audioChars[0].id : "_npc";
+        }
 
         const frag = document.createDocumentFragment();
 
-        // Portrait selector strip
         const selSec = document.createElement("section");
         selSec.className = "section-box";
         selSec.innerHTML = `<div class="section-bar"><span>Voice Jukebox</span><span>Select a character or NPC Voices</span></div><div class="section-body"><div class="char-wall"></div></div>`;
         const wall = selSec.querySelector(".char-wall");
 
         for (const c of audioChars) {
-          const t = makeCharTile(c, state.jukeboxChar === c.id);
-          t.addEventListener("click", (e) => {
-            e.stopPropagation();
+          wall.appendChild(makeCharTile(c, state.jukeboxChar === c.id, () => {
             state.jukeboxChar = c.id;
             syncUrl();
             renderJukebox();
-          }, true);
-          wall.appendChild(t);
+          }));
         }
 
         if (npcVoices.length) {
@@ -2004,7 +2135,6 @@
         }
         frag.appendChild(selSec);
 
-        // Track list
         const tracks = state.jukeboxChar === "_npc"
           ? npcVoices
           : state.manifest.items.filter((i) => i.t === "audio" && i.ch === state.jukeboxChar);
@@ -2025,8 +2155,9 @@
 
       function renderBookmarks() {
         const frag = document.createDocumentFragment();
+        const chars = getCharacters();
         const bmChars = state.bookmarks.chars
-          .map((cid) => state.manifest.characters.find((c) => c.id === cid))
+          .map((cid) => chars.find((c) => c.id === cid))
           .filter(Boolean);
         const bmItems = state.bookmarks.paths
           .map((p) => state.manifest.items.find((i) => i.p === p))
@@ -2067,14 +2198,15 @@
           return;
         }
         const frag = document.createDocumentFragment();
+        const chars = getCharacters();
         const charHist = [];
         const assetHist = [];
         for (const h of state.history) {
           if (h.kind === "char") {
-            const c = state.manifest.characters.find((x) => x.id === h.id);
+            const c = chars.find((x) => x.id === h.id);
             if (c) charHist.push(c);
           } else {
-            const it = state.manifest.items.find((x) => x.p === h.id);
+            const it = state.manifest.items.find((x) => x.p === h.id && (x.t === "image" || x.t === "video"));
             if (it) assetHist.push(it);
           }
         }
@@ -2091,10 +2223,14 @@
         if (assetHist.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
-          sec.innerHTML = `<div class="section-bar navy"><span>Recently Viewed Assets</span></div><div class="section-body"><div class="tile-grid"></div></div>`;
+          sec.innerHTML = `<div class="section-bar navy"><span>Recently Viewed Visuals</span></div><div class="section-body"><div class="tile-grid"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of assetHist) grid.appendChild(makeAssetTile(it));
           frag.appendChild(sec);
+        }
+
+        if (!charHist.length && !assetHist.length) {
+          frag.appendChild(makeEmptyState("Your recently viewed characters and assets will show up here."));
         }
 
         el.viewRoot.innerHTML = "";
@@ -2110,6 +2246,7 @@
         switch (state.view) {
           case "character": renderCharacter(); break;
           case "gallery": renderGallery(); break;
+          case "spines": renderSpines(); break;
           case "jukebox": renderJukebox(); break;
           case "bookmarks": renderBookmarks(); break;
           case "history": renderHistory(); break;
@@ -2125,8 +2262,8 @@
       });
 
       el.randomBtn.addEventListener("click", () => {
-        if (!state.manifest) return;
-        const chars = state.manifest.characters;
+        const chars = getCharacters();
+        if (!chars.length) return;
         const pick = chars[Math.floor(Math.random() * chars.length)];
         state.q = "";
         el.searchInput.value = "";
@@ -2186,15 +2323,15 @@
         if (e.key === "Escape") closeLightbox();
       });
 
-      // Boot
-      fetch("./assets.json")
+      // Boot with cache-busted fetch so stale v1 assets.json is never served
+      fetch("./assets.json?v=" + MANIFEST_VER, { cache: "no-store" })
         .then((r) => {
           if (!r.ok) throw new Error("Could not load assets.json");
           return r.json();
         })
         .then((data) => {
           state.manifest = data;
-          el.versionPill.innerHTML = `<strong>ZEAL v2.0</strong><br />${data.total.toLocaleString()} assets | ${data.generatedAt.slice(0, 10)}`;
+          el.versionPill.innerHTML = `<strong>ZEAL v2.1</strong><br />${data.total.toLocaleString()} assets | ${data.generatedAt.slice(0, 10)}`;
           updateBookmarkCount();
           readUrl();
           el.navTabs.querySelectorAll(".nav-tab").forEach((t) => {
@@ -2203,7 +2340,7 @@
           render();
         })
         .catch((err) => {
-          el.viewRoot.innerHTML = `<div class="section-box mascot-empty">${err.message}</div>`;
+          el.viewRoot.innerHTML = `<div class="section-box mascot-empty"><img src="./chibi-idle/Piece_idle.webp" alt="" /><div>${err.message}</div></div>`;
         });
     })();
   </script>

@@ -1,430 +1,467 @@
 {
-  "tachie2-zero": {
-    "atlas": "Tachie2_Zero.atlas",
-    "textures": [
-      "Tachie2_Zero.png"
-    ],
-    "skeleton": "Tachie2_Zero.skel",
-    "format": "binary"
-  },
   "andonisub1": {
+    "name": "Andoni (Outfit)",
+    "category": "Skin / Outfit",
     "atlas": "Tachie_AndoniSub1.atlas",
+    "format": "json",
+    "spine": "4.2.38",
+    "pma": true,
     "textures": [
       "Tachie_AndoniSub1.png"
     ],
-    "skeleton": "Tachie_AndoniSub1_SkeletonData.skel",
-    "format": "json"
+    "json": "Tachie_AndoniSub1_SkeletonData.skel",
+    "charId": "andoni"
   },
   "cangqi": {
+    "name": "Cang Qi",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Cangqi.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Cangqi.png"
     ],
-    "skeleton": "Tachie_Cangqi.skel",
-    "format": "binary"
-  },
-  "chonglan": {
-    "atlas": "Tachie_Chonglan.atlas",
-    "textures": [
-      "Tachie_Chonglan.png"
-    ]
+    "skel": "Tachie_Cangqi.skel",
+    "charId": "cangqi"
   },
   "chorus-fa": {
+    "name": "Chorus (Female A)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Chorus_fa.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Chorus_fa.png"
     ],
-    "skeleton": "Tachie_Chorus_fa.skel",
-    "format": "binary"
+    "skel": "Tachie_Chorus_fa.skel"
   },
   "chorus-fb": {
+    "name": "Chorus (Female B)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Chorus_fb.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Chorus_fb.png"
     ],
-    "skeleton": "Tachie_Chorus_fb.skel",
-    "format": "binary"
+    "skel": "Tachie_Chorus_fb.skel"
   },
   "chorus-fc": {
+    "name": "Chorus (Female C)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Chorus_fc.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Chorus_fc.png"
     ],
-    "skeleton": "Tachie_Chorus_fc.skel",
-    "format": "binary"
+    "skel": "Tachie_Chorus_fc.skel"
   },
   "chorus-fd": {
+    "name": "Chorus (Female D)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Chorus_fd.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Chorus_fd.png"
     ],
-    "skeleton": "Tachie_Chorus_fd.skel",
-    "format": "binary"
+    "skel": "Tachie_Chorus_fd.skel"
   },
   "chorus-m": {
+    "name": "Chorus (Male)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Chorus_m.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Chorus_m.png"
     ],
-    "skeleton": "Tachie_Chorus_m.skel",
-    "format": "binary"
+    "skel": "Tachie_Chorus_m.skel"
   },
   "guard-a": {
+    "name": "Guard A",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Guard_a.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Guard_a.png"
     ],
-    "skeleton": "Tachie_Guard_a.skel",
-    "format": "binary"
+    "skel": "Tachie_Guard_a.skel"
   },
   "guard-b": {
+    "name": "Guard B",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Guard_b.atlas",
+    "format": "json",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Guard_b.png"
     ],
-    "skeleton": "Tachie_Guard_b.skel",
-    "format": "json"
+    "json": "Tachie_Guard_b.skel"
   },
   "guard-c": {
+    "name": "Guard C",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Guard_c.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Guard_c.png"
     ],
-    "skeleton": "Tachie_Guard_c.skel",
-    "format": "binary"
-  },
-  "hemingsub1": {
-    "atlas": "Tachie_HemingSub1.atlas",
-    "textures": [
-      "Tachie_HemingSub1.png"
-    ]
+    "skel": "Tachie_Guard_c.skel"
   },
   "hurricane": {
+    "name": "Hurricane",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Hurricane.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Hurricane.png"
     ],
-    "skeleton": "Tachie_Hurricane.skel",
-    "format": "binary"
-  },
-  "ignasub1": {
-    "atlas": "Tachie_IgnaSub1.atlas",
-    "textures": [
-      "Tachie_IgnaSub1.png"
-    ]
-  },
-  "joshuasub1": {
-    "atlas": "Tachie_JoshuaSub1.atlas",
-    "textures": [
-      "Tachie_JoshuaSub1.png"
-    ]
-  },
-  "kpw-3sub1": {
-    "atlas": "Tachie_KPW-3Sub1.atlas",
-    "textures": [
-      "Tachie_KPW-3Sub1.png"
-    ]
+    "skel": "Tachie_Hurricane.skel"
   },
   "katharsis": {
+    "name": "Katharsis",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Katharsis.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Katharsis.png"
     ],
-    "skeleton": "Tachie_Katharsis.skel",
-    "format": "binary"
+    "skel": "Tachie_Katharsis.skel"
   },
   "laimontsub1": {
+    "name": "Laimont (Outfit)",
+    "category": "Skin / Outfit",
     "atlas": "Tachie_LaimontSub1.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_LaimontSub1.png"
     ],
-    "skeleton": "Tachie_LaimontSub1_SkeletonData.skel",
-    "format": "binary"
-  },
-  "liufengsub1": {
-    "atlas": "Tachie_LiufengSub1.atlas",
-    "textures": [
-      "Tachie_LiufengSub1.png"
-    ]
+    "skel": "Tachie_LaimontSub1_SkeletonData.skel",
+    "charId": "laimont"
   },
   "luwuyuan": {
+    "name": "Lu Wuyuan",
+    "category": "NPC / Archive",
     "atlas": "Tachie_LuWuyuan.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_LuWuyuan.png"
     ],
-    "skeleton": "Tachie_LuWuyuan.skel",
-    "format": "binary"
+    "skel": "Tachie_LuWuyuan.skel"
   },
   "mechanic": {
+    "name": "Mechanic",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Mechanic.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Mechanic.png"
     ],
-    "skeleton": "Tachie_Mechanic.skel",
-    "format": "binary"
+    "skel": "Tachie_Mechanic.skel"
   },
   "merchant": {
+    "name": "Merchant",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Merchant.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Merchant.png"
     ],
-    "skeleton": "Tachie_Merchant.skel",
-    "format": "binary"
-  },
-  "mikololoshop": {
-    "atlas": "Tachie_MikololoShop.atlas",
-    "textures": [
-      "Tachie_MikololoShop.png"
-    ]
-  },
-  "mysterious": {
-    "atlas": "Tachie_Mysterious.atlas",
-    "textures": [
-      "Tachie_Mysterious.png"
-    ]
+    "skel": "Tachie_Merchant.skel"
   },
   "npcatlas": {
+    "name": "Atlas (NPC)",
+    "category": "NPC / Archive",
     "atlas": "Tachie_Npcatlas.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie_Npcatlas.png"
     ],
-    "skeleton": "Tachie_Npcatlas.skel",
-    "format": "binary"
+    "skel": "Tachie_Npcatlas.skel"
   },
   "npcsailor": {
-    "atlas": "Tachine_NPCSailor.atlas",
-    "textures": [],
-    "skeleton": "Tachine_NPCSailor.skel",
-    "format": "binary"
-  },
-  "odaysub1": {
-    "atlas": "Tachie_OdaySub1.atlas",
+    "name": "Sailor (NPC)",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Npcsailor.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
-      "Tachie_OdaySub1.png"
-    ]
-  },
-  "opraysub1": {
-    "atlas": "Tachie_OpraySub1.atlas",
-    "textures": [
-      "Tachie_OpraySub1.png"
-    ]
-  },
-  "pathfinder": {
-    "atlas": "Tachie_Pathfinder.atlas",
-    "textures": [
-      "Tachie_Pathfinder.png"
-    ]
-  },
-  "piecesub1": {
-    "atlas": "Tachie_PieceSub1.atlas",
-    "textures": [
-      "Tachie_PieceSub1.png"
+      "Tachie_Npcsailor.png"
     ],
-    "skeleton": "Tachie_PieceSub1_SkeletonData.skel",
-    "format": "json"
-  },
-  "placeholder": {
-    "atlas": "Tachie_Placeholder.atlas",
-    "textures": [
-      "Tachie_Placeholder.png"
-    ]
-  },
-  "player": {
-    "atlas": "Tachie_Player.atlas",
-    "textures": [
-      "Tachie_Player.png"
-    ],
-    "skeleton": "Tachie_Player.skel",
-    "format": "binary"
-  },
-  "rtw-5sub1": {
-    "atlas": "Tachie_RTW-5Sub1.atlas",
-    "textures": [
-      "Tachie_RTW-5Sub1.png"
-    ]
-  },
-  "ricochetsub1": {
-    "atlas": "Tachie_RicochetSub1.atlas",
-    "textures": [
-      "Tachie_RicochetSub1.png"
-    ]
-  },
-  "sacador": {
-    "atlas": "Tachie_Sacador.atlas",
-    "textures": [
-      "Tachie_Sacador.png"
-    ],
-    "skeleton": "Tachie_Sacador.skel",
-    "format": "binary"
-  },
-  "sacadorsub1": {
-    "atlas": "Tachie_SacadorSub1.atlas",
-    "textures": [
-      "Tachie_SacadorSub1.png"
-    ]
-  },
-  "sailor-a": {
-    "atlas": "Tachie_Sailor_a.atlas",
-    "textures": [
-      "Tachie_Sailor_a.png"
-    ],
-    "skeleton": "Tachie_Sailor_a.skel",
-    "format": "binary"
-  },
-  "sailor-b": {
-    "atlas": "Tachie_Sailor_b.atlas",
-    "textures": [
-      "Tachie_Sailor_b.png"
-    ],
-    "skeleton": "Tachie_Sailor_b.skel",
-    "format": "binary"
-  },
-  "sailor-c": {
-    "atlas": "Tachie_Sailor_c.atlas",
-    "textures": [
-      "Tachie_Sailor_c.png"
-    ],
-    "skeleton": "Tachie_Sailor_c.skel",
-    "format": "binary"
-  },
-  "sailor-d": {
-    "atlas": "Tachie_Sailor_d.atlas",
-    "textures": [
-      "Tachie_Sailor_d.png"
-    ],
-    "skeleton": "Tachie_Sailor_d.skel",
-    "format": "binary"
-  },
-  "scorpion": {
-    "atlas": "Tachie_Scorpion.atlas",
-    "textures": [
-      "Tachie_Scorpion.png"
-    ]
-  },
-  "scorpionsub1": {
-    "atlas": "Tachie_ScorpionSub1.atlas",
-    "textures": [
-      "Tachie_ScorpionSub1.png"
-    ],
-    "skeleton": "Tachie_ScorpionSub1.skel",
-    "format": "binary"
-  },
-  "servalsub1": {
-    "atlas": "Tachie_ServalSub1.atlas",
-    "textures": [
-      "Tachie_ServalSub1.png"
-    ]
-  },
-  "trophy": {
-    "atlas": "Tachie_Trophy.atlas",
-    "textures": [
-      "Tachie_Trophy.png"
-    ],
-    "skeleton": "Tachie_Trophy.skel",
-    "format": "binary"
-  },
-  "tyr": {
-    "atlas": "Tachie_Tyr.atlas",
-    "textures": [
-      "Tachie_Tyr.png"
-    ],
-    "skeleton": "Tachie_Tyr.skel",
-    "format": "binary"
-  },
-  "ululare-a": {
-    "atlas": "Tachie_Ululare_a.atlas",
-    "textures": [
-      "Tachie_Ululare_a.png"
-    ],
-    "skeleton": "Tachie_Ululare_a.skel",
-    "format": "binary"
-  },
-  "vendor-fa": {
-    "atlas": "Tachie_Vendor_fa.atlas",
-    "textures": [
-      "Tachie_Vendor_fa.png"
-    ],
-    "skeleton": "Tachie_Vendor_fa.skel",
-    "format": "binary"
-  },
-  "vendor-fb": {
-    "atlas": "Tachie_Vendor_fb.atlas",
-    "textures": [
-      "Tachie_Vendor_fb.png"
-    ],
-    "skeleton": "Tachie_Vendor_fb.skel",
-    "format": "binary"
-  },
-  "vendor-ma": {
-    "atlas": "Tachie_Vendor_ma.atlas",
-    "textures": [
-      "Tachie_Vendor_ma.png"
-    ],
-    "skeleton": "Tachie_Vendor_ma.skel",
-    "format": "binary"
-  },
-  "vendor-mb": {
-    "atlas": "Tachie_Vendor_mb.atlas",
-    "textures": [
-      "Tachie_Vendor_mb.png"
-    ],
-    "skeleton": "Tachie_Vendor_mb.skel",
-    "format": "binary"
-  },
-  "vesperoth": {
-    "atlas": "Tachie_Vesperoth.atlas",
-    "textures": [
-      "Tachie_Vesperoth.png"
-    ],
-    "skeleton": "Tachie_Vesperoth.skel",
-    "format": "binary"
-  },
-  "yphalos": {
-    "atlas": "Tachie_Yphalos.atlas",
-    "textures": [
-      "Tachie_Yphalos.png"
-    ],
-    "skeleton": "Tachie_Yphalos.skel",
-    "format": "binary"
-  },
-  "zerosub1": {
-    "atlas": "Tachie_ZeroSub1.atlas",
-    "textures": [
-      "Tachie_ZeroSub1.png"
-    ],
-    "skeleton": "Tachie_ZeroSub1_SkeletonData.skel",
-    "format": "json"
+    "skel": "Tachie_Npcsailor.skel"
   },
   "npcyoung": {
+    "name": "Young NPC",
+    "category": "NPC / Archive",
     "atlas": "Tachie__NPCYoung.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
     "textures": [
       "Tachie__NPCYoung.png"
     ],
-    "skeleton": "Tachie__NPCYoung.skel",
-    "format": "binary"
+    "skel": "Tachie__NPCYoung.skel"
   },
-  "npcold": {
-    "atlas": "Tachine_NPCOld.atlas",
-    "textures": [],
-    "skeleton": "Tachine_NPCOld.skel",
-    "format": "binary"
+  "piecesub1": {
+    "name": "Piece (Outfit)",
+    "category": "Skin / Outfit",
+    "atlas": "Tachie_PieceSub1.atlas",
+    "format": "json",
+    "spine": "4.2.38",
+    "pma": true,
+    "textures": [
+      "Tachie_PieceSub1.png"
+    ],
+    "json": "Tachie_PieceSub1_SkeletonData.skel",
+    "charId": "piece"
   },
-  "npcresercher": {
-    "atlas": "Tachine_NPCResercher.atlas",
-    "textures": [],
-    "skeleton": "Tachine_NPCResercher.skel",
-    "format": "binary"
+  "player": {
+    "name": "Player",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Player.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Player.png"
+    ],
+    "skel": "Tachie_Player.skel"
   },
-  "npcteacher": {
-    "atlas": "Tachine_NPCTeacher.atlas",
-    "textures": [],
-    "skeleton": "Tachine_NPCTeacher.skel",
-    "format": "binary"
+  "sacador": {
+    "name": "Sacador (Archive)",
+    "category": "Playable Archive",
+    "atlas": "Tachie_Sacador.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Sacador.png"
+    ],
+    "skel": "Tachie_Sacador.skel",
+    "charId": "sacador"
   },
-  "npcworker": {
-    "atlas": "Tachine_NPCWorker.atlas",
-    "textures": [],
-    "skeleton": "Tachine_NPCWorker.skel",
-    "format": "binary"
+  "sailor-a": {
+    "name": "Sailor A",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Sailor_a.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Sailor_a.png"
+    ],
+    "skel": "Tachie_Sailor_a.skel"
+  },
+  "sailor-b": {
+    "name": "Sailor B",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Sailor_b.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Sailor_b.png"
+    ],
+    "skel": "Tachie_Sailor_b.skel"
+  },
+  "sailor-c": {
+    "name": "Sailor C",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Sailor_c.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Sailor_c.png"
+    ],
+    "skel": "Tachie_Sailor_c.skel"
+  },
+  "sailor-d": {
+    "name": "Sailor D",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Sailor_d.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Sailor_d.png"
+    ],
+    "skel": "Tachie_Sailor_d.skel"
+  },
+  "scorpionsub1": {
+    "name": "Paracel (Outfit)",
+    "category": "Skin / Outfit",
+    "atlas": "Tachie_ScorpionSub1.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_ScorpionSub1.png"
+    ],
+    "skel": "Tachie_ScorpionSub1.skel",
+    "charId": "paracel"
+  },
+  "tachie2-zero": {
+    "name": "Zero (Alt Tachie)",
+    "category": "Skin / Outfit",
+    "atlas": "Tachie2_Zero.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie2_Zero.png"
+    ],
+    "skel": "Tachie2_Zero.skel",
+    "charId": "zero"
+  },
+  "trophy": {
+    "name": "Trophy",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Trophy.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Trophy.png"
+    ],
+    "skel": "Tachie_Trophy.skel"
+  },
+  "tyr": {
+    "name": "Tyr (Archive)",
+    "category": "Playable Archive",
+    "atlas": "Tachie_Tyr.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Tyr.png"
+    ],
+    "skel": "Tachie_Tyr.skel",
+    "charId": "tyr"
+  },
+  "ululare-a": {
+    "name": "Ululare A",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Ululare_a.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Ululare_a.png"
+    ],
+    "skel": "Tachie_Ululare_a.skel"
+  },
+  "vendor-fa": {
+    "name": "Vendor (Female A)",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Vendor_fa.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Vendor_fa.png"
+    ],
+    "skel": "Tachie_Vendor_fa.skel"
+  },
+  "vendor-fb": {
+    "name": "Vendor (Female B)",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Vendor_fb.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Vendor_fb.png"
+    ],
+    "skel": "Tachie_Vendor_fb.skel"
+  },
+  "vendor-ma": {
+    "name": "Vendor (Male A)",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Vendor_ma.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Vendor_ma.png"
+    ],
+    "skel": "Tachie_Vendor_ma.skel"
+  },
+  "vendor-mb": {
+    "name": "Vendor (Male B)",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Vendor_mb.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Vendor_mb.png"
+    ],
+    "skel": "Tachie_Vendor_mb.skel"
+  },
+  "vesperoth": {
+    "name": "Vesperoth",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Vesperoth.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Vesperoth.png"
+    ],
+    "skel": "Tachie_Vesperoth.skel"
+  },
+  "yphalos": {
+    "name": "Yphalos",
+    "category": "NPC / Archive",
+    "atlas": "Tachie_Yphalos.atlas",
+    "format": "skel",
+    "spine": "4.2.43",
+    "pma": true,
+    "textures": [
+      "Tachie_Yphalos.png"
+    ],
+    "skel": "Tachie_Yphalos.skel"
+  },
+  "zerosub1": {
+    "name": "Zero (Outfit)",
+    "category": "Skin / Outfit",
+    "atlas": "Tachie_ZeroSub1.atlas",
+    "format": "json",
+    "spine": "4.2.38",
+    "pma": true,
+    "textures": [
+      "Tachie_ZeroSub1.png"
+    ],
+    "json": "Tachie_ZeroSub1_SkeletonData.skel",
+    "charId": "zero"
   }
 }

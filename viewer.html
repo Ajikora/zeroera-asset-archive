@@ -1,439 +1,2036 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ZeroERA Live Spine 4.2 Viewer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroERA Animation Player - Spine &amp; Skeleton Viewer</title>
+  <meta name="description" content="Interactive Spine 4.2 and chibi skeleton animation player for Scarlet Tide: ZeroERA. Browse tachie rigs, chibis, NPC archives, and animated bone skeletons with timeline scrubbing, speed controls, and CDN links." />
+  <meta name="theme-color" content="#ff3b4e" />
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/spine-player.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/spine-player.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/iife/spine-player.min.js"></script>
   <style>
     :root {
-      --bg: #101218;
-      --panel: #181c26;
-      --panel-2: #202634;
-      --border: #2c3547;
-      --text: #eef2f8;
-      --muted: #98a4ba;
+      --bg: #eef0f5;
+      --surface: #ffffff;
+      --surface-2: #f5f7fb;
+      --border: #d2d9e4;
+      --border-strong: #aeb8c9;
+      --text: #18202e;
+      --muted: #5a657a;
       --coral: #ff3b4e;
       --coral-dark: #d42235;
+      --coral-soft: rgba(255, 59, 78, 0.12);
+      --cyan: #38bdf8;
+      --navy: #1b2538;
+      --navy-2: #26344d;
+      --navy-text: #ffffff;
+      --tile-bg: #141821;
+      --checker-a: #dce2eb;
+      --checker-b: #f1f4f9;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
     }
+
+    [data-theme="dark"] {
+      --bg: #101218;
+      --surface: #181c26;
+      --surface-2: #202634;
+      --border: #2c3547;
+      --border-strong: #414e68;
+      --text: #eef2f8;
+      --muted: #98a4ba;
+      --coral: #ff4759;
+      --coral-dark: #dc2e40;
+      --coral-soft: rgba(255, 71, 89, 0.18);
+      --cyan: #38bdf8;
+      --navy: #232e42;
+      --navy-2: #2e3c56;
+      --navy-text: #f3f6fb;
+      --tile-bg: #0d1016;
+      --checker-a: #1a202d;
+      --checker-b: #232b3b;
+      --shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.4;
       min-height: 100vh;
+    }
+
+    a { color: var(--coral); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero Banner (matches ZeroERA Asset Archive) */
+    .hero-banner {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(18, 23, 34, 0.86) 0%, rgba(24, 28, 40, 0.88) 100%),
+        url("./story-bg/AVG_SCENE_023.webp") center 34% / cover no-repeat;
+      color: #ffffff;
+      padding: 14px 18px 15px;
+      border-bottom: 3px solid var(--coral);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-inner {
+      max-width: 1360px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    header {
-      padding: 12px 18px;
-      background: var(--panel);
-      border-bottom: 3px solid var(--coral);
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-lockup:hover {
+      text-decoration: none;
+    }
+
+    .zero-avatar-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      background: #141923;
+      transition: border-color 0.14s;
+    }
+
+    .brand-lockup:hover .zero-avatar-frame {
+      border-color: var(--coral);
+    }
+
+    .zero-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-wordmark {
+      margin: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .logo-zero {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-sub-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #ff6b78;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-chibi {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tool-chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 18, 28, 0.72);
+      color: #eef2f8;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .tool-chip:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .version-pill {
+      background: rgba(12, 16, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      color: #cfd7e6;
+      line-height: 1.2;
+    }
+
+    .version-pill strong { color: #ffffff; }
+
+    /* Main Wrapper */
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 14px 36px;
+    }
+
+    /* Sprite-backed Category Tabs */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 14px 5px 7px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.14s, transform 0.12s, background 0.14s;
+    }
+
+    .nav-tab img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--coral);
+      transform: translateY(-1px);
+    }
+
+    .nav-tab.active {
+      border-color: var(--coral);
+      background: var(--coral);
+      color: #ffffff;
+    }
+
+    .nav-tab .tab-cnt {
+      font-size: 11px;
+      opacity: 0.88;
+    }
+
+    /* Two-column Workspace */
+    .player-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* Section Boxes */
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-bar {
+      background: linear-gradient(105deg, var(--coral) 0%, var(--coral-dark) 100%);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-bar.navy {
+      background: linear-gradient(105deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--navy-text);
+    }
+
+    .section-body {
+      padding: 10px;
+    }
+
+    /* Sidebar Rig Browser */
+    .rig-search-wrap {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      font-size: 13px;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px var(--coral-soft);
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .f-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .f-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .f-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .rig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 640px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .rig-tile {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--tile-bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s, transform 0.12s, box-shadow 0.14s;
+    }
+
+    .rig-tile:hover {
+      border-color: var(--coral);
+      transform: translateY(-1px);
+    }
+
+    .rig-tile.active {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 2px var(--coral-soft);
+    }
+
+    .rig-tile-img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2d364b 0%, #121620 100%);
+    }
+
+    .rig-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rig-tile-img.contain img {
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .rig-tile-fallback {
+      color: #cfd7e6;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .rig-tile-name {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rig-tile-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: var(--coral);
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .rig-tile-badge.skel {
+      background: #0ea5e9;
+    }
+
+    /* Stage Header & Action Buttons */
+    .stage-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .stage-rig-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .meta-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e6ecf7;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-badge.coral {
+      background: var(--coral);
+      color: #ffffff;
+    }
+
+    .stage-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .stage-chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 16, 24, 0.45);
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage-chip:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Viewport */
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .stage-viewport:active {
+      cursor: grabbing;
+    }
+
+    .stage-viewport.bg-check {
+      background-image:
+        linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: var(--checker-b);
+    }
+    .stage-viewport.bg-dark { background: #0e1015; }
+    .stage-viewport.bg-light { background: #ffffff; }
+    .stage-viewport.bg-green { background: #00d936; }
+    .stage-viewport.bg-blue { background: #0095ff; }
+
+    #spineMount {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+
+    #spineMount .spine-player,
+    #spineMount .spine-player-canvas {
+      width: 100% !important;
+      height: 100% !important;
+      background: transparent !important;
+    }
+
+    #boneCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .stage-overlay-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(14, 18, 28, 0.72);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .stage-overlay-msg.visible {
+      display: flex;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(14, 18, 28, 0.72);
+      color: #dce4f2;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Transport & Controls Bar */
+    .controls-panel {
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      text-decoration: none;
+    }
+
+    .action-btn.primary {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--coral-dark);
+      color: #ffffff;
+    }
+
+    .action-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .scrubber {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+
+    .time-readout {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      min-width: 92px;
+      text-align: right;
+    }
+
+    .controls-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .brand {
-      display: inline-flex;
+
+    .ctrl-group {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.4);
-      object-fit: cover;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 900;
-    }
-    .brand span {
-      color: #ff6b78;
-    }
-    .header-note {
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 12px;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       color: var(--muted);
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
-      padding: 10px 18px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
+
+    .select-box {
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
     }
-    .toolbar label {
+
+    .check-label {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    select, button, a.btn {
-      background: #11151f;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 5px 9px;
-      font-size: 12.5px;
-      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
     }
-    select:hover, button:hover, a.btn:hover {
-      border-color: var(--coral);
-    }
-    button.primary {
-      background: var(--coral);
-      border-color: var(--coral);
-      color: #fff;
-    }
-    button.primary:hover {
-      background: var(--coral-dark);
-    }
-    .hidden { display: none !important; }
-    main {
-      flex: 1;
+
+    .swatch-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      gap: 4px;
     }
-    .stage-wrap {
-      width: min(96vw, 1080px);
-      height: min(76vh, 720px);
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: var(--coral);
+    }
+
+    /* Animations Grid */
+    .anim-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .anim-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .anim-pill:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .anim-pill.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #ffffff;
+    }
+
+    .anim-dur {
+      font-size: 10.5px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Files & Metadata Row */
+    .files-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skeleton-note {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      background-image:
-        linear-gradient(45deg, #1d2330 25%, transparent 25%),
-        linear-gradient(-45deg, #1d2330 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1d2330 75%),
-        linear-gradient(-45deg, transparent 75%, #1d2330 75%);
-      background-size: 22px 22px;
-      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
-      background-color: #151923;
-    }
-    .stage-wrap.bg-light { background: #f5f7fb; }
-    .stage-wrap.bg-dark { background: #0c0e14; }
-    .stage-wrap.bg-green { background: #00d936; }
-    .stage-wrap.bg-blue { background: #0095ff; }
-    #player {
-      width: 100%;
-      height: 100%;
-    }
-    #status {
-      padding: 0 18px 14px;
-      text-align: center;
+      border-left: 4px solid #0ea5e9;
+      border-radius: 5px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .skeleton-note strong { color: var(--text); }
+
+    /* Footer */
+    .archive-disclaimer {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-disclaimer strong { color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 18px;
+      background: var(--coral);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.16s, transform 0.16s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .player-layout {
+        grid-template-columns: 1fr;
+      }
+      .rig-grid {
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        max-height: 240px;
+      }
+      .stage-viewport {
+        height: 430px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="./index.html">
-      <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
-      <h1>ZeroERA <span>Live Spine 4.2 Viewer</span></h1>
-    </a>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <a class="btn" href="./live2d.html">Live2D Cubism 4 Viewer</a>
-      <a class="btn" href="./index.html">Back to Archive</a>
+  <header class="hero-banner">
+    <div class="hero-inner">
+      <a class="brand-lockup" href="./index.html" title="Back to ZeroERA Asset Archive">
+        <div class="zero-avatar-frame">
+          <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
+        </div>
+        <h1 class="logo-wordmark">
+          <span class="logo-zero">ZeroERA</span>
+          <span class="logo-sub-title">Animation Player</span>
+        </h1>
+        <img class="brand-chibi" src="./chibi-idle/Zero_idle.webp?header=1" alt="Zero chibi" />
+      </a>
+
+      <div class="hero-tools">
+        <button class="tool-chip" id="themeBtn" type="button">Dark Mode</button>
+        <a class="tool-chip" href="./index.html">Asset Archive</a>
+        <a class="tool-chip" href="./live2d.html">Live2D Viewer</a>
+        <a class="tool-chip" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
+        <a class="tool-chip" href="https://github.com/Ajikora/zeroera-asset-archive" target="_blank" rel="noopener">GitHub</a>
+        <div class="version-pill" id="versionPill">
+          <strong>Spine 4.2</strong> Player
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="toolbar">
-    <label>Type
-      <select id="typeSelect"></select>
-    </label>
-    <label>Character
-      <select id="charSelect"></select>
-    </label>
-    <label>Animation
-      <select id="animSelect"></select>
-    </label>
-    <label id="skinLabel" class="hidden">Skin
-      <select id="skinSelect"></select>
-    </label>
-    <button id="pauseBtn" class="primary" type="button">Pause</button>
-    <label>Speed
-      <select id="speedSelect">
-        <option value="0.25">0.25x</option>
-        <option value="0.5">0.5x</option>
-        <option value="1" selected>1x</option>
-        <option value="1.5">1.5x</option>
-        <option value="2">2x</option>
-      </select>
-    </label>
-    <label>BG
-      <select id="bgSelect">
-        <option value="checker" selected>Checker</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-        <option value="green">Green</option>
-        <option value="blue">Blue</option>
-      </select>
-    </label>
-    <label>
-      <input id="pmaToggle" type="checkbox" checked />
-      PMA
-    </label>
-    <button id="copySnippetBtn" type="button">Copy {{SpineViewer}}</button>
-  </div>
+  <main class="wrap">
+    <nav class="nav-tabs" id="catTabs" aria-label="Rig categories">
+      <button class="nav-tab active" data-type="tachie" type="button">
+        <img src="./chibi-idle/Zero_idle.webp" alt="" />
+        <span>Tachie Spines <span class="tab-cnt" id="cnt-tachie"></span></span>
+      </button>
+      <button class="nav-tab" data-type="chibi" type="button">
+        <img src="./chibi-idle/Serval_idle.webp" alt="" />
+        <span>Chibi Spines <span class="tab-cnt" id="cnt-chibi"></span></span>
+      </button>
+      <button class="nav-tab" data-type="tachie-archive" type="button">
+        <img src="./tachie-archive/cangqi/Tachie_Cangqi.png" alt="" />
+        <span>Archive &amp; NPCs <span class="tab-cnt" id="cnt-tachie-archive"></span></span>
+      </button>
+      <button class="nav-tab" data-type="chibi-skeletons" type="button">
+        <img src="./chibi-idle/AXE_idle.webp" alt="" />
+        <span>Chibi Skeletons <span class="tab-cnt" id="cnt-chibi-skeletons"></span></span>
+      </button>
+    </nav>
 
-  <main>
-    <div id="stageWrap" class="stage-wrap">
-      <div id="player"></div>
+    <div class="player-layout">
+      <!-- Left: Visual Rig Browser -->
+      <aside class="section-box">
+        <div class="section-bar">
+          <span id="browserTitle">Tachie Rigs</span>
+          <span id="browserCount">0</span>
+        </div>
+        <div class="section-body">
+          <div class="rig-search-wrap">
+            <input id="rigSearch" class="search-box" type="search" placeholder="Filter rigs by name..." autocomplete="off" />
+          </div>
+          <div class="filter-strip" id="subFilters"></div>
+          <div class="rig-grid" id="rigGrid"></div>
+        </div>
+      </aside>
+
+      <!-- Right: Stage + Animations + Files -->
+      <div>
+        <section class="section-box">
+          <div class="section-bar navy">
+            <div class="stage-title-group">
+              <span class="stage-rig-name" id="stageRigName">Loading...</span>
+              <span class="meta-badge coral" id="stageTypeBadge">Tachie</span>
+              <span class="meta-badge" id="stageVerBadge">Spine 4.2</span>
+              <span class="meta-badge" id="stageStatBadge"></span>
+            </div>
+            <div class="stage-head-actions">
+              <a class="stage-chip" id="dossierLink" href="./index.html" style="display:none;">Character Page</a>
+              <button class="stage-chip" id="copySnippetBtn" type="button">Copy {{SpineViewer}}</button>
+              <button class="stage-chip" id="copyLinkBtn" type="button">Share Link</button>
+              <button class="stage-chip" id="snapshotBtn" type="button">Save PNG</button>
+              <button class="stage-chip" id="resetViewBtn" type="button">Reset View</button>
+            </div>
+          </div>
+
+          <div class="stage-viewport bg-check" id="stageViewport">
+            <div id="spineMount"></div>
+            <canvas id="boneCanvas"></canvas>
+            <div class="stage-overlay-msg" id="stageOverlay">Loading rig...</div>
+            <div class="stage-hint">Scroll to zoom | Drag to pan | Space to play/pause</div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="timeline-row">
+              <button class="action-btn primary" id="playPauseBtn" type="button">Pause</button>
+              <button class="action-btn" id="stepBackBtn" type="button" title="Step back 1/30s">-1f</button>
+              <button class="action-btn" id="stepFwdBtn" type="button" title="Step forward 1/30s">+1f</button>
+              <button class="action-btn active" id="loopBtn" type="button">Loop: On</button>
+              <input class="scrubber" id="timelineScrubber" type="range" min="0" max="1" step="0.001" value="0" />
+              <span class="time-readout" id="timeReadout">0.00s / 0.00s</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="ctrl-group" id="speedGroup">
+                <span class="ctrl-label">Speed</span>
+                <button class="f-btn" data-speed="0.25" type="button">0.25x</button>
+                <button class="f-btn" data-speed="0.5" type="button">0.5x</button>
+                <button class="f-btn active" data-speed="1" type="button">1x</button>
+                <button class="f-btn" data-speed="1.5" type="button">1.5x</button>
+                <button class="f-btn" data-speed="2" type="button">2x</button>
+              </div>
+
+              <div class="ctrl-group">
+                <span class="ctrl-label">BG</span>
+                <div class="swatch-row" id="swatchRow" title="Stage background">
+                  <div class="swatch active" data-bg="bg-check" style="background:repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50%/10px 10px;"></div>
+                  <div class="swatch" data-bg="bg-dark" style="background:#0e1015;"></div>
+                  <div class="swatch" data-bg="bg-light" style="background:#ffffff;"></div>
+                  <div class="swatch" data-bg="bg-green" style="background:#00d936;"></div>
+                  <div class="swatch" data-bg="bg-blue" style="background:#0095ff;"></div>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <span class="ctrl-label">Zoom</span>
+                <button class="f-btn" id="zoomOutBtn" type="button">-</button>
+                <button class="f-btn" id="zoomResetBtn" type="button">100%</button>
+                <button class="f-btn" id="zoomInBtn" type="button">+</button>
+              </div>
+
+              <div class="ctrl-group" id="skinGroup" style="display:none;">
+                <span class="ctrl-label">Skin</span>
+                <select class="select-box" id="skinSelect"></select>
+              </div>
+
+              <div class="ctrl-group" id="pmaGroup">
+                <label class="check-label" title="Premultiplied Alpha (recommended for ZeroERA Spine atlases)">
+                  <input type="checkbox" id="pmaToggle" checked />
+                  PMA
+                </label>
+              </div>
+
+              <div class="ctrl-group" id="boneLabelGroup" style="display:none;">
+                <label class="check-label" title="Show bone names on skeleton preview">
+                  <input type="checkbox" id="boneLabelToggle" />
+                  Bone Labels
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-box">
+          <div class="section-bar">
+            <span>Animations</span>
+            <span id="animCountBadge">0 animations</span>
+          </div>
+          <div class="section-body">
+            <div class="skeleton-note" id="skeletonNote" style="display:none;">
+              <strong>Skeleton-Only Rig:</strong> Files in <code>chibi-skeletons/</code> contain Spine 4.2 bone and animation data without texture atlases, so they render here as live animated bone hierarchies.
+            </div>
+            <div class="anim-grid" id="animGrid"></div>
+          </div>
+        </section>
+
+        <section class="section-box">
+          <div class="section-bar navy">
+            <span>Rig Files &amp; CDN Links</span>
+            <span id="rigPathBadge"></span>
+          </div>
+          <div class="section-body">
+            <div class="files-strip" id="filesStrip"></div>
+          </div>
+        </section>
+      </div>
     </div>
-  </main>
-  <div id="status">Loading manifests...</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/iife/spine-player.js"></script>
+    <footer class="archive-disclaimer">
+      <div>
+        <strong>Source Disclaimer:</strong> All Spine rigs and skeletons hosted here are datamined directly from Scarlet Tide: ZeroERA game files.
+      </div>
+      <div>
+        Part of <a href="./index.html">ZeroERA Asset Archive</a> | Maintained for <a href="https://zeroera.wiki" target="_blank" rel="noopener">Scarlet Tide: ZeroERA Wiki</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
   <script>
     (function () {
-      var manifests = { tachie: {}, chibi: {} };
-      var currentPlayer = null;
+      const REPO = "Ajikora/zeroera-asset-archive";
+      const BRANCH = "main";
+      const CDN_BASE = "https://cdn.jsdelivr.net/gh/" + REPO + "@" + BRANCH + "/";
 
-      var typeSelect = document.getElementById("typeSelect");
-      var charSelect = document.getElementById("charSelect");
-      var animSelect = document.getElementById("animSelect");
-      var skinLabel = document.getElementById("skinLabel");
-      var skinSelect = document.getElementById("skinSelect");
-      var pauseBtn = document.getElementById("pauseBtn");
-      var speedSelect = document.getElementById("speedSelect");
-      var bgSelect = document.getElementById("bgSelect");
-      var pmaToggle = document.getElementById("pmaToggle");
-      var copySnippetBtn = document.getElementById("copySnippetBtn");
-      var stageWrap = document.getElementById("stageWrap");
-      var playerEl = document.getElementById("player");
-      var statusEl = document.getElementById("status");
+      const TYPE_LABELS = {
+        "tachie": "Tachie Spine",
+        "chibi": "Chibi Spine",
+        "tachie-archive": "Archive / NPC Spine",
+        "chibi-skeletons": "Chibi Skeleton"
+      };
 
-      function disposeCurrent() {
-        if (currentPlayer && typeof currentPlayer.dispose === "function") {
-          try { currentPlayer.dispose(); } catch (e) {}
-        }
-        currentPlayer = null;
-        playerEl.innerHTML = "";
+      const state = {
+        manifests: {
+          "tachie": {},
+          "chibi": {},
+          "tachie-archive": {},
+          "chibi-skeletons": {}
+        },
+        charLookup: new Map(),
+        type: "tachie",
+        charKey: null,
+        subFilter: "all",
+        search: "",
+        speed: 1,
+        loop: true,
+        paused: false,
+        pma: true,
+        showBoneLabels: false,
+        bg: "bg-check",
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        activeAnim: null,
+        activeSkin: "default",
+        player: null,
+        boneRuntime: null,
+        rafId: null,
+        scrubbing: false
+      };
+
+      const el = {
+        themeBtn: document.getElementById("themeBtn"),
+        versionPill: document.getElementById("versionPill"),
+        catTabs: document.getElementById("catTabs"),
+        browserTitle: document.getElementById("browserTitle"),
+        browserCount: document.getElementById("browserCount"),
+        rigSearch: document.getElementById("rigSearch"),
+        subFilters: document.getElementById("subFilters"),
+        rigGrid: document.getElementById("rigGrid"),
+        stageRigName: document.getElementById("stageRigName"),
+        stageTypeBadge: document.getElementById("stageTypeBadge"),
+        stageVerBadge: document.getElementById("stageVerBadge"),
+        stageStatBadge: document.getElementById("stageStatBadge"),
+        dossierLink: document.getElementById("dossierLink"),
+        copySnippetBtn: document.getElementById("copySnippetBtn"),
+        copyLinkBtn: document.getElementById("copyLinkBtn"),
+        snapshotBtn: document.getElementById("snapshotBtn"),
+        resetViewBtn: document.getElementById("resetViewBtn"),
+        stageViewport: document.getElementById("stageViewport"),
+        spineMount: document.getElementById("spineMount"),
+        boneCanvas: document.getElementById("boneCanvas"),
+        stageOverlay: document.getElementById("stageOverlay"),
+        playPauseBtn: document.getElementById("playPauseBtn"),
+        stepBackBtn: document.getElementById("stepBackBtn"),
+        stepFwdBtn: document.getElementById("stepFwdBtn"),
+        loopBtn: document.getElementById("loopBtn"),
+        scrubber: document.getElementById("timelineScrubber"),
+        timeReadout: document.getElementById("timeReadout"),
+        speedGroup: document.getElementById("speedGroup"),
+        swatchRow: document.getElementById("swatchRow"),
+        zoomOutBtn: document.getElementById("zoomOutBtn"),
+        zoomResetBtn: document.getElementById("zoomResetBtn"),
+        zoomInBtn: document.getElementById("zoomInBtn"),
+        skinGroup: document.getElementById("skinGroup"),
+        skinSelect: document.getElementById("skinSelect"),
+        pmaGroup: document.getElementById("pmaGroup"),
+        pmaToggle: document.getElementById("pmaToggle"),
+        boneLabelGroup: document.getElementById("boneLabelGroup"),
+        boneLabelToggle: document.getElementById("boneLabelToggle"),
+        animCountBadge: document.getElementById("animCountBadge"),
+        skeletonNote: document.getElementById("skeletonNote"),
+        animGrid: document.getElementById("animGrid"),
+        rigPathBadge: document.getElementById("rigPathBadge"),
+        filesStrip: document.getElementById("filesStrip"),
+        toast: document.getElementById("toast")
+      };
+
+      // Theme sync with index.html
+      const savedTheme = localStorage.getItem("zeal-theme") || "light";
+      applyTheme(savedTheme);
+      el.themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("zeal-theme", next);
+      });
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        el.themeBtn.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
       }
 
-      function syncUrl(type, slug) {
-        var p = new URLSearchParams();
-        p.set("type", type);
-        p.set("char", slug);
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1800);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast("Copied " + label);
+      }
+
+      function encodePath(p) {
+        return p.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function cdnUrl(relPath) {
+        return CDN_BASE + encodePath(relPath);
+      }
+
+      function showOverlay(msg) {
+        el.stageOverlay.textContent = msg;
+        el.stageOverlay.classList.add("visible");
+      }
+
+      function hideOverlay() {
+        el.stageOverlay.classList.remove("visible");
+      }
+
+      function inferCharId(type, key, entry) {
+        if (entry && entry.charId) return entry.charId;
+        const clean = key.replace(/-skin$|-illustration$|sub1$/i, "").toLowerCase();
+        if (clean === "scorpion") return "paracel";
+        if (state.charLookup.has(clean)) return clean;
+        return null;
+      }
+
+      function getRigThumb(type, key, entry) {
+        const cid = inferCharId(type, key, entry);
+        if (cid && state.charLookup.has(cid)) {
+          const c = state.charLookup.get(cid);
+          if (c.portrait) return { src: "./" + encodePath(c.portrait), contain: false };
+          if (c.chibi) return { src: "./" + encodePath(c.chibi), contain: true };
+        }
+        if (type === "chibi" && entry.fallback) {
+          return { src: "./chibi/" + encodeURIComponent(key) + "/" + encodeURIComponent(entry.fallback), contain: true };
+        }
+        if (entry.textures && entry.textures.length) {
+          return { src: "./" + encodePath(type + "/" + key + "/" + entry.textures[0]), contain: true };
+        }
+        return null;
+      }
+
+      function syncUrl() {
+        const p = new URLSearchParams();
+        p.set("type", state.type);
+        if (state.charKey) p.set("char", state.charKey);
+        if (state.activeAnim) p.set("anim", state.activeAnim);
+        if (state.bg !== "bg-check") p.set("bg", state.bg);
         history.replaceState(null, "", "?" + p.toString());
       }
 
-      function pickDefaultAnim(names) {
-        if (!names || !names.length) return "";
-        var preferred = ["idle-down-diagonal", "idle", "Idle", "daiji", "animation"];
-        for (var i = 0; i < preferred.length; i++) {
-          if (names.indexOf(preferred[i]) !== -1) return preferred[i];
+      function applyStageTransform() {
+        el.zoomResetBtn.textContent = Math.round(state.zoom * 100) + "%";
+        if (state.type !== "chibi-skeletons") {
+          el.spineMount.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        } else {
+          el.spineMount.style.transform = "";
         }
-        for (var j = 0; j < names.length; j++) {
-          if (names[j].toLowerCase().indexOf("idle") !== -1) return names[j];
-        }
-        return names[0];
       }
 
-      function populateChars(type, preferredSlug) {
-        var data = manifests[type] || {};
-        var slugs = Object.keys(data).sort();
-        charSelect.innerHTML = "";
-        slugs.forEach(function (slug) {
-          var entry = data[slug];
-          var opt = document.createElement("option");
-          opt.value = slug;
-          var suffix = entry.category ? " [" + entry.category + "]" : "";
-          opt.textContent = (entry.name || slug) + suffix;
-          charSelect.appendChild(opt);
+      function resetView() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyStageTransform();
+      }
+
+      // Dispose active SpinePlayer or BoneRuntime
+      function disposeActive() {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (state.player) {
+          try { state.player.dispose(); } catch (e) {}
+          state.player = null;
+        }
+        state.boneRuntime = null;
+        el.spineMount.innerHTML = "";
+        el.boneCanvas.style.display = "none";
+        el.spineMount.style.display = "block";
+      }
+
+      // Render left-side visual rig browser
+      function renderBrowser() {
+        const manifest = state.manifests[state.type] || {};
+        const entries = Object.entries(manifest).sort((a, b) =>
+          (a[1].name || a[0]).localeCompare(b[1].name || b[0])
+        );
+
+        el.browserTitle.textContent = TYPE_LABELS[state.type] + "s";
+
+        // Sub-category filter pills
+        const cats = Array.from(new Set(entries.map(([, v]) => v.category).filter(Boolean)));
+        el.subFilters.innerHTML = "";
+        if (cats.length > 1) {
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "f-btn" + (state.subFilter === "all" ? " active" : "");
+          allBtn.textContent = "All (" + entries.length + ")";
+          allBtn.addEventListener("click", () => { state.subFilter = "all"; renderBrowser(); });
+          el.subFilters.appendChild(allBtn);
+
+          for (const cat of cats) {
+            const cnt = entries.filter(([, v]) => v.category === cat).length;
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "f-btn" + (state.subFilter === cat ? " active" : "");
+            b.textContent = cat + " (" + cnt + ")";
+            b.addEventListener("click", () => { state.subFilter = cat; renderBrowser(); });
+            el.subFilters.appendChild(b);
+          }
+        }
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = entries.filter(([k, v]) => {
+          if (state.subFilter !== "all" && v.category !== state.subFilter) return false;
+          if (!q) return true;
+          const hay = (k + " " + (v.name || "") + " " + (v.category || "")).toLowerCase();
+          return hay.includes(q);
         });
-        if (!slugs.length) {
-          disposeCurrent();
-          statusEl.textContent = "No rigs listed in ./" + type + "/manifest.json.";
+
+        el.browserCount.textContent = filtered.length + " / " + entries.length;
+        el.rigGrid.innerHTML = "";
+
+        if (!filtered.length) {
+          el.rigGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px 8px;color:var(--muted);font-size:12px;">No matching rigs.</div>';
           return;
         }
-        var targetSlug = (preferredSlug && data[preferredSlug]) ? preferredSlug : slugs[0];
-        charSelect.value = targetSlug;
-        loadRig(type, targetSlug, true);
+
+        const frag = document.createDocumentFragment();
+        for (const [key, entry] of filtered) {
+          const tile = document.createElement("div");
+          tile.className = "rig-tile" + (key === state.charKey ? " active" : "");
+          tile.title = (entry.name || key) + (entry.spine ? " (Spine " + entry.spine + ")" : "");
+
+          const imgWrap = document.createElement("div");
+          const thumb = getRigThumb(state.type, key, entry);
+          imgWrap.className = "rig-tile-img" + (thumb && thumb.contain ? " contain" : "");
+          if (thumb) {
+            const img = document.createElement("img");
+            img.src = thumb.src;
+            img.alt = entry.name || key;
+            img.loading = "lazy";
+            imgWrap.appendChild(img);
+          } else {
+            const fb = document.createElement("div");
+            fb.className = "rig-tile-fallback";
+            fb.textContent = (entry.name || key).slice(0, 2).toUpperCase();
+            imgWrap.appendChild(fb);
+          }
+
+          const badge = document.createElement("span");
+          badge.className = "rig-tile-badge" + (state.type === "chibi-skeletons" ? " skel" : "");
+          badge.textContent = state.type === "chibi-skeletons" ? "BONE" : (entry.format === "skel" ? "BIN" : "SP");
+
+          const name = document.createElement("div");
+          name.className = "rig-tile-name";
+          name.textContent = entry.name || key;
+
+          tile.append(imgWrap, badge, name);
+          tile.addEventListener("click", () => loadRig(state.type, key));
+          frag.appendChild(tile);
+        }
+        el.rigGrid.appendChild(frag);
       }
 
-      function loadRig(type, slug, syncPma) {
-        var entry = (manifests[type] || {})[slug];
-        if (!entry) return;
-        syncUrl(type, slug);
-        if (syncPma) {
-          pmaToggle.checked = entry.pma !== false;
+      function renderAnimList(anims, selectedName, onSelect) {
+        el.animGrid.innerHTML = "";
+        el.animCountBadge.textContent = anims.length + " animation" + (anims.length === 1 ? "" : "s");
+        if (!anims.length) {
+          el.animGrid.innerHTML = '<span style="font-size:12px;color:var(--muted);">No animations found in this skeleton.</span>';
+          return;
         }
-        disposeCurrent();
-        pauseBtn.textContent = "Pause";
-        animSelect.innerHTML = "";
-        skinLabel.classList.add("hidden");
-        skinSelect.innerHTML = "";
-        statusEl.textContent = "Loading " + (entry.name || slug) + " (Spine " + (entry.spine || "4.2") + ")...";
+        const frag = document.createDocumentFragment();
+        for (const a of anims) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "anim-pill" + (a.name === selectedName ? " active" : "");
+          btn.dataset.anim = a.name;
+          btn.innerHTML = `<span>${a.name}</span><span class="anim-dur">${a.duration.toFixed(2)}s</span>`;
+          btn.addEventListener("click", () => onSelect(a.name));
+          frag.appendChild(btn);
+        }
+        el.animGrid.appendChild(frag);
+      }
 
-        var base = "./" + type + "/" + slug + "/";
-        var isJson = entry.format === "json" || Boolean(entry.json);
-        var opts = {
-          atlasUrl: base + entry.atlas,
+      function highlightActiveAnim(name) {
+        state.activeAnim = name;
+        el.animGrid.querySelectorAll(".anim-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.anim === name);
+        });
+        syncUrl();
+      }
+
+      function renderFilesStrip(type, key, entry) {
+        el.filesStrip.innerHTML = "";
+        const files = [];
+        if (type === "chibi-skeletons") {
+          el.rigPathBadge.textContent = "chibi-skeletons/" + entry.file;
+          files.push({ label: entry.file, rel: "chibi-skeletons/" + entry.file });
+        } else {
+          const prefix = type + "/" + key + "/";
+          el.rigPathBadge.textContent = prefix;
+          const dataFile = entry.json || entry.skel;
+          if (dataFile) files.push({ label: dataFile, rel: prefix + dataFile });
+          if (entry.atlas) files.push({ label: entry.atlas, rel: prefix + entry.atlas });
+          for (const tex of (entry.textures || [])) {
+            files.push({ label: tex, rel: prefix + tex });
+          }
+        }
+
+        for (const f of files) {
+          const cp = document.createElement("button");
+          cp.type = "button";
+          cp.className = "action-btn";
+          cp.textContent = "Copy CDN: " + f.label;
+          cp.addEventListener("click", () => copyText(cdnUrl(f.rel), f.label + " CDN URL"));
+          el.filesStrip.appendChild(cp);
+
+          const dl = document.createElement("a");
+          dl.className = "f-btn";
+          dl.href = "./" + encodePath(f.rel);
+          dl.download = f.label;
+          dl.textContent = "Download";
+          el.filesStrip.appendChild(dl);
+        }
+      }
+
+      function updatePlaybackButtons() {
+        el.playPauseBtn.textContent = state.paused ? "Play" : "Pause";
+        el.loopBtn.textContent = state.loop ? "Loop: On" : "Loop: Off";
+        el.loopBtn.classList.toggle("active", state.loop);
+      }
+
+      function updateScrubberUI(cur, dur) {
+        const safeDur = dur > 0 ? dur : 0;
+        const clamped = safeDur > 0 ? ((cur % safeDur) + safeDur) % safeDur : 0;
+        if (!state.scrubbing) {
+          el.scrubber.max = safeDur > 0 ? String(safeDur) : "1";
+          el.scrubber.value = safeDur > 0 ? String(clamped) : "0";
+        }
+        el.timeReadout.textContent = clamped.toFixed(2) + "s / " + safeDur.toFixed(2) + "s";
+      }
+
+      // ================= TEXTURED SPINE PLAYER =================
+      function loadTexturedSpine(type, key, entry, requestedAnim) {
+        disposeActive();
+        el.pmaGroup.style.display = "flex";
+        el.boneLabelGroup.style.display = "none";
+        el.skeletonNote.style.display = "none";
+        el.copySnippetBtn.style.display = "inline-flex";
+        showOverlay("Loading " + (entry.name || key) + "...");
+
+        const dir = "./" + encodePath(type + "/" + key) + "/";
+        const atlasUrl = dir + encodeURIComponent(entry.atlas);
+        const cfg = {
+          atlasUrl: atlasUrl,
           alpha: true,
-          premultipliedAlpha: pmaToggle.checked,
-          showControls: false,
           backgroundColor: "#00000000",
-          success: function (p) {
-            var anims = (p.skeleton.data.animations || []).map(function (a) { return a.name; });
-            var chosen = pickDefaultAnim(anims);
-            animSelect.innerHTML = "";
-            anims.forEach(function (n) {
-              var opt = document.createElement("option");
-              opt.value = n;
-              opt.textContent = n;
-              if (n === chosen) opt.selected = true;
-              animSelect.appendChild(opt);
-            });
-            if (chosen) {
-              p.setAnimation(chosen, true);
-              p.play();
-              pauseBtn.textContent = p.paused ? "Play" : "Pause";
+          showControls: false,
+          premultipliedAlpha: state.pma,
+          preserveDrawingBuffer: true,
+          defaultMix: 0.15,
+          viewport: { padLeft: "8%", padRight: "8%", padTop: "8%", padBottom: "8%" },
+          success: function (player) {
+            hideOverlay();
+            const skeleton = player.skeleton;
+            const data = skeleton.data;
+
+            // Hide configured slots (e.g. Tyr)
+            if (Array.isArray(entry.hideSlots) && entry.hideSlots.length) {
+              for (const sName of entry.hideSlots) {
+                const slot = skeleton.findSlot(sName);
+                if (slot) slot.setAttachment(null);
+              }
             }
 
-            var skins = (p.skeleton.data.skins || []).map(function (s) { return s.name; });
+            const anims = (data.animations || []).map((a) => ({ name: a.name, duration: a.duration || 0 }));
+            el.stageStatBadge.textContent = (data.bones ? data.bones.length : 0) + " bones | " + anims.length + " anims";
+
+            // Skins
+            const skins = (data.skins || []).map((s) => s.name);
+            el.skinSelect.innerHTML = "";
             if (skins.length > 1) {
-              skinSelect.innerHTML = "";
-              skins.forEach(function (s) {
-                var opt = document.createElement("option");
-                opt.value = s;
-                opt.textContent = s;
-                skinSelect.appendChild(opt);
-              });
-              skinLabel.classList.remove("hidden");
+              el.skinGroup.style.display = "flex";
+              for (const sk of skins) {
+                const opt = document.createElement("option");
+                opt.value = sk;
+                opt.textContent = sk;
+                el.skinSelect.appendChild(opt);
+              }
+              state.activeSkin = skins[0];
+            } else {
+              el.skinGroup.style.display = "none";
             }
 
-            p.animationState.timeScale = parseFloat(speedSelect.value) || 1;
-            statusEl.textContent = (entry.name || slug) + " loaded (" + anims.length + " animation" + (anims.length === 1 ? "" : "s") + ", " + (isJson ? "JSON" : "binary") + ", Spine " + (entry.spine || "4.2") + ").";
+            const prefer = ["idle", "Idle", "animation", "stand", "standby", "idle-down-diagonal"];
+            let initAnim = (requestedAnim && anims.some((a) => a.name === requestedAnim)) ? requestedAnim : null;
+            if (!initAnim) {
+              initAnim = prefer.find((p) => anims.some((a) => a.name === p)) || (anims[0] ? anims[0].name : null);
+            }
+
+            const playAnim = (name) => {
+              if (!name || !state.player) return;
+              state.player.animationState.setAnimation(0, name, state.loop);
+              state.player.animationState.timeScale = state.paused ? 0 : state.speed;
+              highlightActiveAnim(name);
+            };
+
+            renderAnimList(anims, initAnim, playAnim);
+            if (initAnim) playAnim(initAnim);
+
+            // Live scrubber polling loop
+            const tick = () => {
+              if (state.player && state.player.animationState) {
+                const track = state.player.animationState.getCurrent(0);
+                if (track && track.animation) {
+                  updateScrubberUI(track.trackTime || 0, track.animation.duration || 0);
+                }
+              }
+              state.rafId = requestAnimationFrame(tick);
+            };
+            state.rafId = requestAnimationFrame(tick);
           },
-          error: function (p, msg) {
-            statusEl.textContent = "Failed to load " + (entry.name || slug) + ": " + (msg || "check console");
+          error: function (player, reason) {
+            showOverlay("Failed to load Spine rig: " + reason);
           }
         };
 
-        if (isJson) {
-          opts.jsonUrl = base + (entry.json || entry.skel);
+        if (entry.format === "skel" || (!entry.json && entry.skel)) {
+          cfg.binaryUrl = dir + encodeURIComponent(entry.skel);
         } else {
-          opts.binaryUrl = base + entry.skel;
+          cfg.jsonUrl = dir + encodeURIComponent(entry.json);
         }
 
-        currentPlayer = new window.spine.SpinePlayer(playerEl, opts);
+        try {
+          state.player = new spine.SpinePlayer("spineMount", cfg);
+        } catch (err) {
+          showOverlay("SpinePlayer init error: " + err.message);
+        }
       }
 
-      typeSelect.addEventListener("change", function () {
-        populateChars(typeSelect.value);
-      });
+      // ================= CHIBI BONE SKELETON PLAYER =================
+      function createNullAttachmentLoader() {
+        return {
+          newRegionAttachment: function () { return null; },
+          newMeshAttachment: function () { return null; },
+          newBoundingBoxAttachment: function () { return null; },
+          newPathAttachment: function () { return null; },
+          newPointAttachment: function () { return null; },
+          newClippingAttachment: function () { return null; }
+        };
+      }
 
-      charSelect.addEventListener("change", function () {
-        loadRig(typeSelect.value, charSelect.value, true);
-      });
+      async function loadBoneSkeleton(key, entry, requestedAnim) {
+        disposeActive();
+        el.spineMount.style.display = "none";
+        el.boneCanvas.style.display = "block";
+        el.pmaGroup.style.display = "none";
+        el.skinGroup.style.display = "none";
+        el.boneLabelGroup.style.display = "flex";
+        el.skeletonNote.style.display = "block";
+        el.copySnippetBtn.style.display = "none";
+        showOverlay("Loading skeleton " + entry.name + "...");
 
-      animSelect.addEventListener("change", function () {
-        if (currentPlayer && animSelect.value) {
-          currentPlayer.setAnimation(animSelect.value, true);
-          currentPlayer.play();
-          pauseBtn.textContent = "Pause";
+        try {
+          const url = "./chibi-skeletons/" + encodeURIComponent(entry.file);
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+          const loader = createNullAttachmentLoader();
+          let skeletonData;
+          if (entry.format === "skel") {
+            const buf = new Uint8Array(await resp.arrayBuffer());
+            const bin = new spine.SkeletonBinary(loader);
+            skeletonData = bin.readSkeletonData(buf);
+          } else {
+            const json = await resp.json();
+            const sj = new spine.SkeletonJson(loader);
+            skeletonData = sj.readSkeletonData(json);
+          }
+
+          const skeleton = new spine.Skeleton(skeletonData);
+          skeleton.setToSetupPose();
+          skeleton.updateWorldTransform(spine.Physics ? spine.Physics.update : undefined);
+
+          const animStateData = new spine.AnimationStateData(skeletonData);
+          animStateData.defaultMix = 0.12;
+          const animState = new spine.AnimationState(animStateData);
+
+          const anims = (skeletonData.animations || []).map((a) => ({ name: a.name, duration: a.duration || 0 }));
+          el.stageStatBadge.textContent = skeleton.bones.length + " bones | " + anims.length + " anims";
+
+          const prefer = ["idle", "run", "walk", "atk", "start"];
+          let initAnim = (requestedAnim && anims.some((a) => a.name === requestedAnim)) ? requestedAnim : null;
+          if (!initAnim) {
+            initAnim = prefer.find((p) => anims.some((a) => a.name === p)) || (anims[0] ? anims[0].name : null);
+          }
+
+          // Compute bounding box of setup pose bones for auto-framing
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (const b of skeleton.bones) {
+            if (b.worldX < minX) minX = b.worldX;
+            if (b.worldX > maxX) maxX = b.worldX;
+            if (b.worldY < minY) minY = b.worldY;
+            if (b.worldY > maxY) maxY = b.worldY;
+          }
+          if (!isFinite(minX)) { minX = -200; maxX = 200; minY = 0; maxY = 400; }
+          const pad = Math.max(80, Math.max(maxX - minX, maxY - minY) * 0.25);
+          const bounds = {
+            cx: (minX + maxX) / 2,
+            cy: (minY + maxY) / 2,
+            w: Math.max(200, (maxX - minX) + pad * 2),
+            h: Math.max(200, (maxY - minY) + pad * 2)
+          };
+
+          state.boneRuntime = { skeleton, animState, bounds, lastTs: performance.now() };
+
+          const playAnim = (name) => {
+            if (!name || !state.boneRuntime) return;
+            state.boneRuntime.animState.setAnimation(0, name, state.loop);
+            highlightActiveAnim(name);
+          };
+
+          renderAnimList(anims, initAnim, playAnim);
+          if (initAnim) playAnim(initAnim);
+          hideOverlay();
+
+          const ctx = el.boneCanvas.getContext("2d");
+          const renderFrame = (ts) => {
+            const rt = state.boneRuntime;
+            if (!rt) return;
+            const dt = Math.min(0.05, Math.max(0, (ts - rt.lastTs) / 1000));
+            rt.lastTs = ts;
+
+            if (!state.paused) {
+              rt.animState.update(dt * state.speed);
+            }
+            rt.animState.apply(rt.skeleton);
+            rt.skeleton.update(dt);
+            rt.skeleton.updateWorldTransform(spine.Physics ? spine.Physics.update : undefined);
+
+            const track = rt.animState.getCurrent(0);
+            if (track && track.animation) {
+              updateScrubberUI(track.trackTime || 0, track.animation.duration || 0);
+            }
+
+            // Resize canvas to crisp HiDPI
+            const rect = el.stageViewport.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const cw = Math.max(1, Math.round(rect.width * dpr));
+            const ch = Math.max(1, Math.round(rect.height * dpr));
+            if (el.boneCanvas.width !== cw || el.boneCanvas.height !== ch) {
+              el.boneCanvas.width = cw;
+              el.boneCanvas.height = ch;
+            }
+
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, cw, ch);
+
+            const baseScale = Math.min(rect.width / rt.bounds.w, rect.height / rt.bounds.h) * 0.84;
+            const scale = baseScale * state.zoom * dpr;
+            const ox = cw / 2 + state.panX * dpr - rt.bounds.cx * scale;
+            const oy = ch / 2 + state.panY * dpr + rt.bounds.cy * scale;
+
+            const toX = (wx) => ox + wx * scale;
+            const toY = (wy) => oy - wy * scale;
+
+            // Subtle ground line at world Y=0
+            const groundY = toY(0);
+            ctx.strokeStyle = "rgba(255, 59, 78, 0.35)";
+            ctx.lineWidth = 1.5 * dpr;
+            ctx.setLineDash([6 * dpr, 5 * dpr]);
+            ctx.beginPath();
+            ctx.moveTo(0, groundY);
+            ctx.lineTo(cw, groundY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const isLightBg = state.bg === "bg-light" || (state.bg === "bg-check" && document.documentElement.getAttribute("data-theme") !== "dark");
+            const linkColor = isLightBg ? "rgba(27, 37, 56, 0.45)" : "rgba(180, 200, 235, 0.45)";
+            const boneFill = "rgba(255, 59, 78, 0.72)";
+            const boneStroke = isLightBg ? "#1b2538" : "#ffffff";
+            const jointColor = "#38bdf8";
+
+            // Draw parent-child connectors
+            ctx.strokeStyle = linkColor;
+            ctx.lineWidth = 1.5 * dpr;
+            ctx.beginPath();
+            for (const b of rt.skeleton.bones) {
+              if (!b.parent) continue;
+              ctx.moveTo(toX(b.parent.worldX), toY(b.parent.worldY));
+              ctx.lineTo(toX(b.worldX), toY(b.worldY));
+            }
+            ctx.stroke();
+
+            // Draw bone wedges (for bones with length > 0)
+            for (const b of rt.skeleton.bones) {
+              const x0 = toX(b.worldX);
+              const y0 = toY(b.worldY);
+              const len = b.data.length || 0;
+              if (len > 1) {
+                const ex = b.worldX + len * b.a;
+                const ey = b.worldY + len * b.c;
+                const x1 = toX(ex);
+                const y1 = toY(ey);
+                const dx = x1 - x0;
+                const dy = y1 - y0;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 2) {
+                  const nx = (-dy / dist) * Math.min(5 * dpr, dist * 0.16);
+                  const ny = (dx / dist) * Math.min(5 * dpr, dist * 0.16);
+                  ctx.fillStyle = boneFill;
+                  ctx.strokeStyle = boneStroke;
+                  ctx.lineWidth = 1 * dpr;
+                  ctx.beginPath();
+                  ctx.moveTo(x0, y0);
+                  ctx.lineTo(x0 + dx * 0.18 + nx, y0 + dy * 0.18 + ny);
+                  ctx.lineTo(x1, y1);
+                  ctx.lineTo(x0 + dx * 0.18 - nx, y0 + dy * 0.18 - ny);
+                  ctx.closePath();
+                  ctx.fill();
+                  ctx.stroke();
+                }
+              }
+            }
+
+            // Draw joints
+            for (const b of rt.skeleton.bones) {
+              const x = toX(b.worldX);
+              const y = toY(b.worldY);
+              const isRoot = !b.parent;
+              ctx.fillStyle = isRoot ? "#ff3b4e" : jointColor;
+              ctx.beginPath();
+              ctx.arc(x, y, (isRoot ? 5 : 2.6) * dpr, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (state.showBoneLabels && (isRoot || (b.data.length || 0) > 12)) {
+                ctx.font = `700 ${10 * dpr}px -apple-system, sans-serif`;
+                ctx.fillStyle = isLightBg ? "#18202e" : "#eef2f8";
+                ctx.fillText(b.data.name, x + 5 * dpr, y - 4 * dpr);
+              }
+            }
+
+            ctx.restore();
+            state.rafId = requestAnimationFrame(renderFrame);
+          };
+          state.rafId = requestAnimationFrame(renderFrame);
+        } catch (err) {
+          showOverlay("Failed to load skeleton: " + err.message);
         }
-      });
+      }
 
-      skinSelect.addEventListener("change", function () {
-        if (currentPlayer && currentPlayer.skeleton && skinSelect.value) {
-          currentPlayer.skeleton.setSkinByName(skinSelect.value);
-          currentPlayer.skeleton.setSlotsToSetupPose();
-        }
-      });
-
-      pauseBtn.addEventListener("click", function () {
-        if (!currentPlayer) return;
-        if (currentPlayer.paused) {
-          currentPlayer.play();
-        } else {
-          currentPlayer.pause();
-        }
-        pauseBtn.textContent = currentPlayer.paused ? "Play" : "Pause";
-      });
-
-      speedSelect.addEventListener("change", function () {
-        if (currentPlayer && currentPlayer.animationState) {
-          currentPlayer.animationState.timeScale = parseFloat(speedSelect.value) || 1;
-        }
-      });
-
-      bgSelect.addEventListener("change", function () {
-        var v = bgSelect.value;
-        stageWrap.className = "stage-wrap" + (v !== "checker" ? " bg-" + v : "");
-      });
-
-      pmaToggle.addEventListener("change", function () {
-        loadRig(typeSelect.value, charSelect.value, false);
-      });
-
-      copySnippetBtn.addEventListener("click", function () {
-        var type = typeSelect.value;
-        var slug = charSelect.value;
-        var entry = (manifests[type] || {})[slug];
+      // ================= MAIN RIG LOADER =================
+      function loadRig(type, key, requestedAnim = null) {
+        const manifest = state.manifests[type] || {};
+        const entry = manifest[key];
         if (!entry) return;
-        var snippet = [
+
+        state.type = type;
+        state.charKey = key;
+        state.paused = false;
+        updatePlaybackButtons();
+        resetView();
+
+        // Update category tab highlight
+        el.catTabs.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.type === type);
+        });
+
+        // Highlight active rig tile
+        el.rigGrid.querySelectorAll(".rig-tile").forEach((tile) => {
+          tile.classList.toggle("active", tile.querySelector(".rig-tile-name").textContent === (entry.name || key));
+        });
+
+        el.stageRigName.textContent = entry.name || key;
+        el.stageTypeBadge.textContent = TYPE_LABELS[type];
+        el.stageVerBadge.textContent = "Spine " + (entry.spine || "4.2");
+        el.stageStatBadge.textContent = "";
+
+        const cid = inferCharId(type, key, entry);
+        if (cid && state.charLookup.has(cid)) {
+          el.dossierLink.href = "./index.html?view=character&char=" + encodeURIComponent(cid);
+          el.dossierLink.style.display = "inline-flex";
+        } else {
+          el.dossierLink.style.display = "none";
+        }
+
+        renderFilesStrip(type, key, entry);
+
+        if (type === "chibi-skeletons") {
+          loadBoneSkeleton(key, entry, requestedAnim);
+        } else {
+          loadTexturedSpine(type, key, entry, requestedAnim);
+        }
+      }
+
+      function switchCategory(type, preferredKey = null, requestedAnim = null) {
+        state.type = type;
+        state.subFilter = "all";
+        state.search = "";
+        el.rigSearch.value = "";
+        el.catTabs.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.type === type);
+        });
+        const manifest = state.manifests[type] || {};
+        const keys = Object.keys(manifest).sort((a, b) =>
+          (manifest[a].name || a).localeCompare(manifest[b].name || b)
+        );
+        const target = (preferredKey && manifest[preferredKey]) ? preferredKey : (keys.includes("zero") ? "zero" : keys[0]);
+        state.charKey = target || null;
+        renderBrowser();
+        if (target) loadRig(type, target, requestedAnim);
+      }
+
+      // ================= CONTROLS WIRING =================
+      el.catTabs.addEventListener("click", (e) => {
+        const tab = e.target.closest(".nav-tab");
+        if (!tab) return;
+        switchCategory(tab.dataset.type);
+      });
+
+      el.rigSearch.addEventListener("input", () => {
+        state.search = el.rigSearch.value;
+        renderBrowser();
+      });
+
+      function setPaused(paused) {
+        state.paused = paused;
+        updatePlaybackButtons();
+        if (state.player && state.player.animationState) {
+          state.player.animationState.timeScale = paused ? 0 : state.speed;
+        }
+      }
+
+      el.playPauseBtn.addEventListener("click", () => setPaused(!state.paused));
+
+      function stepFrame(delta) {
+        setPaused(true);
+        if (state.player && state.player.animationState) {
+          const track = state.player.animationState.getCurrent(0);
+          if (track && track.animation) {
+            const dur = track.animation.duration || 0;
+            if (dur > 0) {
+              track.trackTime = (((track.trackTime || 0) + delta) % dur + dur) % dur;
+              state.player.animationState.apply(state.player.skeleton);
+              state.player.skeleton.updateWorldTransform(spine.Physics ? spine.Physics.update : undefined);
+              updateScrubberUI(track.trackTime, dur);
+            }
+          }
+        } else if (state.boneRuntime) {
+          const track = state.boneRuntime.animState.getCurrent(0);
+          if (track && track.animation) {
+            const dur = track.animation.duration || 0;
+            if (dur > 0) {
+              track.trackTime = (((track.trackTime || 0) + delta) % dur + dur) % dur;
+              updateScrubberUI(track.trackTime, dur);
+            }
+          }
+        }
+      }
+
+      el.stepBackBtn.addEventListener("click", () => stepFrame(-1 / 30));
+      el.stepFwdBtn.addEventListener("click", () => stepFrame(1 / 30));
+
+      el.loopBtn.addEventListener("click", () => {
+        state.loop = !state.loop;
+        updatePlaybackButtons();
+        if (state.player && state.player.animationState) {
+          const t = state.player.animationState.getCurrent(0);
+          if (t) t.loop = state.loop;
+        } else if (state.boneRuntime) {
+          const t = state.boneRuntime.animState.getCurrent(0);
+          if (t) t.loop = state.loop;
+        }
+      });
+
+      el.scrubber.addEventListener("pointerdown", () => { state.scrubbing = true; });
+      el.scrubber.addEventListener("pointerup", () => { state.scrubbing = false; });
+      el.scrubber.addEventListener("input", () => {
+        const val = parseFloat(el.scrubber.value) || 0;
+        if (state.player && state.player.animationState) {
+          const track = state.player.animationState.getCurrent(0);
+          if (track && track.animation) {
+            track.trackTime = val;
+            state.player.animationState.apply(state.player.skeleton);
+            state.player.skeleton.updateWorldTransform(spine.Physics ? spine.Physics.update : undefined);
+            el.timeReadout.textContent = val.toFixed(2) + "s / " + (track.animation.duration || 0).toFixed(2) + "s";
+          }
+        } else if (state.boneRuntime) {
+          const track = state.boneRuntime.animState.getCurrent(0);
+          if (track && track.animation) {
+            track.trackTime = val;
+            el.timeReadout.textContent = val.toFixed(2) + "s / " + (track.animation.duration || 0).toFixed(2) + "s";
+          }
+        }
+      });
+
+      el.speedGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-speed]");
+        if (!btn) return;
+        state.speed = parseFloat(btn.dataset.speed) || 1;
+        el.speedGroup.querySelectorAll("[data-speed]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        if (!state.paused && state.player && state.player.animationState) {
+          state.player.animationState.timeScale = state.speed;
+        }
+      });
+
+      el.swatchRow.addEventListener("click", (e) => {
+        const sw = e.target.closest(".swatch");
+        if (!sw) return;
+        state.bg = sw.dataset.bg;
+        el.swatchRow.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s === sw));
+        el.stageViewport.className = "stage-viewport " + state.bg;
+        syncUrl();
+      });
+
+      el.zoomInBtn.addEventListener("click", () => {
+        state.zoom = Math.min(4, +(state.zoom + 0.2).toFixed(2));
+        applyStageTransform();
+      });
+      el.zoomOutBtn.addEventListener("click", () => {
+        state.zoom = Math.max(0.25, +(state.zoom - 0.2).toFixed(2));
+        applyStageTransform();
+      });
+      el.zoomResetBtn.addEventListener("click", resetView);
+      el.resetViewBtn.addEventListener("click", resetView);
+
+      // Wheel zoom + Drag pan on stage
+      el.stageViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        state.zoom = Math.max(0.25, Math.min(4, +(state.zoom * factor).toFixed(3)));
+        applyStageTransform();
+      }, { passive: false });
+
+      let dragging = false, dragStartX = 0, dragStartY = 0, origPanX = 0, origPanY = 0;
+      el.stageViewport.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        origPanX = state.panX;
+        origPanY = state.panY;
+        el.stageViewport.setPointerCapture(e.pointerId);
+      });
+      el.stageViewport.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        state.panX = origPanX + (e.clientX - dragStartX);
+        state.panY = origPanY + (e.clientY - dragStartY);
+        applyStageTransform();
+      });
+      el.stageViewport.addEventListener("pointerup", () => { dragging = false; });
+      el.stageViewport.addEventListener("pointercancel", () => { dragging = false; });
+
+      el.skinSelect.addEventListener("change", () => {
+        state.activeSkin = el.skinSelect.value;
+        if (state.player && state.player.skeleton) {
+          state.player.skeleton.setSkinByName(state.activeSkin);
+          state.player.skeleton.setSlotsToSetupPose();
+        }
+      });
+
+      el.pmaToggle.addEventListener("change", () => {
+        state.pma = el.pmaToggle.checked;
+        if (state.type !== "chibi-skeletons" && state.charKey) {
+          loadRig(state.type, state.charKey, state.activeAnim);
+        }
+      });
+
+      el.boneLabelToggle.addEventListener("change", () => {
+        state.showBoneLabels = el.boneLabelToggle.checked;
+      });
+
+      el.copySnippetBtn.addEventListener("click", () => {
+        const entry = (state.manifests[state.type] || {})[state.charKey];
+        if (!entry) return;
+        const lines = [
           "{{SpineViewer",
-          "  | type = " + type,
-          "  | char = " + slug,
+          "  | type = " + state.type,
+          "  | char = " + state.charKey,
           "  | json = " + (entry.json || entry.skel),
-          "  | atlas = " + entry.atlas,
-          "  | pma = " + (pmaToggle.checked ? "true" : "false"),
-          "}}"
-        ].join("\n");
-        navigator.clipboard.writeText(snippet).then(function () {
-          statusEl.textContent = "Copied {{SpineViewer}} snippet for " + (entry.name || slug);
-        }).catch(function () {});
+          "  | atlas = " + entry.atlas
+        ];
+        if (state.activeAnim) lines.push("  | anim = " + state.activeAnim);
+        lines.push("  | pma = " + (state.pma ? "true" : "false"));
+        lines.push("}}");
+        copyText(lines.join("\n"), "{{SpineViewer}}");
       });
 
-      var params = new URLSearchParams(window.location.search);
-      var reqType = params.get("type");
-      var reqChar = params.get("char");
-
-      Promise.all([
-        fetch("./tachie/manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-        fetch("./chibi/manifest.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-      ]).then(function (results) {
-        manifests.tachie = results[0] || {};
-        manifests.chibi = results[1] || {};
-        var tCount = Object.keys(manifests.tachie).length;
-        var cCount = Object.keys(manifests.chibi).length;
-
-        typeSelect.innerHTML = "";
-        var optT = document.createElement("option");
-        optT.value = "tachie";
-        optT.textContent = "Full Art / Tachie (" + tCount + ")";
-        typeSelect.appendChild(optT);
-
-        var optC = document.createElement("option");
-        optC.value = "chibi";
-        optC.textContent = "Chibi (" + cCount + ")";
-        typeSelect.appendChild(optC);
-
-        var initType = (reqType && manifests[reqType] && Object.keys(manifests[reqType]).length)
-          ? reqType
-          : (tCount > 0 ? "tachie" : "chibi");
-        typeSelect.value = initType;
-        populateChars(initType, reqChar);
+      el.copyLinkBtn.addEventListener("click", () => {
+        copyText(window.location.href, "share link");
       });
+
+      el.snapshotBtn.addEventListener("click", () => {
+        let canvas = null;
+        if (state.type === "chibi-skeletons") {
+          canvas = el.boneCanvas;
+        } else {
+          canvas = el.spineMount.querySelector("canvas");
+        }
+        if (!canvas) {
+          showToast("No canvas ready to capture");
+          return;
+        }
+        try {
+          const dataUrl = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = (state.charKey || "zeroera") + "_" + (state.activeAnim || "pose") + ".png";
+          a.click();
+          showToast("Saved PNG snapshot");
+        } catch (err) {
+          showToast("Snapshot blocked by browser");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setPaused(!state.paused);
+        }
+      });
+
+      // ================= BOOT =================
+      async function boot() {
+        const [tachie, chibi, archive, skeletons, assets] = await Promise.all([
+          fetch("./tachie/manifest.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+          fetch("./chibi/manifest.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+          fetch("./tachie-archive/manifest.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+          fetch("./chibi-skeletons/manifest.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+          fetch("./assets.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        state.manifests["tachie"] = tachie || {};
+        state.manifests["chibi"] = chibi || {};
+        state.manifests["tachie-archive"] = archive || {};
+        state.manifests["chibi-skeletons"] = skeletons || {};
+
+        if (assets && Array.isArray(assets.characters)) {
+          for (const c of assets.characters) {
+            state.charLookup.set(c.id, c);
+          }
+        }
+
+        const counts = {
+          "tachie": Object.keys(state.manifests["tachie"]).length,
+          "chibi": Object.keys(state.manifests["chibi"]).length,
+          "tachie-archive": Object.keys(state.manifests["tachie-archive"]).length,
+          "chibi-skeletons": Object.keys(state.manifests["chibi-skeletons"]).length
+        };
+        for (const [k, n] of Object.entries(counts)) {
+          const node = document.getElementById("cnt-" + k);
+          if (node) node.textContent = "(" + n + ")";
+        }
+        const total = counts["tachie"] + counts["chibi"] + counts["tachie-archive"] + counts["chibi-skeletons"];
+        el.versionPill.innerHTML = "<strong>" + total + "</strong> rigs &amp; skeletons | Spine 4.2";
+
+        const qs = new URLSearchParams(window.location.search);
+        const initType = state.manifests[qs.get("type")] ? qs.get("type") : "tachie";
+        const initChar = qs.get("char");
+        const initAnim = qs.get("anim");
+        const initBg = qs.get("bg");
+        if (initBg && ["bg-check", "bg-dark", "bg-light", "bg-green", "bg-blue"].includes(initBg)) {
+          state.bg = initBg;
+          el.stageViewport.className = "stage-viewport " + initBg;
+          el.swatchRow.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s.dataset.bg === initBg));
+        }
+
+        switchCategory(initType, initChar, initAnim);
+      }
+
+      boot();
     })();
   </script>
 </body>

@@ -68,7 +68,7 @@ CHARACTER_DEFS = [
     ("rydon", "Rydon", "Rydon", ["rydon", "rydonsub1", "rydon-skin"]),
     ("sacador", "Sacador", "Sacador", ["sacador", "sacadorsub1", "sacador-skin"]),
     ("tyr", "Tyr", "Tyr", ["tyr"]),
-    ("cangqi", "Cangqi", "Cangqi", ["cangqi"]),
+    ("cangqi", "Cang Qi", "Cang Qi", ["cangqi"]),
 ]
 
 # Build lookup map from token -> char_id

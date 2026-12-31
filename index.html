@@ -1164,7 +1164,7 @@
           <span class="logo-zero">ZeroERA</span>
           <span class="logo-sub-title">Asset Archive</span>
         </h1>
-        <img class="brand-chibi" src="./chibi-idle/Zero_idle.webp" alt="Zero chibi" />
+        <img class="brand-chibi" src="./chibi-idle/Zero_idle.webp?header=1" alt="Zero chibi" loading="eager" decoding="sync" />
       </div>
 
       <div class="hero-tools">
@@ -1272,7 +1272,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v6";
+      const MANIFEST_VER = "20261231v7";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1709,7 +1709,7 @@
         if (matchChars.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
-          sec.innerHTML = `<div class="section-bar"><span>Matching Characters (${matchChars.length})</span><span>Click a portrait to open their hub</span></div><div class="section-body"><div class="char-wall"></div></div>`;
+          sec.innerHTML = `<div class="section-bar"><span>Matching Characters (${matchChars.length})</span><span>Click a portrait to view their assets</span></div><div class="section-body"><div class="char-wall"></div></div>`;
           const wall = sec.querySelector(".char-wall");
           for (const c of matchChars) wall.appendChild(makeCharTile(c));
           frag.appendChild(sec);
@@ -1808,7 +1808,7 @@
         charSec.innerHTML = `
           <div class="section-bar">
             <span>Characters (${filteredChars.length} / ${chars.length})</span>
-            <span>Click any portrait to open their full asset hub</span>
+            <span>Click any portrait to view their assets</span>
           </div>
           <div class="section-body">
             <div class="filter-strip" id="charFilters">

@@ -16,10 +16,11 @@ SKIP_FILES = {
     "assets.json",
     "build_manifest.py",
     "index.html",
+    "sw.js",
     "test_viewer.html",
 }
 
-SKIP_DIRS = {".git", ".github", "__pycache__"}
+SKIP_DIRS = {".git", ".github", "__pycache__", "thumbs"}
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 AUDIO_EXTS = {".mp3", ".wav", ".ogg", ".m4a", ".flac"}
@@ -180,6 +181,10 @@ def build():
                 entry["ch"] = char_id
             if subpath in spine_bundles:
                 entry["sp"] = spine_bundles[subpath]
+            if entry["t"] == "image":
+                thumb_rel = "thumbs/" + os.path.splitext(rel_path)[0] + ".webp"
+                if os.path.exists(os.path.join(ROOT, thumb_rel)):
+                    entry["th"] = thumb_rel
             items.append(entry)
 
     # Build character index metadata

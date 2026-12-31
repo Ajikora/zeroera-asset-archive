@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZeroERA Asset Archive</title>
   <link rel="icon" type="image/png" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" />
+  <link rel="preload" href="./assets.json?v=20261231v9" as="fetch" crossorigin />
+  <link rel="preload" href="./story-bg/AVG_SCENE_023.webp" as="image" />
+  <link rel="preload" href="./sprites/fight-head/Fight_Role_Head_Zero_1.png" as="image" />
+  <link rel="preload" href="./chibi-idle/Zero_idle.webp?header=1" as="image" />
   <style>
     :root {
       --bg: #eef0f5;
@@ -771,6 +775,15 @@
       display: block;
     }
 
+    .fade-img {
+      opacity: 0;
+      transition: opacity 0.16s ease-out;
+    }
+
+    .fade-img.loaded {
+      opacity: 1;
+    }
+
     .tile-media video {
       max-width: 100%;
       max-height: 100%;
@@ -1287,7 +1300,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v8";
+      const MANIFEST_VER = "20261231v9";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1374,6 +1387,23 @@
       }
       function localUrl(p) {
         return "./" + encodePath(p);
+      }
+      function thumbUrl(item) {
+        return localUrl((item && item.th) ? item.th : item.p);
+      }
+      function thumbForPath(p) {
+        const it = state.manifest && state.manifest.items.find((x) => x.p === p);
+        return it ? thumbUrl(it) : localUrl(p);
+      }
+      function revealOnLoad(img) {
+        img.classList.add("fade-img");
+        const show = () => img.classList.add("loaded");
+        if (img.complete && img.naturalWidth > 0) {
+          show();
+        } else {
+          img.addEventListener("load", show, { once: true });
+          img.addEventListener("error", show, { once: true });
+        }
       }
       function jsdelivrUrl(p) {
         return `https://cdn.jsdelivr.net/gh/${state.manifest.repo}@${state.manifest.branch}/${encodePath(p)}`;
@@ -1512,10 +1542,11 @@
 
         if (item.t === "image") {
           const img = document.createElement("img");
-          img.src = localUrl(item.p);
+          img.src = thumbUrl(item);
           img.alt = item.n;
           img.loading = "lazy";
           img.decoding = "async";
+          revealOnLoad(img);
           media.appendChild(img);
         } else if (item.t === "video") {
           const vid = document.createElement("video");
@@ -1547,9 +1578,11 @@
         if (grp.tex) {
           const img = document.createElement("img");
           img.className = "spine-thumb";
-          img.src = localUrl(grp.tex.p);
+          img.src = thumbUrl(grp.tex);
           img.alt = folder;
           img.loading = "lazy";
+          img.decoding = "async";
+          revealOnLoad(img);
           img.addEventListener("click", () => openLightbox(grp.tex));
           box.appendChild(img);
         }
@@ -1646,6 +1679,7 @@
           const img = document.createElement("img");
           img.src = localUrl(item.p);
           img.alt = item.n;
+          img.decoding = "async";
           img.title = "Click to toggle 100% native size";
           const toggleZoom = () => {
             const z = el.modalStage.classList.toggle("zoomed");
@@ -1655,7 +1689,8 @@
           img.onload = () => {
             el.modalInfo.textContent = `${img.naturalWidth} x ${img.naturalHeight} px | ${formatBytes(item.b)}`;
           };
-          el.modalInfo.textContent = formatBytes(item.b);
+          revealOnLoad(img);
+          el.modalInfo.textContent = `Loading full resolution (${formatBytes(item.b)})...`;
           el.modalStage.appendChild(img);
 
           zoomBtn = document.createElement("button");
@@ -1866,15 +1901,15 @@
           state.manifest.items.filter((i) => i.c === catId && (i.t === "image" || i.t === "video")).length;
 
         const collections = [
-          { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: "./fullart-skins/ServalSub1_FullArt-T.png" },
-          { cat: "events", title: "Events & Key Art", thumb: "./events/keyart.png" },
-          { cat: "story-bg", title: "Story Backgrounds & CGs", thumb: "./story-bg/AVG_SCENE_023.webp" },
-          { cat: "gifts", title: "Affinity Gifts", thumb: "./gifts/820004_pipi_plush.png" },
-          { cat: "sprites", title: "UI & Sprites", thumb: "./sprites/fight-head/Fight_Role_Head_Serval_1.png" },
-          { cat: "chibi-idle", title: "All Chibi Idles", thumb: "./chibi-idle/Laimont_idle.webp" },
-          { cat: "chibi-animations", title: "Chibi Battle Animations", thumb: "./chibi-animations/AXE/AXE_atk.webp" },
-          { cat: "tachie-archive", title: "NPC & Archive Textures", thumb: "./tachie-archive/cangqi/Tachie_Cangqi.png" },
-          { cat: "videos", title: "Videos", thumb: "./events/td_keyart.png" }
+          { cat: "fullart-skins", title: "All 2nd Art (Tidemark)", thumb: thumbForPath("fullart-skins/ServalSub1_FullArt-T.png") },
+          { cat: "events", title: "Events & Key Art", thumb: thumbForPath("events/keyart.png") },
+          { cat: "story-bg", title: "Story Backgrounds & CGs", thumb: thumbForPath("story-bg/AVG_SCENE_023.webp") },
+          { cat: "gifts", title: "Affinity Gifts", thumb: thumbForPath("gifts/820004_pipi_plush.png") },
+          { cat: "sprites", title: "UI & Sprites", thumb: thumbForPath("sprites/fight-head/Fight_Role_Head_Serval_1.png") },
+          { cat: "chibi-idle", title: "All Chibi Idles", thumb: thumbForPath("chibi-idle/Laimont_idle.webp") },
+          { cat: "chibi-animations", title: "Chibi Battle Animations", thumb: thumbForPath("chibi-animations/AXE/AXE_atk.webp") },
+          { cat: "tachie-archive", title: "NPC & Archive Textures", thumb: thumbForPath("tachie-archive/cangqi/Tachie_Cangqi.png") },
+          { cat: "videos", title: "Videos", thumb: thumbForPath("events/td_keyart.png") }
         ];
 
         const collSec = document.createElement("section");
@@ -2456,6 +2491,11 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeLightbox();
       });
+
+      // Register Service Worker for instant repeat visits
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
 
       // Boot with cache-busted fetch
       fetch("./assets.json?v=" + MANIFEST_VER, { cache: "no-store" })

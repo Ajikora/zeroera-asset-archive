@@ -1737,7 +1737,7 @@
         if (grp.sp.type === "tachie" || grp.sp.type === "chibi") {
           const pv = document.createElement("a");
           pv.className = "action-btn primary";
-          pv.href = `./viewer.html?type=${encodeURIComponent(grp.sp.type)}&char=${encodeURIComponent(grp.sp.char)}`;
+          pv.href = `https://ajikora.github.io/zeroera-animation-player/?type=${encodeURIComponent(grp.sp.type)}&char=${encodeURIComponent(grp.sp.char)}`;
           pv.target = "_blank";
           pv.rel = "noopener";
           pv.textContent = "Preview Live";
@@ -1776,7 +1776,7 @@
           img.decoding = "async";
           revealOnLoad(img);
           img.addEventListener("click", () => {
-            window.open(`./live2d.html?m=${encodeURIComponent(modelName)}`, "_blank", "noopener");
+            window.open(`https://ajikora.github.io/zeroera-animation-player/?type=live2d&char=${encodeURIComponent(modelName)}`, "_blank", "noopener");
           });
           box.appendChild(img);
         }
@@ -1790,7 +1790,7 @@
         const btns = info.querySelector(".spine-btns");
         const pv = document.createElement("a");
         pv.className = "action-btn primary";
-        pv.href = `./live2d.html?m=${encodeURIComponent(modelName)}`;
+        pv.href = `https://ajikora.github.io/zeroera-animation-player/?type=live2d&char=${encodeURIComponent(modelName)}`;
         pv.target = "_blank";
         pv.rel = "noopener";
         pv.textContent = "Preview Live2D";

@@ -6,7 +6,7 @@ Static assets hosted for [zeroera.wiki](https://zeroera.wiki) (Scarlet Tide: Zer
 
 - `audio/`: Converted 96 kbps mono MP3 voice clips (`HeroVoices/` and `NPCVoices/`).
 - `chibi/`: Spine chibi viewer files.
-- `chibi-idle/`: Untouched animated chibi idle WebP files.
+- `chibi-idle/`: Animated chibi idle WebP files.
 - `chibi-skeletons/`: Raw chibi skeleton files.
 - `events/`: Event, Abyss, Tower Defense, Deck Defense, and Laimont's Kitchen key art and icons.
 - `favorcg/`: Affinity/Favor CG Spine bundles.

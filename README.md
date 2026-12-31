@@ -18,4 +18,4 @@ Static assets hosted for [zeroera.wiki](https://zeroera.wiki) (Scarlet Tide: Zer
 
 ## Credits & Inspiration
 
-Design inspiration and credit goes to **Miza** for their Granblue Fantasy tools **GBFAL** and **GBFAP**, whose layout and UX heavily inspired this site.
+Design inspiration and credit goes to [Miza](https://github.com/mizagbf) for their Granblue Fantasy tools [GBFAL](https://mizagbf.github.io/GBFAL/) and [GBFAP](https://mizagbf.github.io/GBFAP/), whose layout and UX heavily inspired this site.

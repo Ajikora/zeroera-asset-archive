@@ -64,176 +64,115 @@
     a { color: var(--coral); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Original ZeroERA Asset Archive Header */
+    /* Centered ZeroERA Asset Archive Header */
     .hero-banner {
       position: relative;
       background:
-        linear-gradient(115deg, rgba(16, 22, 36, 0.92) 0%, rgba(25, 32, 50, 0.8) 54%, rgba(68, 22, 36, 0.84) 100%),
-        url("./story-bg/AVG_SCENE_023.webp") center 32% / cover no-repeat;
+        linear-gradient(180deg, rgba(18, 23, 34, 0.86) 0%, rgba(24, 28, 40, 0.88) 100%),
+        url("./story-bg/AVG_SCENE_023.webp") center 34% / cover no-repeat;
       color: #ffffff;
-      padding: 13px 18px 16px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-    }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 52%, var(--cyan) 100%);
+      padding: 14px 18px 15px;
+      border-bottom: 3px solid var(--coral);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
     }
 
     .hero-inner {
       max-width: 1280px;
       margin: 0 auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
     }
 
-    /* Brand lockup with Zero's face directly on the left of the title logo */
+    /* Centered brand lockup with Zero's face on the left and Zero's chibi on the right */
     .brand-lockup {
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       cursor: pointer;
     }
 
     .zero-avatar-frame {
-      width: 62px;
-      height: 62px;
-      padding: 3px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--coral) 0%, var(--gold) 55%, var(--cyan) 100%);
-      box-shadow: 0 4px 14px rgba(255, 59, 78, 0.38);
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
-      transition: transform 0.16s;
+      background: #141923;
+      transition: border-color 0.14s, transform 0.14s;
     }
 
     .brand-lockup:hover .zero-avatar-frame {
-      transform: scale(1.05) rotate(-2deg);
+      border-color: var(--coral);
+      transform: translateY(-1px);
     }
 
     .zero-avatar-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 11px;
       object-fit: cover;
       display: block;
-      background: #141923;
-    }
-
-    .logo-text-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .logo-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #ffd166;
-    }
-
-    .logo-eyebrow::before {
-      content: "";
-      width: 16px;
-      height: 3px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 100%);
     }
 
     .logo-wordmark {
       margin: 0;
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 9px;
-      line-height: 1;
-    }
-
-    .logo-name-group {
-      display: inline-flex;
       align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 1.05;
+      text-align: center;
     }
 
     .logo-zero {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 900;
-      letter-spacing: -0.7px;
+      letter-spacing: -0.5px;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
-    .logo-era {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.7px;
-      background: linear-gradient(90deg, #ff3b4e 0%, #ff7b54 55%, #ffb703 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(255, 59, 78, 0.35));
+    .logo-sub-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #ff6b78;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
-    .logo-badge {
-      display: inline-flex;
-      align-items: stretch;
-      border-radius: 6px;
-      overflow: hidden;
-      transform: skewX(-10deg);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    .brand-chibi {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+      transition: transform 0.14s;
     }
 
-    .logo-badge-asset {
-      background: rgba(15, 22, 36, 0.92);
-      color: var(--cyan);
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+    .brand-lockup:hover .brand-chibi {
+      transform: translateY(-2px);
     }
 
-    .logo-badge-archive {
-      background: linear-gradient(105deg, var(--coral) 0%, #ff6b4a 100%);
-      color: #ffffff;
-      padding: 4px 9px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .logo-badge span {
-      display: inline-block;
-      transform: skewX(10deg);
-    }
-
-    .hero-right {
+    .hero-tools {
       display: flex;
       align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .tool-chip {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(14, 18, 28, 0.78);
-      color: #f3f6fb;
-      border-radius: 6px;
-      padding: 5px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 18, 28, 0.72);
+      color: #eef2f8;
+      border-radius: 5px;
+      padding: 4px 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -252,18 +191,17 @@
     }
 
     .version-pill {
-      background: rgba(12, 16, 24, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 11px;
-      color: #d6dde8;
-      text-align: right;
-      line-height: 1.35;
+      background: rgba(12, 16, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      color: #cfd7e6;
+      line-height: 1.2;
     }
 
     .version-pill strong {
-      color: var(--gold);
+      color: #ffffff;
     }
 
     /* Main Wrapper */
@@ -662,19 +600,55 @@
     }
 
     .tag-chip {
+      appearance: none;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--coral);
+      color: var(--coral);
     }
 
     .tag-chip.accent {
       background: var(--coral);
       border-color: var(--coral);
       color: #fff;
+    }
+
+    .tag-chip.accent:hover {
+      background: var(--coral-dark);
+      border-color: var(--coral-dark);
+      color: #fff;
+    }
+
+    .filter-legend {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .spine-notice {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .spine-notice strong {
+      color: var(--text);
     }
 
     .dossier-actions {
@@ -1186,26 +1160,20 @@
         <div class="zero-avatar-frame">
           <img src="./sprites/fight-head/Fight_Role_Head_Zero_1.png" alt="Zero" />
         </div>
-        <div class="logo-text-wrap">
-          <div class="logo-eyebrow">Scarlet Tide</div>
-          <h1 class="logo-wordmark">
-            <span class="logo-name-group"><span class="logo-zero">ZERO</span><span class="logo-era">ERA</span></span>
-            <span class="logo-badge">
-              <span class="logo-badge-asset"><span>Asset</span></span>
-              <span class="logo-badge-archive"><span>Archive</span></span>
-            </span>
-          </h1>
-        </div>
+        <h1 class="logo-wordmark">
+          <span class="logo-zero">ZeroERA</span>
+          <span class="logo-sub-title">Asset Archive</span>
+        </h1>
+        <img class="brand-chibi" src="./chibi-idle/Zero_idle.webp" alt="Zero chibi" />
       </div>
 
-      <div class="hero-right">
+      <div class="hero-tools">
         <button class="tool-chip" id="themeBtn" type="button">Dark Mode</button>
         <button class="tool-chip" id="randomBtn" type="button">Random</button>
         <a class="tool-chip" href="https://zeroera.wiki" target="_blank" rel="noopener">ZeroERA Wiki</a>
         <a class="tool-chip" href="https://github.com/Ajikora/zeroera-wiki-assets" target="_blank" rel="noopener">GitHub</a>
         <div class="version-pill" id="versionPill">
-          <strong>ZeroERA Asset Archive</strong><br />
-          Loading...
+          <strong>ZeroERA Asset Archive</strong>
         </div>
       </div>
     </div>
@@ -1304,7 +1272,7 @@
 
   <script>
     (function () {
-      const MANIFEST_VER = "20261231v5";
+      const MANIFEST_VER = "20261231v6";
       const GALLERY_PAGE = 96;
       const WIKI_BASE = "https://zeroera.wiki";
 
@@ -1848,6 +1816,7 @@
               <button class="f-btn${state.charFilter === "spine" ? " active" : ""}" data-cf="spine" type="button">Live Spine (${chars.filter(c => c.hasSpine).length})</button>
               <button class="f-btn${state.charFilter === "tidemark" ? " active" : ""}" data-cf="tidemark" type="button">2nd Art (${chars.filter(c => c.hasTidemark).length})</button>
               <button class="f-btn${state.charFilter === "voices" ? " active" : ""}" data-cf="voices" type="button">With Voices (${chars.filter(c => c.audioCount > 0).length})</button>
+              <span class="filter-legend">Badges: <strong>SP</strong> = Live Spine rig | <strong>2ND</strong> = 2nd Art (Tidemark)</span>
             </div>
             <div class="char-wall"></div>
           </div>
@@ -1963,11 +1932,12 @@
             <div>
               <h2 class="dossier-name">${c.name}</h2>
               <div class="dossier-tags">
-                <span class="tag-chip accent">${items.length} Assets</span>
-                ${fullArt.length ? `<span class="tag-chip">${fullArt.length} Full Art</span>` : ""}
-                ${chibis.length ? `<span class="tag-chip">${chibis.length} Chibi</span>` : ""}
-                ${spineMap.size ? `<span class="tag-chip">${spineMap.size} Live Spine</span>` : ""}
-                ${voices.length ? `<span class="tag-chip">${voices.length} Voices</span>` : ""}
+                <button class="tag-chip accent" type="button" data-jump="first" title="Jump to assets">${items.length} Assets</button>
+                ${(fullArt.length || favorImgs.length) ? `<button class="tag-chip" type="button" data-jump="sec-char-fullart" title="Jump to Full Art">${fullArt.length + favorImgs.length} Full Art</button>` : ""}
+                ${chibis.length ? `<button class="tag-chip" type="button" data-jump="sec-char-chibi" title="Jump to Chibi">${chibis.length} Chibi</button>` : ""}
+                ${spineMap.size ? `<button class="tag-chip" type="button" data-jump="sec-char-spine" title="Jump to Live Spine">${spineMap.size} Live Spine</button>` : ""}
+                ${extras.length ? `<button class="tag-chip" type="button" data-jump="sec-char-extras" title="Jump to Portraits &amp; UI">${extras.length} Portraits &amp; UI</button>` : ""}
+                ${voices.length ? `<button class="tag-chip" type="button" data-jump="sec-char-voices" title="Jump to Voice Lines">${voices.length} Voices</button>` : ""}
               </div>
             </div>
           </div>
@@ -1976,6 +1946,15 @@
             <a class="action-btn primary" href="${wikiHref}" target="_blank" rel="noopener">Open Wiki Page</a>
           </div>
         `;
+        card.querySelector(".dossier-tags").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-jump]");
+          if (!btn) return;
+          const targetId = btn.dataset.jump;
+          const target = targetId === "first"
+            ? el.viewRoot.querySelector("section.section-box")
+            : document.getElementById(targetId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         card.querySelector("#starCharBtn").addEventListener("click", (e) => {
           toggleCharBookmark(c.id);
           e.target.textContent = state.bookmarks.chars.includes(c.id) ? "★ Bookmarked" : "☆ Bookmark";
@@ -1994,6 +1973,7 @@
         if (fullArt.length || favorImgs.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
+          sec.id = "sec-char-fullart";
           sec.innerHTML = `<div class="section-bar"><span>Full Art, Signature Tidemark &amp; Favor CG</span><span>${fullArt.length + favorImgs.length}</span></div><div class="section-body"><div class="tile-grid large"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of [...fullArt, ...favorImgs]) grid.appendChild(makeAssetTile(it, "coral"));
@@ -2003,6 +1983,7 @@
         if (chibis.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
+          sec.id = "sec-char-chibi";
           sec.innerHTML = `<div class="section-bar navy"><span>Chibi Idle &amp; Battle Animations</span><span>${chibis.length}</span></div><div class="section-body"><div class="tile-grid compact"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of chibis) grid.appendChild(makeAssetTile(it));
@@ -2012,7 +1993,8 @@
         if (spineMap.size) {
           const sec = document.createElement("section");
           sec.className = "section-box";
-          sec.innerHTML = `<div class="section-bar"><span>Live Spine Rigs (tachie/)</span><span>${spineMap.size} bundle${spineMap.size > 1 ? "s" : ""}</span></div><div class="section-body"><div class="spine-list"></div></div>`;
+          sec.id = "sec-char-spine";
+          sec.innerHTML = `<div class="section-bar"><span>Live Spine Rigs (tachie/)</span><span>${spineMap.size} bundle${spineMap.size > 1 ? "s" : ""}</span></div><div class="section-body"><div class="spine-notice"><strong>Note:</strong> Copying <code>{{SpineViewer}}</code> snippets is intended for previewing and testing animations on personal user pages or wiki sandboxes on zeroera.wiki.</div><div class="spine-list"></div></div>`;
           const list = sec.querySelector(".spine-list");
           for (const [folder, grp] of spineMap.entries()) {
             list.appendChild(makeSpineBundleCard(folder, grp));
@@ -2023,6 +2005,7 @@
         if (extras.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
+          sec.id = "sec-char-extras";
           sec.innerHTML = `<div class="section-bar navy"><span>Portraits &amp; UI Icons</span><span>${extras.length}</span></div><div class="section-body"><div class="tile-grid compact"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of extras) grid.appendChild(makeAssetTile(it));
@@ -2032,6 +2015,7 @@
         if (voices.length) {
           const sec = document.createElement("section");
           sec.className = "section-box";
+          sec.id = "sec-char-voices";
           sec.innerHTML = `<div class="section-bar"><span>Voice Lines (${voices.length})</span><span>Click ▶ to play in Jukebox</span></div><div class="section-body"><div class="audio-grid"></div></div>`;
           const grid = sec.querySelector(".audio-grid");
           const av = charAvatar(c);
@@ -2156,6 +2140,10 @@
         }
 
         const frag = document.createDocumentFragment();
+        const notice = document.createElement("div");
+        notice.className = "spine-notice";
+        notice.innerHTML = "<strong>SpineViewer Usage Note:</strong> Copying <code>{{SpineViewer}}</code> templates is intended for previewing and testing animations on personal user pages or wiki sandboxes on zeroera.wiki.";
+        frag.appendChild(notice);
         const sections = [
           ["tachie", "Tachie Live Spine Rigs (Base & Signature Tidemark)", "coral"],
           ["favorcg", "Favor CG Spine Rigs", "navy"],
@@ -2414,7 +2402,7 @@
         })
         .then((data) => {
           state.manifest = data;
-          el.versionPill.innerHTML = `<strong>${data.total.toLocaleString()}</strong> files<br />Updated ${data.generatedAt.slice(0, 10)}`;
+          el.versionPill.innerHTML = `<strong>${data.total.toLocaleString()}</strong> files | Updated ${data.generatedAt.slice(0, 10)}`;
           updateBookmarkCount();
           readUrl();
           el.navTabs.querySelectorAll(".nav-tab").forEach((t) => {

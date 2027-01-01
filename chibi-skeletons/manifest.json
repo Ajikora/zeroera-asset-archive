@@ -225,12 +225,13 @@
       "walk"
     ]
   },
-  "lichi": {
-    "name": "Lichi",
+  "fang": {
+    "name": "Fang",
     "file": "lichi_SkeletonData.skel",
     "format": "json",
     "spine": "4.2.38",
     "size": 768393,
+    "charId": "fang",
     "bones": 135,
     "slots": 82,
     "animations": [

@@ -56,28 +56,110 @@
     ]
   },
   "farrar": {
+    "animations": [
+      "Battle/atk_1_begin",
+      "Battle/atk_1_end",
+      "Battle/atk_1_loop",
+      "Battle/atk_2_begin",
+      "Battle/atk_2_end",
+      "Battle/atk_2_loop",
+      "Battle/bot_a_atk",
+      "Battle/bot_a_skill",
+      "Battle/bot_a_xskill",
+      "Battle/bot_b_atk",
+      "Battle/bot_b_xskill",
+      "Battle/skill_begin",
+      "Battle/skill_end",
+      "Battle/skill_loop",
+      "Battle/xskill_begin",
+      "Battle/xskill_end",
+      "Battle/xskill_loop",
+      "death",
+      "drag",
+      "drag_end",
+      "hit",
+      "idle",
+      "run",
+      "start",
+      "walk"
+    ],
     "atlas": "Farrar.atlas",
+    "fallback": "Farrar_Chibi.png",
     "json": "Farrar.json",
     "name": "Farrar",
-    "spine": "4.2.43",
+    "pma": true,
+    "spine": "4.2.38",
     "textures": [
       "Farrar.png"
     ]
   },
   "navigator": {
+    "animations": [
+      "idle",
+      "run",
+      "walk"
+    ],
     "atlas": "Navigator.atlas",
+    "fallback": "Navigator_Chibi.png",
     "json": "Navigator.json",
     "name": "Navigator",
-    "spine": "4.2.43",
+    "pma": true,
+    "spine": "4.2.38",
     "textures": [
       "Navigator.png"
     ]
   },
+  "serval": {
+    "animations": [
+      "Battle/atk",
+      "Battle/skill",
+      "Battle/xskill",
+      "base/Build_loop",
+      "base/collect_end",
+      "base/collect_loop",
+      "base/collect_start",
+      "base/drag",
+      "base/drag_end",
+      "base/make_end",
+      "base/make_loop",
+      "base/make_start",
+      "death",
+      "hitted",
+      "idle",
+      "run",
+      "start",
+      "walk"
+    ],
+    "atlas": "sewaer.atlas",
+    "fallback": "Serval_Chibi.png",
+    "json": "sewaer.json",
+    "name": "Serval",
+    "pma": true,
+    "spine": "4.2.38",
+    "textures": [
+      "sewaer.png"
+    ]
+  },
   "yuri": {
+    "animations": [
+      "atk",
+      "death",
+      "drag",
+      "drag_end",
+      "hitted",
+      "idle",
+      "run",
+      "skill",
+      "start",
+      "walk",
+      "xskill"
+    ],
     "atlas": "Yuri.atlas",
+    "fallback": "Yuri_Chibi.png",
     "json": "Yuri.json",
     "name": "Yuri",
-    "spine": "4.2.43",
+    "pma": true,
+    "spine": "4.2.38",
     "textures": [
       "Yuri.png"
     ]

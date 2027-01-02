@@ -2339,10 +2339,7 @@
           const sec = document.createElement("section");
           sec.className = "section-box";
           sec.id = "sec-char-chibi";
-          const servalNote = c.id === "serval"
-            ? `<div class="spine-notice"><strong>Known Issue:</strong> Several of Serval's chibi animation files (such as <code>Serval_atk.webp</code>, <code>Serval_skill.webp</code>, and <code>Serval_xskill.webp</code>) came out clipped or blank directly from the current game files. We are aware they are broken and are waiting for a new datamine to replace them.</div>`
-            : "";
-          sec.innerHTML = `<div class="section-bar navy"><span>Chibi Idle &amp; Battle Animations</span><span>${chibis.length}</span></div><div class="section-body">${servalNote}<div class="tile-grid compact"></div></div>`;
+          sec.innerHTML = `<div class="section-bar navy"><span>Chibi Idle &amp; Battle Animations</span><span>${chibis.length}</span></div><div class="section-body"><div class="tile-grid compact"></div></div>`;
           const grid = sec.querySelector(".tile-grid");
           for (const it of chibis) grid.appendChild(makeAssetTile(it));
           frag.appendChild(sec);

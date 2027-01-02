@@ -1,13 +1,5 @@
 {
   "bast": {
-    "name": "Bast",
-    "spine": "4.2.43",
-    "json": "Bast.json",
-    "atlas": "Bast.atlas",
-    "textures": [
-      "Bast.png"
-    ],
-    "fallback": "Bast_Chibi.png",
     "animations": [
       "attack_down",
       "attack_up",
@@ -33,17 +25,17 @@
       "skill_02_up",
       "walk-down-diagonal",
       "walk-up-diagonal"
+    ],
+    "atlas": "Bast.atlas",
+    "fallback": "Bast_Chibi.png",
+    "json": "Bast.json",
+    "name": "Bast",
+    "spine": "4.2.43",
+    "textures": [
+      "Bast.png"
     ]
   },
   "falcon": {
-    "name": "Falcon",
-    "spine": "4.2.40",
-    "json": "Falcon.json",
-    "atlas": "Falcon.atlas",
-    "textures": [
-      "Falcon.png"
-    ],
-    "fallback": "Falcon_Chibi.png",
     "animations": [
       "fly-down-diagonal",
       "fly-up-diagonal",
@@ -53,6 +45,41 @@
       "revive-up-diagonal",
       "skill-down-diagonal-1",
       "skill-up-diagonal-1"
+    ],
+    "atlas": "Falcon.atlas",
+    "fallback": "Falcon_Chibi.png",
+    "json": "Falcon.json",
+    "name": "Falcon",
+    "spine": "4.2.40",
+    "textures": [
+      "Falcon.png"
+    ]
+  },
+  "farrar": {
+    "atlas": "Farrar.atlas",
+    "json": "Farrar.json",
+    "name": "Farrar",
+    "spine": "4.2.43",
+    "textures": [
+      "Farrar.png"
+    ]
+  },
+  "navigator": {
+    "atlas": "Navigator.atlas",
+    "json": "Navigator.json",
+    "name": "Navigator",
+    "spine": "4.2.43",
+    "textures": [
+      "Navigator.png"
+    ]
+  },
+  "yuri": {
+    "atlas": "Yuri.atlas",
+    "json": "Yuri.json",
+    "name": "Yuri",
+    "spine": "4.2.43",
+    "textures": [
+      "Yuri.png"
     ]
   }
 }

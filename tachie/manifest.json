@@ -48,6 +48,19 @@
       "Tachie_Coviello_Cloth.png"
     ]
   },
+  "f": {
+    "atlas": "Tachie_F.atlas",
+    "category": "Playable Base",
+    "format": "json",
+    "json": "Tachie_F.json",
+    "name": "F.",
+    "pma": true,
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_F.png",
+      "Tachie_F_AIExt.png"
+    ]
+  },
   "fang": {
     "atlas": "Tachie_Fang.atlas",
     "category": "Playable Base",
@@ -70,6 +83,19 @@
     "spine": "4.2.38",
     "textures": [
       "Tachie_FangSub1.png"
+    ]
+  },
+  "farrar": {
+    "atlas": "Tachie_Farrar.atlas",
+    "category": "Playable Base",
+    "format": "json",
+    "json": "Tachie_Farrar.json",
+    "name": "Farrar",
+    "pma": true,
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Farrar.png",
+      "Tachie_Farrar_AIExt.png"
     ]
   },
   "heming": {
@@ -309,6 +335,32 @@
     "textures": [
       "Tyr.png",
       "Tyr_2.png"
+    ]
+  },
+  "wuyuan": {
+    "atlas": "Tachie_LuWuyuan.atlas",
+    "category": "Playable Base",
+    "format": "json",
+    "json": "Tachie_LuWuyuan.json",
+    "name": "Wuyuan",
+    "pma": true,
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_LuWuyuan.png",
+      "Tachie_LuWuyuan_AIExt.png"
+    ]
+  },
+  "yuri": {
+    "atlas": "Tachie_Yuri.atlas",
+    "category": "Playable Base",
+    "format": "json",
+    "json": "Tachie_Yuri.json",
+    "name": "Yuri",
+    "pma": true,
+    "spine": "4.2.38",
+    "textures": [
+      "Tachie_Yuri.png",
+      "Tachie_Yuri_AIExt.png"
     ]
   },
   "zero": {

@@ -1,0 +1,407 @@
+Tachie_Yuri.png
+size:2048,2048
+format:RGBA8888
+filter:Linear,Linear
+pma:true
+scale:0.5
+cmo_000_arm_L_1
+  bounds:1142,1348,166,350
+cmo_002_arm_L_3
+  bounds:339,1950,169,93
+cmo_004_arm_R_1
+  bounds:873,693,166,419
+cmo_006_belt
+  bounds:960,1958,298,88
+cmo_011_body_1
+  bounds:339,1581,342,365
+cmo_012_body_2
+  bounds:566,1066,303,387
+cmo_013_cape_1
+  bounds:1104,2,24,136
+cmo_015_cape_3
+  bounds:1951,1382,35,124
+cmo_017_cape_5
+  bounds:1142,2,250,398
+cmo_022_eyebrow_L
+  bounds:1622,1352,63,25
+cmo_023_eyebrow_R
+  bounds:1368,1314,89,24
+cmo_026_eyelash_R_1
+  bounds:1967,1635,77,29
+cmo_028_face
+  bounds:685,1719,271,318
+cmo_030_freckle
+  bounds:1850,1400,19,18
+cmo_038_hair_accessory_8
+  bounds:1866,1126,42,191
+cmo_039_hair_accessory_back_1
+  bounds:1994,1267,40,132
+cmo_047_hair_back_R_2
+  bounds:2,1581,333,379
+cmo_048_hair_back_R_3
+  bounds:655,1950,24,92
+cmo_050_hair_up_L_10
+  bounds:1248,606,137,48
+cmo_053_hair_up_L_2
+  bounds:1685,874,75,138
+cmo_055_hair_up_L_4
+  bounds:1557,1174,56,144
+cmo_060_hair_up_L_9
+  bounds:1158,1080,206,258
+cmo_062_hair_up_M_2
+  bounds:873,1116,281,228
+cmo_080_hand_R_4
+  bounds:1644,1688,50,55
+cmo_082_hat
+  bounds:685,1457,453,258
+cmo_083_hat_back
+  bounds:960,1719,287,227
+cmo_085_hat_white_edge_2
+  bounds:1653,532,104,35
+cmo_087_highlighter_L
+  bounds:1685,858,14,12
+cmo_088_highlighter_R
+  bounds:1703,858,11,12
+cmo_089_leg_L_1
+  bounds:291,1066,271,511
+cmo_091_leg_L_3
+  bounds:873,261,172,428
+cmo_092_leg_R_1
+  bounds:2,1066,285,508
+cmo_094_leg_R_3
+  bounds:1043,693,141,383
+cmo_096_mouth
+  bounds:1629,858,23,11
+cmo_112_shoes_L_3
+  bounds:736,548,123,272
+cmo_116_shoes_R_3
+  bounds:1475,1630,145,334
+cmo_118_shorts
+  bounds:736,2,364,255
+cmo_123_shovel
+  bounds:2,2,730,1060
+cmo_126_strap_3
+  bounds:1747,1394,42,127
+cmo_134_tie_R_2
+  bounds:1333,915,25,134
+cmo_001_arm_L_2
+  bounds:1624,2,234,193
+cmo_003_arm_L_back
+  bounds:1672,1016,84,117
+cmo_005_bag
+  bounds:1188,915,141,142
+cmo_007_belt_1
+  bounds:266,1964,66,81
+cmo_008_belt_2
+  bounds:1312,1342,178,284
+cmo_009_belt_3
+  bounds:1262,1958,156,88
+cmo_010_belt_4
+  bounds:1009,1348,118,105
+cmo_014_cape_2
+  bounds:1576,1322,42,154
+cmo_016_cape_4
+  bounds:512,1950,139,84
+cmo_018_ear_L
+  bounds:1990,1403,53,71
+cmo_019_ear_R
+  bounds:1793,1400,53,85
+cmo_020_eyeball_L
+  bounds:1774,373,46,49
+cmo_021_eyeball_R
+  bounds:1913,1625,50,52
+cmo_024_eyelash_L_1
+  bounds:736,1016,60,36
+cmo_025_eyelash_L_2
+  bounds:1043,1080,54,28
+cmo_027_eyelash_R_2
+  bounds:1701,1638,62,48
+cmo_029_flowerpot
+  bounds:1188,670,202,241
+cmo_031_hair_accessory_1
+  bounds:184,1964,78,76
+cmo_032_hair_accessory_2
+  bounds:1997,1478,45,76
+cmo_033_hair_accessory_3
+  bounds:1622,1382,54,113
+cmo_034_hair_accessory_4
+  bounds:1312,1630,68,62
+cmo_035_hair_accessory_5
+  bounds:1777,1590,64,52
+cmo_036_hair_accessory_6
+  bounds:1550,1968,90,76
+cmo_037_hair_accessory_7
+  bounds:1663,1137,71,118
+cmo_040_hair_accessory_back_2
+  bounds:1722,723,78,147
+cmo_041_hair_back_L_1
+  bounds:1494,1419,72,90
+cmo_042_hair_back_L_2
+  bounds:1556,1513,67,92
+cmo_043_hair_back_L_3
+  bounds:1536,573,79,134
+cmo_044_hair_back_L_4
+  bounds:1845,904,82,119
+cmo_045_hair_back_L_5
+  bounds:1764,904,77,129
+cmo_046_hair_back_R_1
+  bounds:1494,1513,58,107
+cmo_049_hair_up_L_1
+  bounds:2020,922,24,73
+cmo_051_hair_up_L_11
+  bounds:1422,1968,124,78
+cmo_052_hair_up_L_12
+  bounds:2012,2,32,107
+cmo_054_hair_up_L_3
+  bounds:1950,666,81,150
+cmo_056_hair_up_L_5
+  bounds:1826,247,102,184
+cmo_057_hair_up_L_6
+  bounds:1627,1499,49,62
+cmo_058_hair_up_L_7
+  bounds:1804,723,40,89
+cmo_059_hair_up_L_8
+  bounds:1644,1577,64,56
+cmo_061_hair_up_M_1
+  bounds:1564,873,117,91
+cmo_063_hair_up_R_1
+  bounds:1815,1214,43,84
+cmo_064_hair_up_R_2
+  bounds:1952,1036,68,122
+cmo_065_hair_up_R_3
+  bounds:1653,373,117,155
+cmo_066_hair_up_R_4
+  bounds:1490,404,159,165
+cmo_067_hair_up_R_5
+  bounds:1680,1486,58,87
+cmo_068_hair_up_R_6
+  bounds:736,824,133,188
+cmo_069_hand_L_1
+  bounds:1738,1214,73,101
+cmo_070_hand_L_2
+  bounds:2,1964,92,82
+cmo_071_hand_L_3
+  bounds:1564,1069,95,101
+cmo_072_hand_L_4
+  bounds:1931,922,85,110
+cmo_073_hand_L_5
+  bounds:1874,1382,73,76
+cmo_074_hand_L_6
+  bounds:1710,1319,81,71
+cmo_075_hand_L_7
+  bounds:1895,546,131,116
+cmo_076_hand_L_back
+  bounds:1972,1162,67,101
+cmo_077_hand_R_1
+  bounds:1712,1577,61,57
+cmo_078_hand_R_2
+  bounds:1793,1522,59,64
+cmo_079_hand_R_3
+  bounds:1856,1522,57,64
+cmo_081_hand_R_back
+  bounds:1937,820,106,98
+cmo_084_hat_white_edge_1
+  bounds:1624,199,198,170
+cmo_086_hat_white_edge_back
+  bounds:1248,404,238,198
+cmo_090_leg_L_2
+  bounds:1862,2,146,241
+cmo_093_leg_R_2
+  bounds:1394,606,138,234
+cmo_095_metal_buckle
+  bounds:1494,1322,78,93
+cmo_097_neck
+  bounds:1629,711,89,143
+cmo_098_potted_plant_1
+  bounds:1795,1321,75,75
+cmo_099_potted_plant_10
+  bounds:1368,1113,185,197
+cmo_100_potted_plant_11
+  bounds:1774,435,117,154
+cmo_101_potted_plant_2
+  bounds:1760,1126,102,84
+cmo_102_potted_plant_3
+  bounds:1760,1037,81,77
+cmo_103_potted_plant_4
+  bounds:1850,1462,72,56
+cmo_104_potted_plant_5
+  bounds:1895,435,149,107
+cmo_105_potted_plant_6
+  bounds:1049,404,195,262
+cmo_106_potted_plant_7
+  bounds:566,1457,100,120
+cmo_107_potted_plant_8
+  bounds:873,1348,132,102
+cmo_108_potted_plant_9
+  bounds:1804,816,129,84
+cmo_109_scissors
+  bounds:736,261,122,283
+cmo_110_shoes_L_1
+  bounds:1251,1702,220,252
+cmo_111_shoes_L_2
+  bounds:1917,1572,73,49
+cmo_113_shoes_L_back
+  bounds:1396,199,218,201
+cmo_114_shoes_R_1
+  bounds:1396,2,197,177
+cmo_115_shoes_R_2
+  bounds:1926,1510,67,58
+cmo_117_shoes_R_back
+  bounds:1368,915,192,194
+cmo_119_shoulder_strap_L
+  bounds:1860,666,86,146
+cmo_120_shoulder_strap_R
+  bounds:1845,1036,103,86
+cmo_121_shoulder_strap_R_2
+  bounds:98,1964,82,82
+cmo_122_shoulder_strap_R_3
+  bounds:1752,593,104,126
+cmo_124_strap_1
+  bounds:1994,1572,50,59
+cmo_125_strap_2
+  bounds:1624,573,124,134
+cmo_127_tie_L_1
+  bounds:1624,1259,82,89
+cmo_128_tie_L_2
+  bounds:1912,1162,56,126
+cmo_129_tie_L_3
+  bounds:800,1016,37,46
+cmo_130_tie_L_4
+  bounds:1932,247,98,147
+cmo_131_tie_M_1
+  bounds:1967,1668,46,49
+cmo_132_tie_M_2
+  bounds:1536,711,89,158
+cmo_133_tie_R_1
+  bounds:1912,1292,78,86
+cmo_135_tie_R_3
+  bounds:1624,1637,73,47
+cmo_136_tie_R_4
+  bounds:1049,261,86,133
+cmo_137_white_collae_L
+  bounds:1680,1394,63,88
+cmo_138_white_collae_R
+  bounds:1564,968,104,97
+cmo_139_white_collae_back
+  bounds:1394,844,123,67
+cmo_140_white_eye_L
+  bounds:1845,1590,64,52
+cmo_141_white_eye_R
+  bounds:1384,1630,75,54
+
+Tachie_Yuri_AIExt.png
+size:512,512
+format:RGBA8888
+filter:Linear,Linear
+pma:true
+scale:0.5
+e_angry_mouth
+  bounds:481,93,23,11
+e_cry_brow_R
+  bounds:196,236,76,16
+e_cry_mouth
+  bounds:481,77,28,12
+e_happy_brow_R
+  bounds:272,190,74,19
+e_sad_brow_R
+  bounds:153,256,74,16
+e_sad_mouth
+  bounds:288,117,30,9
+e_serious_mouth
+  bounds:231,256,22,7
+e_shock_brow_R
+  bounds:272,213,73,19
+e_shock_mouth
+  bounds:477,145,20,10
+e_shy_brow_R
+  bounds:313,267,74,15
+e_smile_brow_L
+  bounds:276,236,47,27
+e_smile_mouth
+  bounds:477,129,33,12
+e_speechless_brow_R
+  bounds:77,276,74,15
+e_speechless_mouth
+  bounds:154,90,21,10
+e_worry_brow_R
+  bounds:231,267,78,15
+e_worry_mouth
+  bounds:481,108,21,10
+shy_blush
+  bounds:2,2,173,68
+avg_mark_anger
+  bounds:355,2,66,64
+avg_mark_silence
+  bounds:425,56,52,69
+blink_lash_L
+  bounds:2,214,52,28
+blink_lash_R
+  bounds:80,126,69,24
+e_angry_brow_L
+  bounds:442,294,52,18
+e_angry_brow_R
+  bounds:121,218,71,28
+e_angry_eye_L
+  bounds:156,166,54,48
+e_angry_eye_R
+  bounds:2,74,72,48
+e_cry_brow_L
+  bounds:462,188,48,32
+e_cry_eye_L
+  bounds:2,167,55,43
+e_cry_eye_R
+  bounds:2,126,74,37
+e_happy_brow_L
+  bounds:350,190,46,31
+e_happy_eye_L
+  bounds:343,70,63,56
+e_happy_eye_R
+  bounds:267,2,84,53
+e_happy_mouth
+  bounds:481,56,28,17
+e_sad_brow_L
+  bounds:462,224,46,33
+e_sad_eye_L
+  bounds:214,177,54,47
+e_sad_eye_R
+  bounds:154,116,72,46
+e_serious_brow_L
+  bounds:2,277,54,15
+e_serious_brow_R
+  bounds:2,249,71,24
+e_serious_eye_L
+  bounds:61,208,56,37
+e_serious_eye_R
+  bounds:80,166,72,38
+e_shock_brow_L
+  bounds:401,244,46,28
+e_shock_eye_L
+  bounds:230,117,54,56
+e_shock_eye_R
+  bounds:267,59,72,54
+e_shy_brow_L
+  bounds:451,261,44,29
+e_shy_eye_L
+  bounds:288,130,54,56
+e_shy_eye_R
+  bounds:179,62,72,50
+e_shy_mouth
+  bounds:154,74,21,12
+e_smile_brow_R
+  bounds:77,250,72,17
+e_smile_eye_L
+  bounds:404,188,54,52
+e_smile_eye_R
+  bounds:78,74,72,48
+e_speechless_brow_L
+  bounds:391,276,47,25
+e_speechless_eye_L
+  bounds:410,129,63,55
+e_speechless_eye_R
+  bounds:179,2,84,56
+e_worry_brow_L
+  bounds:349,225,48,29
+e_worry_eye_L
+  bounds:346,130,54,56
+e_worry_eye_R
+  bounds:425,2,72,50

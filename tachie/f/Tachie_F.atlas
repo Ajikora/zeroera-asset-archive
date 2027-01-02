@@ -1,0 +1,357 @@
+Tachie_F.png
+size:4096,4096
+format:RGBA8888
+filter:Linear,Linear
+pma:true
+scale:0.875
+Belt_1_R
+  bounds:1615,2513,122,189
+Belt_2_R
+  bounds:3957,1623,126,257
+Belt_chest
+  bounds:3914,3015,180,369
+Belt_waist
+  bounds:330,2866,410,222
+Coat_1
+  bounds:1186,2,488,2140
+Coat_2
+  bounds:1678,2,378,2076
+Coat_back
+  bounds:2,2,1180,2177
+Collar_L
+  bounds:1215,2945,172,145
+Finger_back_L
+  bounds:1878,3606,158,140
+Hair_1
+  bounds:1502,2637,88,161
+Hair_11
+  bounds:1475,3527,60,60
+Hair_2
+  bounds:1615,2320,51,144
+Hair_4
+  bounds:661,2535,75,247
+Hair_5
+  bounds:1391,2945,77,135
+Hair_6
+  bounds:1753,2513,116,234
+Hair_back_1b
+  bounds:330,2183,149,338
+Hair_back_2
+  bounds:1186,2146,117,350
+Hand_back_L
+  bounds:1539,3527,42,60
+Hat_1
+  bounds:3417,1940,670,539
+Leg_L_2
+  bounds:3171,1560,242,905
+Leg_L_armor
+  bounds:3171,2469,203,616
+Leg_R_armor
+  bounds:3957,1007,128,612
+Metal_back_1
+  bounds:1715,2706,30,77
+Plume
+  bounds:2060,2050,735,812
+Ring_2_L
+  bounds:806,3512,49,49
+Ring_R
+  bounds:957,3406,63,51
+Sash
+  bounds:2060,2,786,2044
+Shawl_R_1
+  bounds:729,3336,224,172
+Strap_L
+  bounds:3785,1007,168,929
+arm_L_2
+  bounds:3417,1560,357,287
+arm_R_1
+  bounds:3171,3089,203,499
+arm_R_2
+  bounds:953,2183,116,320
+arm_R_back
+  bounds:1753,2751,112,234
+body
+  bounds:2,3312,504,758
+Belt_1_L
+  bounds:1239,2637,259,304
+Belt_2_L
+  bounds:1239,2500,58,107
+Ear
+  bounds:510,3451,66,114
+Eye_ball_L
+  bounds:580,3451,56,56
+Eye_ball_R
+  bounds:750,3512,52,46
+Eye_bg_L
+  bounds:1873,3501,110,66
+Eye_bg_R
+  bounds:404,3092,93,72
+Eye_jm_1_L
+  bounds:3772,3015,114,65
+Eye_jm_1_R
+  bounds:3957,1884,93,44
+Eye_jm_2_L
+  bounds:2022,2082,33,42
+Eye_jm_2_R
+  bounds:1472,2945,26,37
+Eye_jm_3_L
+  bounds:666,3512,80,44
+Eye_jm_3_R
+  bounds:580,3512,82,44
+Eyebrows_L
+  bounds:1878,3037,108,60
+Eyebrows_R
+  bounds:1097,3057,94,35
+Eyelids_L
+  bounds:2050,3233,112,75
+Eyelids_R
+  bounds:1990,3037,98,60
+Face
+  bounds:1025,3592,402,478
+Finger_1_L
+  bounds:2193,2866,130,131
+Finger_2_L
+  bounds:1753,2989,121,75
+Finger_back_R
+  bounds:1594,2706,117,100
+Hair_10
+  bounds:1431,3592,443,466
+Hair_3
+  bounds:1073,2183,107,228
+Hair_7
+  bounds:1878,2811,177,222
+Hair_8
+  bounds:979,2513,256,354
+Hair_9
+  bounds:2059,2866,130,135
+Hair_back_1
+  bounds:330,3092,70,215
+Hair_back_2b
+  bounds:2799,2050,44,72
+Hair_back_3
+  bounds:1873,3319,110,178
+Hand_1_L
+  bounds:1987,3319,138,152
+Hand_1_R
+  bounds:2050,3101,150,128
+Hand_2_R
+  bounds:1502,2811,247,276
+Hand_L
+  bounds:1873,3101,173,214
+Hand_back_R
+  bounds:1987,3475,84,124
+Hat_2
+  bounds:510,2183,439,348
+Hat_3
+  bounds:510,3571,511,502
+Hat_back
+  bounds:1878,2513,150,294
+Highlight_L
+  bounds:2032,2128,24,18
+Highlight_R
+  bounds:953,2507,21,16
+Leg_L_3
+  bounds:2,2183,324,1125
+Leg_L_4
+  bounds:744,2535,231,397
+Leg_L_5
+  bounds:330,2535,327,306
+Leg_R_1
+  bounds:3378,3087,532,480
+Leg_R_2
+  bounds:2850,1560,317,980
+Leg_R_3
+  bounds:1307,2320,304,313
+Leg_R_4
+  bounds:510,3092,215,355
+Metal_1
+  bounds:2799,2544,368,553
+Metal_back_2
+  bounds:1097,2871,114,182
+Metal_chest
+  bounds:3417,1851,84,75
+Mouth
+  bounds:2059,3005,66,23
+Neck
+  bounds:3914,3388,175,214
+Nose_1
+  bounds:1195,3057,14,14
+Nose_2
+  bounds:957,3336,63,66
+Plume_low
+  bounds:744,2936,273,396
+Ring_1_L
+  bounds:661,2786,77,74
+Sash_back
+  bounds:3785,2,304,1001
+Shawl_L
+  bounds:1025,3101,446,476
+Shawl_R_2
+  bounds:1475,3101,394,422
+Strap_R
+  bounds:3378,2483,390,600
+Strap_back
+  bounds:1021,2871,72,219
+Sword
+  bounds:2850,2,931,1554
+arm_L_1
+  bounds:1307,2146,327,170
+arm_L_upper
+  bounds:3772,2483,299,528
+arm_R_upper
+  bounds:1678,2082,340,427
+
+Tachie_F_AIExt.png
+size:1024,1024
+format:RGBA8888
+filter:Linear,Linear
+pma:true
+scale:0.875
+v2_angry_brow_L
+  bounds:277,2,144,108
+v2_cry_brow_L
+  bounds:2,88,144,108
+v2_happy_brow_L
+  bounds:425,2,144,108
+v2_sad_brow_L
+  bounds:573,2,144,108
+v2_serious_brow_L
+  bounds:721,2,144,108
+v2_shock_brow_L
+  bounds:869,2,144,108
+v2_shy_brow_L
+  bounds:2,200,144,108
+v2_smile_brow_L
+  bounds:2,312,144,108
+v2_speechless_brow_L
+  bounds:2,424,144,108
+v2_worry_brow_L
+  bounds:2,536,144,108
+v2_mark_speechless
+  bounds:946,322,70,105
+v2_angry_brow_R
+  bounds:434,502,135,100
+v2_cry_brow_R
+  bounds:438,114,135,100
+v2_happy_brow_R
+  bounds:438,218,135,100
+v2_sad_brow_R
+  bounds:438,322,135,100
+v2_serious_brow_R
+  bounds:577,114,135,100
+v2_shock_brow_R
+  bounds:716,114,135,100
+v2_shy_brow_R
+  bounds:855,114,135,100
+v2_smile_brow_R
+  bounds:577,218,135,100
+v2_speechless_brow_R
+  bounds:716,218,135,100
+v2_worry_brow_R
+  bounds:855,218,135,100
+v2_angry_eye_L
+  bounds:2,648,140,93
+v2_angry_lash_L
+  bounds:2,745,140,93
+v2_cry_eye_L
+  bounds:2,842,140,93
+v2_cry_lash_L
+  bounds:146,648,140,93
+v2_happy_lash_L
+  bounds:146,745,140,93
+v2_sad_eye_L
+  bounds:146,842,140,93
+v2_sad_lash_L
+  bounds:150,114,140,93
+v2_serious_eye_L
+  bounds:150,211,140,93
+v2_serious_lash_L
+  bounds:150,308,140,93
+v2_shock_eye_L
+  bounds:150,405,140,93
+v2_shock_lash_L
+  bounds:150,502,140,93
+v2_shy_eye_L
+  bounds:290,599,140,93
+v2_shy_lash_L
+  bounds:290,696,140,93
+v2_smile_eye_L
+  bounds:290,793,140,93
+v2_smile_lash_L
+  bounds:290,890,140,93
+v2_speechless_eye_L
+  bounds:294,114,140,93
+v2_speechless_lash_L
+  bounds:294,211,140,93
+v2_worry_eye_L
+  bounds:294,308,140,93
+v2_worry_lash_L
+  bounds:294,405,140,93
+v2_angry_eye_R
+  bounds:294,502,119,88
+v2_angry_lash_R
+  bounds:577,322,119,88
+v2_cry_eye_R
+  bounds:700,322,119,88
+v2_cry_lash_R
+  bounds:823,322,119,88
+v2_happy_lash_R
+  bounds:577,414,119,88
+v2_sad_eye_R
+  bounds:700,414,119,88
+v2_sad_lash_R
+  bounds:823,414,119,88
+v2_serious_eye_R
+  bounds:434,606,119,88
+v2_serious_lash_R
+  bounds:434,698,119,88
+v2_shock_eye_R
+  bounds:434,790,119,88
+v2_shock_lash_R
+  bounds:434,882,119,88
+v2_shy_eye_R
+  bounds:557,606,119,88
+v2_shy_lash_R
+  bounds:573,506,119,88
+v2_smile_eye_R
+  bounds:696,506,119,88
+v2_smile_lash_R
+  bounds:819,506,119,88
+v2_speechless_eye_R
+  bounds:680,598,119,88
+v2_speechless_lash_R
+  bounds:803,598,119,88
+v2_worry_eye_R
+  bounds:680,690,119,88
+v2_worry_lash_R
+  bounds:557,698,119,88
+v2_blush_shy
+  bounds:2,2,271,82
+v2_mark_angry
+  bounds:926,598,82,82
+avg_lip_angry
+  bounds:438,426,117,61
+avg_lip_cry
+  bounds:2,939,117,61
+avg_lip_happy
+  bounds:123,939,117,61
+avg_lip_sad
+  bounds:803,690,117,61
+avg_lip_serious
+  bounds:803,755,117,61
+avg_lip_shock
+  bounds:680,782,117,61
+avg_lip_shy
+  bounds:557,790,117,61
+avg_lip_smile
+  bounds:801,820,117,61
+avg_lip_speechless
+  bounds:678,847,117,61
+avg_lip_worry
+  bounds:557,855,117,61
+avg_talk_o
+  bounds:557,920,117,61
+avg_talk_smile
+  bounds:678,912,117,61
+avg_talk_tense
+  bounds:799,885,117,61

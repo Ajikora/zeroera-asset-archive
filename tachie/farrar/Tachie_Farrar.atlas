@@ -1,0 +1,809 @@
+Tachie_Farrar.png
+size:4096,4096
+format:RGBA8888
+filter:Linear,Linear
+repeat:none
+pma:true
+scale:0.6475
+Face_2
+  bounds:1812,2,369,425
+Front hair shadow1
+  bounds:2918,1879,58,183
+Front hair shadow2
+  bounds:2797,2815,79,131
+Front hair shadow3
+  bounds:2735,1176,97,162
+Front hair shadow4
+  bounds:1873,3235,58,172
+Front hair shadow5
+  bounds:2095,791,79,193
+Front hair shadow6
+  bounds:2267,2286,104,276
+Front hair shadow7
+  bounds:2378,1979,172,139
+Front hair shadow8
+  bounds:2903,1377,66,159
+Front hair1
+  bounds:2542,2679,224,170
+Front hair10
+  bounds:813,906,249,597
+Front hair11
+  bounds:1669,1754,201,501
+Front hair12
+  bounds:2606,2853,41,145
+Front hair13
+  bounds:2846,825,41,107
+Front hair14
+  bounds:2192,791,128,338
+Front hair15
+  bounds:2192,1133,79,242
+Front hair16
+  bounds:2451,696,87,325
+Front hair17
+  bounds:2165,1384,176,369
+Front hair18
+  bounds:2345,1362,104,325
+Front hair19
+  bounds:1755,1436,104,307
+Front hair2
+  bounds:2542,648,300,286
+Front hair20
+  bounds:2260,1757,114,363
+Front hair21
+  bounds:1066,1346,89,280
+Front hair22
+  bounds:2735,938,186,234
+Front hair23
+  bounds:3290,350,120,97
+Front hair24
+  bounds:2880,2815,110,76
+Front hair25
+  bounds:2575,1880,193,83
+Front hair3
+  bounds:1463,2364,253,501
+Front hair4
+  bounds:2185,2,62,352
+Front hair5
+  bounds:1070,880,128,462
+Front hair6
+  bounds:2606,3148,48,73
+Front hair7
+  bounds:1217,2364,242,535
+Front hair8
+  bounds:2275,1133,38,197
+Front hair9
+  bounds:1675,1436,76,311
+Hair clip 1
+  bounds:3001,2237,93,89
+Hair clip 2
+  bounds:2948,2895,100,87
+Hair clip shadow1
+  bounds:3001,2140,93,93
+Hair clip shadow2
+  bounds:2889,3071,100,89
+Hair clip shadow3
+  bounds:2072,1384,89,27
+Hair clip shadow4
+  bounds:3028,2633,89,27
+Hair clip3
+  bounds:3121,2633,89,27
+Hair clip4
+  bounds:2375,2536,89,25
+Left back hair
+  bounds:1217,2903,238,524
+Left ear
+  bounds:3100,2049,76,87
+Left eye highlight1
+  bounds:2554,1659,17,17
+Left eye white
+  bounds:2453,1633,97,52
+Left eyeball
+  bounds:3180,2052,66,62
+Left eyebrow shadow
+  bounds:2916,2749,73,25
+Left eyelid
+  bounds:1598,3992,25,45
+Left upper eye socket
+  bounds:1948,1384,120,48
+Left upper eyeshadow
+  bounds:2316,4035,110,56
+Mouth
+  bounds:1980,2245,41,10
+Nose
+  bounds:2980,2049,17,31
+Right back hair
+  bounds:1636,3412,307,497
+Right ear
+  bounds:2769,1542,58,87
+Right eye highlight1
+  bounds:2123,1415,17,17
+Right eye white
+  bounds:3238,575,97,52
+Right eyeball
+  bounds:3189,2118,66,62
+Right eyebrow shadow
+  bounds:2916,2778,73,25
+Right eyelid
+  bounds:2275,1334,25,45
+Right upper eye socket
+  bounds:3069,1319,120,48
+Right upper eyeshadow
+  bounds:2430,4035,110,56
+Back collar
+  bounds:2776,220,194,75
+Belt 1
+  bounds:670,4002,460,54
+Belt 2
+  bounds:670,3940,460,58
+Clothing
+  bounds:1214,1754,451,606
+Collar accessory
+  bounds:2846,642,231,179
+Collar accessory shadow 1
+  bounds:2375,2448,162,84
+Collar accessory shadow 2
+  bounds:2973,1519,16,19
+Collar accessory shadow 3
+  bounds:2993,1519,16,19
+Collar accessory shadow 8
+  bounds:1636,3913,304,145
+Hammer
+  bounds:1327,577,324,278
+Hammer handle
+  bounds:1675,1011,269,421
+Hammer shadow 1
+  bounds:1681,3365,119,41
+Hammer shadow 2
+  bounds:3137,1936,67,54
+Left coat 1
+  bounds:718,2577,495,919
+Left coat 2
+  bounds:1681,2869,188,492
+Left collar
+  bounds:2752,2989,106,132
+Left collar accessory
+  bounds:3287,2249,45,52
+Left collar shadow
+  bounds:3025,2427,101,101
+Left cuff lace
+  bounds:3081,640,93,181
+Left finger
+  bounds:1562,4041,58,52
+Left finger_2
+  bounds:2773,2581,132,91
+Left foot
+  bounds:2316,3578,269,453
+Left forearm
+  bounds:1070,2,253,874
+Left hand
+  bounds:2832,1743,192,132
+Left leg shadow
+  bounds:2375,2286,269,158
+Left lower leg strap 1
+  bounds:1159,1346,45,149
+Left lower leg strap 2
+  bounds:813,1507,181,97
+Left lower sleeve 1
+  bounds:1675,577,311,430
+Left lower sleeve 2
+  bounds:1134,3940,275,149
+Left pant leg
+  bounds:2556,1979,253,253
+Left pant leg back side
+  bounds:2353,3055,249,166
+Left shoulder strap
+  bounds:3081,1717,58,155
+Left sleeve accessory
+  bounds:2797,3125,88,117
+Left sleeve back side
+  bounds:3146,451,88,179
+Left sleeve back side 1
+  bounds:3028,2532,67,97
+Left sleeve back side 2
+  bounds:2069,2577,194,334
+Left sleeve back side 3
+  bounds:1947,3578,365,473
+Left thigh
+  bounds:1948,1011,240,369
+Left upper sleeve
+  bounds:1874,1436,287,412
+Neck_
+  bounds:2903,1176,162,197
+Neckerchief 1
+  bounds:2651,2853,142,132
+Neckerchief 2
+  bounds:2770,2679,142,132
+Neckerchief 3
+  bounds:2773,2447,140,130
+Neckerchief 4
+  bounds:2857,2213,140,123
+Neckerchief5
+  bounds:1990,791,101,201
+Neckerchief6
+  bounds:2813,1880,101,201
+Neckerchief7
+  bounds:2768,532,262,106
+Neckline bow 1
+  bounds:3149,1547,49,49
+Neckline bow 2
+  bounds:3250,2052,62,62
+Neckline bow 3
+  bounds:3259,2118,62,62
+Neckline bow 4
+  bounds:2544,4035,78,58
+Pants
+  bounds:1947,3235,479,339
+Right coat 1
+  bounds:1459,2903,218,505
+Right coat 2
+  bounds:718,1630,492,943
+Right collar
+  bounds:2683,3148,110,132
+Right collar accessory
+  bounds:3251,1994,45,52
+Right cuff lace
+  bounds:2832,1542,181,197
+Right finger 1
+  bounds:2916,2665,104,80
+Right finger 2
+  bounds:2267,2858,75,49
+Right finger 3
+  bounds:2772,1880,36,58
+Right finger 7
+  bounds:2974,220,80,78
+Right hand
+  bounds:2925,825,153,192
+Right lower leg
+  bounds:813,2,253,900
+Right lower leg strap 1
+  bounds:3028,1717,49,158
+Right lower leg strap 2
+  bounds:1413,3940,181,97
+Right lower sleeve 1
+  bounds:1311,3431,321,505
+Right lower sleeve 2
+  bounds:2768,310,287,218
+Right pant leg
+  bounds:2575,1633,253,243
+Right pant leg back side
+  bounds:2430,3225,249,132
+Right shoe
+  bounds:1873,2749,192,482
+Right shoulder strap
+  bounds:2836,1176,58,155
+Right sleeve accessory
+  bounds:2804,3246,84,110
+Right sleeve back side
+  bounds:1720,2259,308,486
+Right sleeve lace
+  bounds:2606,3002,142,142
+Right thigh shadow
+  bounds:2267,2124,285,158
+Right thigh_
+  bounds:1990,431,249,356
+Right upper sleeve
+  bounds:2032,2210,231,363
+Shirt
+  bounds:2648,2236,205,207
+Sparkle
+  bounds:2607,2236,36,45
+Chair 1
+  bounds:1214,880,457,870
+Chair accessory 1
+  bounds:2069,2915,280,316
+Chair accessory2
+  bounds:2451,1025,280,316
+Chair accessory3
+  bounds:670,3500,637,411
+Character backlight
+  bounds:2,1706,712,1687
+Left character ankle joint
+  bounds:3001,2049,95,87
+Left character back of head
+  bounds:3067,2,126,210
+Left character back of head back side 1
+  bounds:3216,787,28,34
+Left character back of head back side 2
+  bounds:2880,2895,63,35
+Left character chest
+  bounds:2511,340,253,304
+Left character chest back side
+  bounds:3265,2184,56,61
+Left character collar accessory 1
+  bounds:3034,567,21,26
+Left character collar accessory 2
+  bounds:2185,358,51,61
+Left character collar lace 1
+  bounds:480,1630,141,70
+Left character collar lace 2
+  bounds:2542,938,130,83
+Left character collar lace shadow
+  bounds:1413,4041,145,52
+Left character collar metal
+  bounds:1812,431,149,120
+Left character ear
+  bounds:3179,2307,76,76
+Left character face
+  bounds:2378,1691,193,284
+Left character head
+  bounds:2542,2448,227,227
+Left character knee joint 1
+  bounds:3160,2508,87,83
+Left character knee joint 2
+  bounds:2917,2520,69,56
+Left character left finger 1
+  bounds:1515,2869,41,30
+Left character left finger 10
+  bounds:2511,648,26,43
+Left character left finger 11
+  bounds:2020,4055,31,38
+Left character left finger 12
+  bounds:2326,1362,14,18
+Left character left finger 13
+  bounds:3208,1936,65,54
+Left character left finger 2
+  bounds:2658,3148,21,54
+Left character left finger 3
+  bounds:3034,597,21,22
+Left character left finger 4
+  bounds:2032,2697,28,48
+Left character left finger 5
+  bounds:2032,2577,22,60
+Left character left finger 6
+  bounds:2468,2536,18,26
+Left character left finger 7
+  bounds:1598,3940,28,48
+Left character left finger 8
+  bounds:3149,1600,28,48
+Left character left finger 9
+  bounds:2554,1633,17,22
+Left character left forearm
+  bounds:3059,451,83,185
+Left character left hand
+  bounds:2994,2749,82,98
+Left character left upper arm
+  bounds:2776,2,287,214
+Left character leg accessory 1
+  bounds:2589,3571,132,132
+Left character leg accessory 2
+  bounds:3113,996,149,149
+Left character lower leg
+  bounds:2,3397,330,659
+Left character lower leg back side
+  bounds:2650,1542,115,80
+Left character neck
+  bounds:3017,1547,128,166
+Left character neckerchief 1
+  bounds:3180,1994,67,54
+Left character neckerchief 2
+  bounds:3159,825,130,154
+Left character neckerchief 3
+  bounds:2857,2340,113,89
+Left character neckerchief shadow 1
+  bounds:3327,136,115,65
+Left character neckerchief shadow 2
+  bounds:998,1507,52,119
+Left character neckerchief shadow 3
+  bounds:1874,2210,102,44
+Left character right arm accessory 1
+  bounds:2990,2520,22,52
+Left character right arm accessory 2
+  bounds:1944,4055,34,39
+Left character right elbow joint 1
+  bounds:2948,2986,83,76
+Left character right elbow joint2
+  bounds:2889,3164,98,76
+Left character right elbow joint3
+  bounds:625,1630,89,52
+Left character right finger 1
+  bounds:3237,1749,34,41
+Left character right finger 10
+  bounds:2797,2950,54,35
+Left character right finger 11
+  bounds:3237,1794,26,35
+Left character right finger 12
+  bounds:670,3453,44,31
+Left character right finger 13
+  bounds:1732,4062,18,31
+Left character right finger 14
+  bounds:2973,1377,39,67
+Left character right finger 15
+  bounds:2072,1415,47,17
+Left character right finger 16
+  bounds:2144,1415,17,14
+Left character right finger 2
+  bounds:3280,787,26,34
+Left character right finger 3
+  bounds:2304,1362,18,18
+Left character right finger 4
+  bounds:3181,1600,38,41
+Left character right finger 5
+  bounds:3143,1838,34,34
+Left character right finger 6
+  bounds:1965,431,21,21
+Left character right finger 8
+  bounds:3210,1834,35,51
+Left character right finger 9
+  bounds:1640,2869,22,30
+Left character right forearm
+  bounds:1874,1852,382,175
+Left character right hand
+  bounds:2165,1757,89,83
+Left character right shoulder joint
+  bounds:2917,2433,104,83
+Left character right upper arm
+  bounds:2324,696,123,329
+Left character shoe
+  bounds:2267,2566,271,142
+Left character thigh
+  bounds:1571,2,237,571
+Left character waist
+  bounds:2243,358,264,334
+Left character waist accessory
+  bounds:670,3397,35,52
+Left character waist accessory 1
+  bounds:3223,2387,70,74
+Left character waist accessory 2
+  bounds:670,3488,5,8
+Left character waist accessory 3
+  bounds:3180,2118,5,14
+Left character waist accessory 4
+  bounds:1669,2354,9,5
+Left character waist accessory_2
+  bounds:1159,1499,48,73
+Left character waist back side
+  bounds:1159,1576,51,48
+Left character waist joint 1
+  bounds:3290,216,145,130
+Left character waist joint 2
+  bounds:2980,1879,153,166
+Left character waist joint 3
+  bounds:2650,1345,249,193
+Left character waist joint 4
+  bounds:2813,2085,184,124
+Left character weapon
+  bounds:480,2,329,1624
+Left character wrist joint
+  bounds:3149,1652,26,48
+Right character ankle joint
+  bounds:3082,2330,93,87
+Right character back of head
+  bounds:3197,2,126,210
+Right character back of head back side 1
+  bounds:3248,787,28,34
+Right character back of head back side 2
+  bounds:1804,3365,63,35
+Right character chest
+  bounds:2519,2,253,304
+Right character chest back side
+  bounds:3143,1717,56,61
+Right character collar accessory 1
+  bounds:2345,1691,28,61
+Right character collar accessory2
+  bounds:1720,2749,57,115
+Right character collar accessory3
+  bounds:3210,1889,41,43
+Right character collar accessory4
+  bounds:1882,555,13,18
+Right character collar hanging ornament shadow 1
+  bounds:3179,2387,38,30
+Right character collar hanging ornament shadow 2
+  bounds:3099,2532,57,97
+Right character collar metal
+  bounds:3238,451,149,120
+Right character collar strap1
+  bounds:2683,3284,117,65
+Right character collar strap2
+  bounds:2670,3497,123,65
+Right character ear
+  bounds:3185,2227,76,76
+Right character face
+  bounds:2453,1345,193,284
+Right character head
+  bounds:3059,220,227,227
+Right character knee joint1
+  bounds:3098,2140,87,83
+Right character knee joint2
+  bounds:3137,1876,69,56
+Right character left arm accessory 1
+  bounds:2032,2641,22,52
+Right character left arm accessory 2
+  bounds:1982,4055,34,39
+Right character left elbow joint1
+  bounds:3098,2227,83,76
+Right character left elbow joint2
+  bounds:3024,2665,98,76
+Right character left elbow joint3
+  bounds:1217,3431,89,52
+Right character left finger 1
+  bounds:3209,1645,35,41
+Right character left finger10
+  bounds:3189,2184,54,35
+Right character left finger11
+  bounds:2089,4055,26,35
+Right character left finger12
+  bounds:1684,4062,44,31
+Right character left finger13
+  bounds:3034,532,21,31
+Right character left finger14
+  bounds:2973,1448,39,67
+Right character left finger15
+  bounds:1327,859,47,17
+Right character left finger16
+  bounds:2298,340,17,14
+Right character left finger2
+  bounds:3160,2595,26,34
+Right character left finger3
+  bounds:1860,555,18,18
+Right character left finger4
+  bounds:3203,1704,38,41
+Right character left finger5
+  bounds:3178,787,34,34
+Right character left finger6
+  bounds:1965,456,21,21
+Right character left finger7
+  bounds:2556,2236,47,44
+Right character left finger8
+  bounds:3137,1994,38,51
+Right character left finger9
+  bounds:2770,2815,22,30
+Right character left forearm
+  bounds:1874,2031,382,175
+Right character left hand
+  bounds:3130,2421,89,83
+Right character left upper arm
+  bounds:2324,1029,123,329
+Right character leg accessory1
+  bounds:2670,3361,132,132
+Right character leg accessory2
+  bounds:3178,634,149,149
+Right character lower leg
+  bounds:336,3397,330,659
+Right character lower leg back side
+  bounds:2909,2581,115,80
+Right character neck
+  bounds:3069,1149,128,166
+Right character right elbow joint
+  bounds:2243,696,70,89
+Right character right finger 1
+  bounds:3130,2508,26,14
+Right character right finger 10
+  bounds:2891,825,30,87
+Right character right finger 11
+  bounds:1560,2869,38,28
+Right character right finger 12
+  bounds:1980,2210,48,31
+Right character right finger 13
+  bounds:3265,2249,18,54
+Right character right finger 14
+  bounds:3245,1690,31,41
+Right character right finger 2
+  bounds:2925,1149,43,22
+Right character right finger 3
+  bounds:3247,2184,14,14
+Right character right finger 4
+  bounds:1602,2869,34,30
+Right character right finger 5
+  bounds:1463,2869,48,28
+Right character right finger 6
+  bounds:2891,916,21,18
+Right character right finger 7
+  bounds:1624,4062,56,31
+Right character right finger 8
+  bounds:2055,4055,30,38
+Right character right finger 9
+  bounds:3082,996,22,21
+Right character right forearm
+  bounds:3082,825,73,167
+Right character right hand
+  bounds:1669,2259,47,91
+Right character right shoulder joint 1
+  bounds:1781,2749,70,106
+Right character right shoulder joint 2
+  bounds:2862,2950,82,117
+Right character right upper arm
+  bounds:2430,3361,236,206
+Right character shoe
+  bounds:2267,2712,271,142
+Right character shoulder joint
+  bounds:2974,2340,104,83
+Right character thigh
+  bounds:1327,2,240,571
+Right character waist
+  bounds:2251,2,264,334
+Right character waist accessory 1
+  bounds:3259,2307,70,74
+Right character waist accessory 2
+  bounds:679,3488,5,8
+Right character waist accessory 3
+  bounds:2916,916,5,17
+Right character waist accessory 4
+  bounds:1682,2354,9,5
+Right character waist accessory 5
+  bounds:2676,938,48,73
+Right character waist accessory 6
+  bounds:3143,1782,35,52
+Right character waist back side
+  bounds:3182,1782,51,48
+Right character waist joint 1
+  bounds:3327,2,145,130
+Right character waist joint 1_2
+  bounds:2925,1021,184,124
+Right character waist joint 2
+  bounds:3017,1377,153,166
+Right character waist joint 2_2
+  bounds:2353,2858,249,193
+Right character weapon
+  bounds:2,2,474,1700
+Right character weapon shadow1
+  bounds:1812,555,44,18
+Right character weapon shadow2
+  bounds:2251,340,43,14
+Right character weapon shadow3
+  bounds:1378,859,43,17
+Right character wrist joint
+  bounds:3179,1652,26,48
+
+Tachie_Farrar_AIExt.png
+size:1024,1024
+format:RGBA8888
+filter:Linear,Linear
+repeat:none
+pma:true
+scale:0.6475
+lip_open_angry
+  bounds:558,886,79,58
+lip_open_neutral
+  bounds:641,886,79,58
+lip_open_sad
+  bounds:724,900,79,58
+lip_open_smile
+  bounds:807,900,79,58
+lip_open_wide
+  bounds:890,900,79,58
+nb3_angry_brow_L
+  bounds:327,2,142,87
+nb3_angry_brow_R
+  bounds:473,2,142,87
+nb3_angry_eye_L
+  bounds:292,366,141,100
+nb3_angry_eye_R
+  bounds:437,366,141,100
+nb3_angry_lash_L
+  bounds:582,366,141,100
+nb3_angry_lash_R
+  bounds:727,380,141,100
+nb3_angry_mouth
+  bounds:2,923,79,58
+nb3_cry_brow_L
+  bounds:619,2,142,87
+nb3_cry_brow_R
+  bounds:765,2,142,87
+nb3_cry_eye_L
+  bounds:872,380,141,100
+nb3_cry_eye_R
+  bounds:2,403,141,100
+nb3_cry_lash_L
+  bounds:147,403,141,100
+nb3_cry_lash_R
+  bounds:292,470,141,100
+nb3_cry_mouth
+  bounds:85,923,79,58
+nb3_happy_brow_L
+  bounds:327,93,142,87
+nb3_happy_brow_R
+  bounds:473,93,142,87
+nb3_happy_lash_L
+  bounds:437,470,141,100
+nb3_happy_lash_R
+  bounds:582,470,141,100
+nb3_happy_mouth
+  bounds:168,923,79,58
+nb3_mark_angry
+  bounds:379,886,91,91
+nb3_mark_speechless
+  bounds:911,2,87,139
+nb3_sad_brow_L
+  bounds:619,93,142,87
+nb3_sad_brow_R
+  bounds:765,93,142,87
+nb3_sad_eye_L
+  bounds:727,484,141,100
+nb3_sad_eye_R
+  bounds:872,484,141,100
+nb3_sad_lash_L
+  bounds:2,507,141,100
+nb3_sad_lash_R
+  bounds:147,507,141,100
+nb3_sad_mouth
+  bounds:558,948,79,58
+nb3_serious_brow_L
+  bounds:2,116,142,87
+nb3_serious_brow_R
+  bounds:148,116,142,87
+nb3_serious_eye_L
+  bounds:292,574,141,100
+nb3_serious_eye_R
+  bounds:437,574,141,100
+nb3_serious_lash_L
+  bounds:582,574,141,100
+nb3_serious_lash_R
+  bounds:727,588,141,100
+nb3_serious_mouth
+  bounds:641,948,79,58
+nb3_shock_brow_L
+  bounds:294,184,142,87
+nb3_shock_brow_R
+  bounds:440,184,142,87
+nb3_shock_eye_L
+  bounds:732,275,141,101
+nb3_shock_eye_R
+  bounds:877,275,141,101
+nb3_shock_lash_L
+  bounds:2,298,141,101
+nb3_shock_lash_R
+  bounds:147,298,141,101
+nb3_shock_mouth
+  bounds:474,886,80,60
+nb3_shy_blush
+  bounds:2,2,321,110
+nb3_shy_brow_L
+  bounds:586,184,142,87
+nb3_shy_brow_R
+  bounds:732,184,142,87
+nb3_shy_eye_L
+  bounds:872,588,141,100
+nb3_shy_eye_R
+  bounds:2,611,141,100
+nb3_shy_lash_L
+  bounds:147,611,141,100
+nb3_shy_lash_R
+  bounds:292,678,141,100
+nb3_shy_mouth
+  bounds:474,950,79,58
+nb3_smile_brow_L
+  bounds:878,184,142,87
+nb3_smile_brow_R
+  bounds:2,207,142,87
+nb3_smile_eye_L
+  bounds:437,678,141,100
+nb3_smile_eye_R
+  bounds:582,678,141,100
+nb3_smile_lash_L
+  bounds:727,692,141,100
+nb3_smile_lash_R
+  bounds:872,692,141,100
+nb3_smile_mouth
+  bounds:724,962,79,58
+nb3_speechless_brow_L
+  bounds:148,207,142,87
+nb3_speechless_brow_R
+  bounds:294,275,142,87
+nb3_speechless_eye_L
+  bounds:2,715,141,100
+nb3_speechless_eye_R
+  bounds:147,715,141,100
+nb3_speechless_lash_L
+  bounds:292,782,141,100
+nb3_speechless_lash_R
+  bounds:437,782,141,100
+nb3_speechless_mouth
+  bounds:807,962,79,58
+nb3_worry_brow_L
+  bounds:440,275,142,87
+nb3_worry_brow_R
+  bounds:586,275,142,87
+nb3_worry_eye_L
+  bounds:582,782,141,100
+nb3_worry_eye_R
+  bounds:727,796,141,100
+nb3_worry_lash_L
+  bounds:872,796,141,100
+nb3_worry_lash_R
+  bounds:2,819,141,100
+nb3_worry_mouth
+  bounds:890,962,79,58
+yanpi_L
+  bounds:265,886,110,79
+yanpi_R
+  bounds:147,819,114,100
